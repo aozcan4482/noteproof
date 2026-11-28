@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-28T18:42:06.842Z",
+ "saved": "2026-11-28T18:49:06.200Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -1773,6 +1773,34 @@
     "ref": "",
     "prev": "cdcadce63a6005d898be627246788d8085e381372c1dad328a76e408655bd55d",
     "hash": "cbb1759be093baee688ae5176f9a9ecee077889ff2bcb9a0fcf1de09b09adb19"
+   },
+   {
+    "seq": 76,
+    "ts": "2026-11-28T18:48:19.832Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P07",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Added file headers and contract marks to the copy warning and evaluation set files and fixed a comment path",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/39",
+    "kind": "work",
+    "ref": "",
+    "prev": "cbb1759be093baee688ae5176f9a9ecee077889ff2bcb9a0fcf1de09b09adb19",
+    "hash": "55f4b96d2ebc4012dc1c04cc57199d84194a90c3e66bf495ba9b18765a67d98d"
+   },
+   {
+    "seq": 77,
+    "ts": "2026-11-28T18:48:50.421Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed pull requests 45, 46, 47, 50, 51 and 34, ran their tests and checked the copy checker use in the merged registration code",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/47",
+    "kind": "work",
+    "ref": "",
+    "prev": "55f4b96d2ebc4012dc1c04cc57199d84194a90c3e66bf495ba9b18765a67d98d",
+    "hash": "7e7a7e78a3f0379eb1729f2f018a98485cc58ddc69cfabbd76347958e3a0fe7c"
    }
   ],
   "repoCheck": {
