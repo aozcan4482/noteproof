@@ -33,6 +33,11 @@ birlikte güncellenir.
 ## 3. Yükleyince ne olur
 
 - Sistem notun dijital parmak izini (SHA-256 hash) hesaplar ve kaydı takma adınla tutar.
+- **Notun metni yurt dışına gider.** Ders ve konu önerisi için notun metni, yapay zekâ servisi
+  ABD merkezli **Groq** şirketinin **yurt dışındaki** sunucularına gönderilir (K-005). Bu, notta kişisel veri varsa o verinin yurt
+  dışına aktarılması demektir. Bu yüzden notuna adını, öğrenci numaranı, telefonunu ya da başka birinin
+  kişisel bilgisini yazma. Yalnızca takma adın ve dosyanın kendisi arşivde kalır; Groq'a ad ya da hesap
+  bilgisi gönderilmez.
 - Her gece 23:00'te o günün notlarının ortak parmak izi Bitcoin signet ağına yazılır. **Zincire notun
   içeriği, adın ya da numaran gitmez;** yalnızca 32 byte'lık bir değer gider.
 - Kanıt, notun o tarihte var olduğunu ve kimin kaydettiğini gösterir. **Notu ilk kimin yazdığını göstermez.**
@@ -85,5 +90,6 @@ birlikte güncellenir.
 | İsim etiketi (1 öğrenci) | Gerçek isim saklanmaz (K-007). Not zaten yazarın takma adıyla görünür | — |
 | Etiketleme sistemi (1 öğrenci) | Var: AI dersi ve konuları önerir, yazar onaylar (S3) | — |
 | Ders kodu zorunlu (1 öğrenci) | Var: her notun tam bir dersi olmak zorunda (shape kuralı) | — |
+| Yurt dışı aktarım bilgisi ve onayı (Emine'nin incelemesinden, KVKK) | Bu sayfaya eklendi (bölüm 3). Yükleme sayfasında da gösterilip onay alınması gerekir | Arda, Erdener |
 
 Teyit tarihi: 27 Kasım 2026
