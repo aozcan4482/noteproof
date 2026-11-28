@@ -171,6 +171,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .notice { padding: 10px 12px; border-radius: 8px; margin: 12px 0; }
 .notice.error { background: var(--modified-bg); color: var(--modified-text); }
 .notice.info { background: #e7eefb; }
+.notice.success { background: var(--proven-bg); color: var(--proven-text); }
 .notice ul { margin: 6px 0 0; padding-left: 20px; }
 .field-invalid { border-color: var(--modified-text) !important; }
 

@@ -4,7 +4,7 @@ module:   web
 owner:    erdener         second: aysu
 story:    S7
 contract: 02#6 proof dosyası, 02#7 GET /api/notes/{hash}/proof
-depends:  web/js/api.js
+depends:  web/js/api.js, web/js/verify.js
 status:   wip
 */
 /**
@@ -14,12 +14,13 @@ status:   wip
  * seçtiği yerel proof dosyasından. Sunucuya ulaşılamazsa sayfa yerel dosyaya yönlendirir; böylece
  * arşivin sunucusu kapalıyken de çalışır (S7).
  *
- * Bu iskelette kanıt dosyası okunur ve alanları gösterilir. Hash ve Merkle doğrulaması (verify.js)
- * ERD-2'de, ağaç çizimi ve zincir kontrolü (chain.js) ERD-3'te eklenir.
+ * Not dosyasının hash'i ve Merkle yolu tarayıcıda doğrulanır (verify.js); dosya cihazdan çıkmaz.
+ * Ağaç çizimi ve zincir kontrolü (chain.js) ERD-3'te eklenir.
  */
 
 import { getProof } from "./api.js";
 import { errorText, formatDateTime, shortHash } from "./helpers.js";
+import { verifyProof } from "./verify.js";
 
 const $ = (id) => document.getElementById(id);
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -42,17 +43,6 @@ function showFileName(inputId, labelId) {
   $(inputId).addEventListener("change", () => {
     $(labelId).textContent = $(inputId).files[0]?.name ?? "Dosya seçilmedi";
   });
-}
-
-/** Proof dosyasının 02 bölüm 6'daki biçime uyup uymadığına kaba bir bakış. Asıl kontrol verify.js'te. */
-function looksLikeProof(proof) {
-  return (
-    proof &&
-    HEX64.test(proof.noteHash ?? "") &&
-    HEX64.test(proof.merkleRoot ?? "") &&
-    Array.isArray(proof.merklePath) &&
-    proof.merklePath.every((s) => (s.side === "left" || s.side === "right") && HEX64.test(s.sibling ?? ""))
-  );
 }
 
 async function readLocalProof(file) {
@@ -85,8 +75,32 @@ async function loadProof() {
   return readLocalProof(file);
 }
 
-function renderProof(proof) {
-  $("verdict").textContent = "Kanıt dosyası okundu. Dosyanın bu kanıtla doğrulanması bir sonraki sürümde eklenecek.";
+/** Doğrulama sonucunun kutu rengi ve kullanıcıya gösterilen metni. */
+function verdictOf(check) {
+  if (check.ok) {
+    return [
+      "success",
+      "Kanıtlandı: bu dosya kayıtlı dosyanın aynısı ve Merkle yolu kanıttaki köke varıyor. " +
+        "Blok zamanının zincirde kontrolü bir sonraki sürümde eklenecek.",
+    ];
+  }
+  if (check.reason === "hash_mismatch") {
+    return [
+      "error",
+      "Bu dosya kayıtlı dosya değil. Dosyanın hash'i kanıttaki hash'le eşleşmiyor; " +
+        "dosya değiştirilmiş ya da başka bir dosya seçilmiş.",
+    ];
+  }
+  if (check.reason === "root_mismatch") {
+    return ["error", "Kanıt dosyası bozuk: Merkle yolu kanıttaki köke varmıyor."];
+  }
+  return ["error", "Bu kanıt dosyası NoteProof'un kurallarıyla üretilmemiş (hash algoritması ya da önekler farklı)."];
+}
+
+function renderProof(proof, check) {
+  const [kind, text] = verdictOf(check);
+  $("verdict").className = `notice ${kind}`;
+  $("verdict").textContent = text;
   $("r-hash").textContent = shortHash(proof.noteHash);
   $("r-network").textContent = proof.network ?? "—";
   $("r-block").textContent = Number.isInteger(proof.blockHeight) ? `#${proof.blockHeight.toLocaleString("tr")}` : "—";
@@ -107,18 +121,19 @@ async function onSubmit(event) {
   event.preventDefault();
   $("error").hidden = true;
   $("result").hidden = true;
-  if (!$("note-file").files[0]) {
+  const noteFile = $("note-file").files[0];
+  if (!noteFile) {
     showError("Not dosyasını seç.");
     return;
   }
   const proof = await loadProof();
   if (!proof) return;
-  if (!looksLikeProof(proof)) {
+  const check = await verifyProof(new Uint8Array(await noteFile.arrayBuffer()), proof);
+  if (check.reason === "bad_proof") {
     showError("Kanıt dosyası okunamadı. NoteProof'tan indirilen .json dosyasını seç.");
     return;
   }
-  // ERD-2: verifyProof(fileBytes, proof) → {ok, reason}; Kanıtlandı / Değiştirilmiş rozeti.
-  renderProof(proof);
+  renderProof(proof, check);
 }
 
 function init() {
