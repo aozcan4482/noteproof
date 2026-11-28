@@ -2,7 +2,8 @@
 
 Görev: AYS-3 · Sahip: aysu · İnceleyen: arda, emine · Kural seti sürüm 2.3
 
-**Durum: taslak.** "Öneri" diye işaretli maddeler Arda ve Emine'nin incelemesinden sonra kesinleşir.
+**Durum: incelendi (28 Kasım).** Arda onayladı; Emine'nin yorumları işlendi. Önceki "öneri" maddeleri
+kesinleşti. Açık kalan tek madde: pilot dersleri listesi (bölüm 4), Eylem'e 2 Aralık'a kadar.
 Ölçüm protokolü (bölüm 6) pilot başlamadan önce kesinleşir ve pilot sırasında değişmez.
 
 ## 1. Amaç
@@ -35,7 +36,7 @@ tarih Arda ile konuşulur.
 | | |
 | --- | --- |
 | Kimler | Yazılım Mühendisliği 3. ve 4. sınıf öğrencileri (müşteri). Ekip üyeleri gönüllü sayılmaz |
-| Hedef sayı | **Öneri: 10 gönüllü.** Her biri 2 ölçülü arama yaparsa O4 için gereken 20 süre çıkar |
+| Hedef sayı | **10 gönüllü**, her biri 2 ölçülü arama yapar; O4 için gereken 20 süre çıkar. Biri gelmezse 20 ölçüm yine tamamlansın diye **12 kişiye** ulaşılır |
 | Nasıl bulunur | 3. ve 4. sınıf WhatsApp gruplarına duyuru; ankete katılanlara öncelik. Katılım gönüllüdür, karşılığında not ya da ödül yoktur |
 | Kimlik | Her gönüllü kendi takma adını seçer. Belgelerde `gönüllü-01` … diye anılır. Takma adla `gönüllü-NN` eşleşmesi yalnızca Aysu'nun bilgisayarında tutulur, repoya girmez |
 
@@ -44,7 +45,7 @@ tarih Arda ile konuşulur.
 Şu an sözlükte yalnızca SEN0401 (Blokzincir) var. Pilotta gönüllülerin kendi notlarını yükleyebilmesi
 için notlarının olduğu derslerin sözlüğe eklenmesi gerekir (EYL-8).
 
-**Öneri:** Gönüllü kayıt formunda "Hangi derslerin notunu yükleyebilirsin?" sorusu sorulur. En çok
+Gönüllü kayıt formunda "Hangi derslerin notunu yükleyebilirsin?" sorusu sorulur. En çok
 işaretlenen 2–3 ders (SEN0401 dahil) 2 Aralık'tan önce Eylem'e iletilir.
 
 | Ders kodu | Ders adı | Kaç gönüllünün notu var |
@@ -70,15 +71,17 @@ Bu protokol ölçmeden önce kesinleşir ve ölçüm sırasında değişmez.
 | --- | --- |
 | Kim ölçer | Aysu; Emine yardım eder. Her ölçümde bir gözlemci, kronometre (telefon) ile |
 | Cihaz | Gönüllünün kendi telefonu |
-| Konu nasıl verilir | Gözlemci, arşivde en az bir notu bulunan bir konuyu ders adıyla birlikte söyler (ör. "SEN 401, İşlem ücretleri"). Konular önceden listelenir; gönüllü kendi yüklediği notun konusunu almaz |
+| Konu nasıl verilir | Gözlemci, listeden bir konuyu ders adıyla birlikte söyler (ör. "SEN 401, İşlem ücretleri"). Gönüllü kendi yüklediği notun konusunu almaz |
+| Konu listesi | Ölçümden önce yazılır. Her konuda, gönüllünün kendisi dışında biri tarafından yüklenmiş en az bir not bulunur. Liste hem üst konular (ör. "İşlemler") hem alt konular (ör. "Ücret oranı") içerir; böylece S5'teki alt konu araması da sınanır |
+| İlk kullanım | Ölçülen ilk aramadan önce gönüllü uygulamayı **1 dakika** serbestçe gezer. Böylece ölçülen süre, ekranı ilk kez görme süresinden ayrılır |
 | Süre ne zaman başlar | Gözlemci konuyu söylemeyi bitirdiği anda |
 | Süre ne zaman biter | Gönüllü o konudaki doğru bir notun ayrıntı ekranını açtığı anda |
 | Doğru not | O konuyla (ya da alt konularından biriyle) etiketli herhangi bir not |
 | Yardım | Gözlemci yardım etmez, ipucu vermez. Gönüllü soru sorarsa "sistemde nasıl yapardın?" der |
-| Başarısız arama | **Öneri:** 10 dakikada bulunamazsa durdurulur ve süre 10 dakika olarak, "bulunamadı" notuyla yazılır. Medyana dahil edilir (dışarıda bırakılmaz) |
+| Başarısız arama | 10 dakikada bulunamazsa durdurulur ve süre 10 dakika olarak, "bulunamadı" notuyla yazılır. Medyana dahil edilir (dışarıda bırakılmaz) |
 | Kaç ölçüm | 20 arama. Bir gönüllüye en çok 2 arama |
-| Ne kaydedilir | gönüllü kodu, tarih, konu, süre (saniye), bulundu / bulunamadı, gözlemci notu. İsim yok |
-| Sonuç | 20 sürenin medyanı. Hedef ≤ 2 dakika. Sonuç olduğu gibi yazılır; hedef tutmazsa olası nedeni yazılır |
+| Ne kaydedilir | gönüllü kodu, tarih, **arama sırası (1 / 2)**, konu, **ağ (Wi-Fi / mobil veri)**, süre (saniye), bulundu / bulunamadı, gözlemci notu. İsim yok |
+| Sonuç | 20 sürenin medyanı. Hedef ≤ 2 dakika. Yanında **bulunma oranı** (20 aramanın kaçında not bulundu) ayrı yazılır. Öğrenme etkisini görmek için 1. ve 2. aramaların medyanları da ayrı verilir. Ağ sütunu, 3 saniye sınırı (D10) için Erdener'in ölçümüyle karşılaştırılır. Sonuç olduğu gibi yazılır; hedef tutmazsa olası nedeni yazılır |
 
 Not: Anketteki 15 dakika öğrencilerin tahminiydi; pilottaki süre kronometreyle ölçülür. Bu fark sonuç
 yazısında belirtilir.
@@ -98,9 +101,13 @@ Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sor
 > **Ne toplamıyoruz:** adın, öğrenci numaran ya da e-posta adresin. Sistem bunları sormaz ve saklamaz.
 >
 > **Notunun metni yurt dışına gider.** Yüklediğin notun dersini ve konularını önermek için notun metni,
-> yapay zekâ servisi Groq'un (ABD merkezli bir şirket) yurt dışındaki sunucularına gönderilir. Adın ya da takma adın gönderilmez. Notunda
+> yapay zekâ servisi Groq'un (ABD merkezli bir şirket) yurt dışındaki sunucularına gönderilir. Servis bu
+> metni saklamaz. Adın ya da takma adın gönderilmez. Notunda
 > senin ya da başkasının kişisel bilgisi (ad, numara, telefon) varsa o bilgi de yurt dışına gitmiş olur;
 > bu yüzden notlarına bu tür bilgileri yazma ya da yüklemeden önce çıkar.
+>
+> **Notların arşivde herkese açıktır.** Yüklediğin not, arşivi kullanan herkes tarafından aranabilir ve
+> açılabilir; notun yanında takma adın ve kayıt tarihin görünür.
 >
 > **Notların zincire gitmez.** Her gece o günün notlarından hesaplanan 32 byte'lık tek bir değer Bitcoin
 > test ağına (signet) yazılır. Bu değerden notun içeriğine ulaşılamaz.
@@ -142,8 +149,9 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 
 - Not metinleri etiket önerisi için Groq'a (ABD merkezli, yurt dışı) gider (K-005). Gönüllülere bu, rıza metninde ayrı bir
   kutuyla sorulur (bölüm 7). Ekip, pilot notlarında kişisel bilgi olmadığını yüklemeden önce hatırlatır.
-- Ham veri (kronometre kayıtları, form yanıtları, takma ad eşleşmeleri) repoya girmez. Aysu'nun
-  bilgisayarında ya da ekibin kapalı klasöründe kalır.
+- Ham veri (kronometre kayıtları, form yanıtları, takma ad eşleşmeleri) repoya girmez. Ekibin kapalı
+  klasöründe tutulur; bu klasöre yalnızca Aysu ve Emine erişir. Ham veri dönem sonunda (22 Aralık 2026)
+  silinir.
 - Repoya yalnızca `docs/pilot/results.md` girer: katılımcı sayısı, yüklenen not sayısı, 20 süre (gönüllü
   koduyla), medyan, form özetleri, isimsiz alıntılar.
 - Pilot bitince isteyen gönüllünün notları kaldırılır (`upload-rules.md` bölüm 4).
@@ -152,6 +160,6 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 
 | Kim | Neye bakar | Durum |
 | --- | --- | --- |
-| Arda | Tarihler, ön koşullar, "öneri" maddeleri, ölçüm protokolü | Bekliyor |
-| Emine | Ölçüm protokolü (O4 raporuna girecek), form soruları | Yorum geldi (28 Kas): yurt dışı aktarım rıza metnine eklendi |
+| Arda | Tarihler, ön koşullar, "öneri" maddeleri, ölçüm protokolü | Onaylandı (28 Kas) |
+| Emine | Ölçüm protokolü (O4 raporuna girecek), form soruları | Yorumları işlendi (28 Kas): 12 kişiye ulaşma, bulunma oranı, arama sırası ve ağ sütunları, konu listesi, 1 dakikalık ilk kullanım, Groq'un metni saklamaması, notların görünürlüğü, ham verinin erişimi ve silinmesi |
 | Eylem | Dersler listesi (bölüm 4) | Gönüllü kaydından sonra |
