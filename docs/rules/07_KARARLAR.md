@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.1 · 2026-11-28
+Kural seti sürüm 3.2 · 2026-11-29
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -10,7 +10,7 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 
 | No | Karar | Durum | Sahibi | Son tarih |
 | --- | --- | --- | --- | --- |
-| K-001 | Namespace IRI'si | Açık (geçici değer kullanılıyor) | eylem, arda | 22 Kasım |
+| K-001 | Namespace IRI'si | Verildi | eylem, arda | — |
 | K-002 | Kopya uyarısının benzerlik yöntemi | Verildi | emine | — |
 | K-003 | Web yığını | Verildi | arda, erdener | — |
 | K-004 | Depolama | Verildi | arda, burak | — |
@@ -23,11 +23,11 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 
 ## K-001 — Namespace IRI'si
 
-Geçici değer: `https://github.com/aozcan4482/noteproof/ns#` (`anchor/proof.py` içinde zaten kullanılıyor).
-Proposal "stable IRIs" diyor; bu adres tarayıcıda açılmıyor. Karar verilecek: bu değer mi kalacak, yoksa
-açılabilen bir adrese mi geçilecek. Karar çıkana kadar herkes değeri yalnızca `core/ns.py`'den içe aktarır;
-böylece değişiklik tek satır olur. Proof dosyaları üretildikten sonra değer değiştirilmez; bu yüzden karar
-signet'teki ilk gerçek timestamp'ten önce verilmelidir.
+Verildi (28 Kasım; Eylem önerdi, Arda onayladı). Namespace `https://github.com/aozcan4482/noteproof/ns#`
+olarak kalır; geçici değer kalıcı oldu. `core/ns.py` ve `anchor/proof.py` zaten bu değeri kullanıyor, bu
+yüzden kodda değişiklik gerekmez. Adres tarayıcıda bir sayfa açmaz; IRI'ler kimlik olarak kullanılır ve
+değişmez, proposal'daki "stable IRIs" şartı bununla karşılanır. Değer yalnızca `core/ns.py`'de yazılır ve
+oradan içe aktarılır. Proof dosyaları bu değerle üretildiği için bundan sonra değiştirilmez.
 
 ## K-002 — Kopya uyarısının benzerlik yöntemi
 

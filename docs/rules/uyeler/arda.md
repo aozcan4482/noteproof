@@ -1,6 +1,6 @@
 # Üye dosyası — Arda Özcan (`arda`)
 
-Kural seti sürüm 3.1 · 2026-11-28
+Kural seti sürüm 3.2 · 2026-11-29
 
 Bu dosyanın tek amacı: **Arda'nın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Arda ile çalışan araç bu dosyayı uygular.
