@@ -1,0 +1,13 @@
+# NOTEPROOF-FILE
+# module:   search
+# owner:    erdener         second: aysu
+# story:    S5
+# contract: 02#5.6 skos:narrower*
+# depends:  ontology/courses.ttl
+# status:   wip
+#
+# Bir konu ve bütün alt konuları (konunun kendisi dahil). Sözlük grafiği üzerinde çalışır.
+# ?root dışarıdan bağlanır; önek satırları service.py'de eklenir.
+SELECT DISTINCT ?topic WHERE {
+  ?root skos:narrower* ?topic .
+}

@@ -235,9 +235,10 @@ def register_note(
 
 
 # Arama servisinin router'ı (Erdener, 02 bölüm 5.6): GET /api/search.
-# NP-TODO(erdener): search/ main'e girince aşağıdaki iki satırı aç (yakalayıcıdan önce kalmalı).
-# from search.router import router as search_router
-# app.include_router(search_router)
+# Yakalayıcıdan önce kalmalı; sonra eklenirse /api/search yakalayıcıya düşer.
+from search.router import router as search_router  # noqa: E402
+
+app.include_router(search_router)
 
 
 # --- /api altındaki bilinmeyen yollar -----------------------------------------------------------------

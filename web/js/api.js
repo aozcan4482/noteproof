@@ -121,6 +121,11 @@ async function mockError(name, status) {
   throw new ApiError(status, data.error.code, data.error.violations ?? []);
 }
 
+/** search/service.py _fold ile aynı: Türkçe küçük harf, Türkçe harfler sade hâline ("ucret", "Ücret"i bulur). */
+function foldText(text) {
+  return text.toLocaleLowerCase("tr").replace(/[çğıöşü]/g, (c) => "cgiosu"["çğıöşü".indexOf(c)]);
+}
+
 async function mockSearch({ course, topic, q }) {
   const [{ results }, vocabulary] = await Promise.all([mockFile("search.json"), mockFile("vocabulary.json")]);
   let topicIds = null;
@@ -128,13 +133,13 @@ async function mockSearch({ course, topic, q }) {
     const owner = findCourse(vocabulary, course) ?? vocabulary.courses.find((c) => c.topics.some((t) => t.id === topic));
     topicIds = owner ? topicWithNarrower(owner, topic) : new Set([topic]);
   }
-  const needle = q ? q.toLocaleLowerCase("tr") : null;
+  const needle = q ? foldText(q.trim()) : null;
   return {
     results: results.filter(
       (card) =>
         (!course || card.course === course) &&
         (!topicIds || card.topics.some((t) => topicIds.has(t))) &&
-        (!needle || card.title.toLocaleLowerCase("tr").includes(needle)),
+        (!needle || foldText(card.title).includes(needle) || foldText(card.summary ?? "").includes(needle)),
     ),
   };
 }
