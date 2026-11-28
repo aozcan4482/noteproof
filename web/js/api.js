@@ -11,11 +11,19 @@ status:   wip
  * Kayıt servisine giden bütün fetch çağrıları buradadır (erdener tasarım notları).
  * Kayıt servisiyle (Arda) sözleşme: 02 bölüm 7. Alan adları camelCase ve oradaki gibi kalır.
  *
- * USE_MOCK açıkken her fonksiyon web/mock/ altındaki örnek yanıtları döndürür; gerçek API ile aynı
- * biçimde döner ve aynı ApiError'ları atar. Böylece Faz 2'de yalnızca config.js'teki anahtar değişir.
+ * USE_MOCK açıkken ya da uç nokta MOCK_ENDPOINTS'teyse fonksiyon web/mock/ altındaki örnek yanıtı döndürür;
+ * gerçek API ile aynı biçimde döner ve aynı ApiError'ları atar.
  */
 
-import { API_BASE, USE_MOCK, MOCK_BASE, SESSION_STORAGE_KEY, MAX_UPLOAD_BYTES, ALLOWED_TYPES } from "./config.js";
+import {
+  ALLOWED_TYPES,
+  API_BASE,
+  MAX_UPLOAD_BYTES,
+  MOCK_BASE,
+  MOCK_ENDPOINTS,
+  SESSION_STORAGE_KEY,
+  USE_MOCK,
+} from "./config.js";
 import { findCourse, topicWithNarrower } from "./helpers.js";
 
 /** API'nin hata biçimi: {"error": {"code", "message", "violations"}}. message bilerek tutulmaz. */
@@ -60,6 +68,18 @@ export function clearSession() {
   } catch {
     /* depolama kapalı */
   }
+}
+
+/** Bu uç nokta sahte veriden mi okunuyor? */
+function mocked(endpoint) {
+  return USE_MOCK || MOCK_ENDPOINTS.includes(endpoint);
+}
+
+/** Dosya türü ve boyutu, sunucuya gitmeden önce (K-006). Sunucu da aynı denetimi yapar. */
+function checkFile(file) {
+  const allowed = ALLOWED_TYPES.includes(file.type) || /\.(md|txt)$/i.test(file.name);
+  if (!allowed) throw new ApiError(400, "unsupported_type");
+  if (file.size > MAX_UPLOAD_BYTES) throw new ApiError(400, "too_large");
 }
 
 // ---------------------------------------------------------------------------
@@ -145,12 +165,12 @@ async function mockSearch({ course, topic, q }) {
 
 /** GET /api/vocabulary */
 export async function getVocabulary() {
-  return USE_MOCK ? mockFile("vocabulary.json") : request("/vocabulary");
+  return mocked("vocabulary") ? mockFile("vocabulary.json") : request("/vocabulary");
 }
 
 /** GET /api/search?course=&topic=&q= → {"results": [not kartı]} */
 export async function searchNotes({ course = "", topic = "", q = "" } = {}) {
-  if (USE_MOCK) return mockSearch({ course, topic, q });
+  if (mocked("search")) return mockSearch({ course, topic, q });
   const params = new URLSearchParams();
   if (course) params.set("course", course);
   if (topic) params.set("topic", topic);
@@ -160,7 +180,7 @@ export async function searchNotes({ course = "", topic = "", q = "" } = {}) {
 
 /** GET /api/notes/{hash} → not kartı */
 export async function getNote(noteHash) {
-  if (!USE_MOCK) return request(`/notes/${encodeURIComponent(noteHash)}`);
+  if (!mocked("note")) return request(`/notes/${encodeURIComponent(noteHash)}`);
   const { results } = await mockFile("search.json");
   const card = results.find((c) => c.noteHash === noteHash);
   if (!card) throw new ApiError(404, "not_found");
@@ -169,15 +189,21 @@ export async function getNote(noteHash) {
 
 /** GET /api/notes/{hash}/proof → proof dosyası (02 bölüm 6) ya da 404 proof_pending */
 export async function getProof(noteHash) {
-  if (!USE_MOCK) return request(`/notes/${encodeURIComponent(noteHash)}/proof`);
+  if (!mocked("proof")) return request(`/notes/${encodeURIComponent(noteHash)}/proof`);
   const proof = await mockFile("proof.json");
   if (proof.noteHash !== noteHash) return mockError("error-proof-pending.json", 404);
   return proof;
 }
 
-/** POST /api/accounts {"pseudonym"} → {"account", "token"}; token tarayıcıda saklanır. */
-export async function createAccount(pseudonym) {
-  const data = USE_MOCK ? await mockFile("account.json") : await request("/accounts", { method: "POST", json: { pseudonym } });
+/**
+ * POST /api/accounts {"pseudonym"} → {"account", "token"}; token tarayıcıda saklanır.
+ * Takma ad sunucuda olduğu gibi küçük harfe çevrilir (02 bölüm 7: 3–32 karakter, a-z 0-9 _ -).
+ */
+export async function createAccount(rawPseudonym) {
+  const pseudonym = rawPseudonym.trim().toLowerCase();
+  const data = mocked("accounts")
+    ? await mockFile("account.json")
+    : await request("/accounts", { method: "POST", json: { pseudonym } });
   saveSession({ pseudonym, token: data.token });
   return data;
 }
@@ -187,15 +213,12 @@ export async function createAccount(pseudonym) {
  * Sahte modda adı "kayitli" içeren dosya, "daha önce kaydedildi" yanıtını gösterir.
  */
 export async function previewNote(file) {
-  if (!USE_MOCK) {
-    const form = new FormData();
-    form.append("file", file);
-    return request("/notes/preview", { method: "POST", form, auth: true });
-  }
   if (!getSession()?.token) throw new ApiError(401, "unauthorized");
-  if (!ALLOWED_TYPES.includes(file.type) && !/\.(md|txt)$/i.test(file.name)) throw new ApiError(400, "unsupported_type");
-  if (file.size > MAX_UPLOAD_BYTES) throw new ApiError(400, "too_large");
-  return mockFile(/kayitli/i.test(file.name) ? "preview-registered.json" : "preview.json");
+  checkFile(file);
+  if (mocked("preview")) return mockFile(/kayitli/i.test(file.name) ? "preview-registered.json" : "preview.json");
+  const form = new FormData();
+  form.append("file", file);
+  return request("/notes/preview", { method: "POST", form, auth: true });
 }
 
 /**
@@ -203,7 +226,7 @@ export async function previewNote(file) {
  * Kayıt isteği yalnızca buradan ve yalnızca yazar onay verince gider (S3).
  */
 export async function confirmNote(body) {
-  if (!USE_MOCK) return request("/notes", { method: "POST", json: body, auth: true });
+  if (!mocked("notes")) return request("/notes", { method: "POST", json: body, auth: true });
   if (!getSession()?.token) throw new ApiError(401, "unauthorized");
   if (body.confirmed !== true) throw new ApiError(400, "not_confirmed");
   if (!body.course || body.topics.length === 0) return mockError("error-shape-violation.json", 422);

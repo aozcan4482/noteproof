@@ -2,9 +2,75 @@
   "courses": [
     {
       "id": "Course_SEN0401",
-      "labelTr": "SEN 401 Blockchain",
-      "labelEn": "SEN 401 Blockchain",
+      "labelTr": "Özel Konular: Blokzincir",
+      "labelEn": "Special Topics: Blockchain",
       "topics": [
+        {
+          "id": "Topic_AuthorizationAndAuthentication",
+          "labelTr": "Yetkilendirme ve kimlik doğrulama",
+          "labelEn": "Authorization and authentication",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_BitcoinCore",
+          "labelTr": "Bitcoin Core: referans uygulama",
+          "labelEn": "Bitcoin Core: the reference implementation",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_BitcoinIntroduction",
+          "labelTr": "Bitcoin'e giriş",
+          "labelEn": "Introduction to Bitcoin",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_BitcoinNetwork",
+          "labelTr": "Bitcoin ağı",
+          "labelEn": "The Bitcoin network",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_BitcoinSecurity",
+          "labelTr": "Bitcoin güvenliği",
+          "labelEn": "Bitcoin security",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_Blockchain",
+          "labelTr": "Blokzincir",
+          "labelEn": "The blockchain",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_DigitalSignatures",
+          "labelTr": "Dijital imzalar",
+          "labelEn": "Digital signatures",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_HowBitcoinWorks",
+          "labelTr": "Bitcoin nasıl çalışır",
+          "labelEn": "How Bitcoin works",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_KeysAndAddresses",
+          "labelTr": "Anahtarlar ve adresler",
+          "labelEn": "Keys and addresses",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_MiningAndConsensus",
+          "labelTr": "Madencilik ve uzlaşı",
+          "labelEn": "Mining and consensus",
+          "broader": "Course_SEN0401"
+        },
+        {
+          "id": "Topic_SecondLayerApplications",
+          "labelTr": "İkinci katman uygulamaları",
+          "labelEn": "Second-layer applications",
+          "broader": "Course_SEN0401"
+        },
         {
           "id": "Topic_Transactions",
           "labelTr": "İşlemler",
@@ -18,27 +84,33 @@
           "broader": "Topic_Transactions"
         },
         {
+          "id": "Topic_FeeBumping",
+          "labelTr": "Ücret artırma (RBF, CPFP)",
+          "labelEn": "Fee bumping (RBF, CPFP)",
+          "broader": "Topic_TransactionFees"
+        },
+        {
           "id": "Topic_FeeRate",
           "labelTr": "Ücret oranı",
           "labelEn": "Fee rate",
           "broader": "Topic_TransactionFees"
         },
         {
-          "id": "Topic_Blocks",
-          "labelTr": "Bloklar",
-          "labelEn": "Blocks",
-          "broader": "Course_SEN0401"
+          "id": "Topic_TransactionInputs",
+          "labelTr": "İşlem girdileri",
+          "labelEn": "Transaction inputs",
+          "broader": "Topic_Transactions"
         },
         {
-          "id": "Topic_MerkleTrees",
-          "labelTr": "Merkle ağaçları",
-          "labelEn": "Merkle trees",
-          "broader": "Topic_Blocks"
+          "id": "Topic_TransactionOutputs",
+          "labelTr": "İşlem çıktıları",
+          "labelEn": "Transaction outputs",
+          "broader": "Topic_Transactions"
         },
         {
-          "id": "Topic_Timestamping",
-          "labelTr": "Zaman damgası",
-          "labelEn": "Timestamping",
+          "id": "Topic_WalletRecovery",
+          "labelTr": "Cüzdan kurtarma",
+          "labelEn": "Wallet recovery",
           "broader": "Course_SEN0401"
         }
       ]

@@ -41,7 +41,7 @@ test("hash ilk 4 ve son 4 karakterle kısaltılır", () => {
 
 test("ekranda kimlik değil Türkçe etiket görünür", () => {
   assert.equal(labelFor(vocabulary, "Topic_FeeRate"), "Ücret oranı");
-  assert.equal(labelFor(vocabulary, "Course_SEN0401"), "SEN 401 Blockchain");
+  assert.equal(labelFor(vocabulary, "Course_SEN0401"), "Özel Konular: Blokzincir");
   assert.equal(labelFor(vocabulary, "Topic_Unknown"), "Topic_Unknown");
 });
 
@@ -56,7 +56,14 @@ test("konu ağacı alt konuları üst konunun altında ve girintili sıralar", (
 
 test("s5 konu araması alt konuları da kapsar (skos:narrower*)", () => {
   const ids = topicWithNarrower(course, "Topic_Transactions");
-  assert.deepEqual([...ids].sort(), ["Topic_FeeRate", "Topic_TransactionFees", "Topic_Transactions"]);
+  assert.deepEqual([...ids].sort(), [
+    "Topic_FeeBumping",
+    "Topic_FeeRate",
+    "Topic_TransactionFees",
+    "Topic_TransactionInputs",
+    "Topic_TransactionOutputs",
+    "Topic_Transactions",
+  ]);
   assert.deepEqual([...topicWithNarrower(course, "Topic_FeeRate")], ["Topic_FeeRate"]);
 });
 
