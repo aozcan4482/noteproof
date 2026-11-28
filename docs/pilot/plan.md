@@ -97,6 +97,11 @@ Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sor
 >
 > **Ne toplamıyoruz:** adın, öğrenci numaran ya da e-posta adresin. Sistem bunları sormaz ve saklamaz.
 >
+> **Notunun metni yurt dışına gider.** Yüklediğin notun dersini ve konularını önermek için notun metni,
+> yapay zekâ servisi Groq'un (ABD merkezli bir şirket) yurt dışındaki sunucularına gönderilir. Adın ya da takma adın gönderilmez. Notunda
+> senin ya da başkasının kişisel bilgisi (ad, numara, telefon) varsa o bilgi de yurt dışına gitmiş olur;
+> bu yüzden notlarına bu tür bilgileri yazma ya da yüklemeden önce çıkar.
+>
 > **Notların zincire gitmez.** Her gece o günün notlarından hesaplanan 32 byte'lık tek bir değer Bitcoin
 > test ağına (signet) yazılır. Bu değerden notun içeriğine ulaşılamaz.
 >
@@ -109,6 +114,11 @@ Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sor
 > **Sonuçlar** yalnızca toplu sayılar ve isimsiz alıntılar olarak proje raporunda kullanılır.
 >
 > ☐ Okudum, pilota gönüllü olarak katılmayı kabul ediyorum.
+>
+> ☐ Notlarımın metninin etiket önerisi için Groq'un yurt dışındaki sunucularına gönderilmesini kabul ediyorum.
+>
+> İkinci kutu işaretlenmeden not yüklenmez. Yalnızca arama ve kanıt kontrolü yapmak istersen birinci kutu
+> yeterlidir.
 
 ## 8. Geri bildirim formu soruları
 
@@ -130,6 +140,8 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 
 ## 9. Veri ve gizlilik
 
+- Not metinleri etiket önerisi için Groq'a (ABD merkezli, yurt dışı) gider (K-005). Gönüllülere bu, rıza metninde ayrı bir
+  kutuyla sorulur (bölüm 7). Ekip, pilot notlarında kişisel bilgi olmadığını yüklemeden önce hatırlatır.
 - Ham veri (kronometre kayıtları, form yanıtları, takma ad eşleşmeleri) repoya girmez. Aysu'nun
   bilgisayarında ya da ekibin kapalı klasöründe kalır.
 - Repoya yalnızca `docs/pilot/results.md` girer: katılımcı sayısı, yüklenen not sayısı, 20 süre (gönüllü
@@ -141,5 +153,5 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 | Kim | Neye bakar | Durum |
 | --- | --- | --- |
 | Arda | Tarihler, ön koşullar, "öneri" maddeleri, ölçüm protokolü | Bekliyor |
-| Emine | Ölçüm protokolü (O4 raporuna girecek), form soruları | Bekliyor |
+| Emine | Ölçüm protokolü (O4 raporuna girecek), form soruları | Yorum geldi (28 Kas): yurt dışı aktarım rıza metnine eklendi |
 | Eylem | Dersler listesi (bölüm 4) | Gönüllü kaydından sonra |
