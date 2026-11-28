@@ -1,6 +1,6 @@
 # Üye dosyası — Emine Esra Çiçek (`emine`)
 
-Kural seti sürüm 3.0 · 2026-11-27
+Kural seti sürüm 3.1 · 2026-11-28
 
 Bu dosyanın tek amacı: **Emine'nin** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Emine ile çalışan araç bu dosyayı uygular.
