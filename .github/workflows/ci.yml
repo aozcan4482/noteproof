@@ -115,6 +115,12 @@ jobs:
   tagger-eval:
     needs: test
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    # Aynı anda tek ölçüm: iki merge aynı dakikada olunca iki ölçüm Groq'un istek sınırını birlikte aşıyordu
+    # (HTTP 429). Çalışan ölçüm iptal edilmez; yenisi onun bitmesini bekler. Sırada en çok bir ölçüm bekler:
+    # bir üçüncüsü gelirse bekleyeni GitHub iptal eder ve en son commit ölçülür.
+    concurrency:
+      group: tagger-eval
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
