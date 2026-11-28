@@ -1,6 +1,6 @@
 # Üye dosyası — Aysu Akdüzen (`aysu`)
 
-Kural seti sürüm 3.0 · 2026-11-27
+Kural seti sürüm 3.1 · 2026-11-28
 
 Bu dosyanın tek amacı: **Aysu'nun** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Aysu ile çalışan araç bu dosyayı uygular.

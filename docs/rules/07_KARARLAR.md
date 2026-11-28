@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.0 · 2026-11-27
+Kural seti sürüm 3.1 · 2026-11-28
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -70,6 +70,10 @@ Aysu bu sınırları onlarla teyit eder ve sonucu `docs/pilot/upload-rules.md`'y
 Hesaplar takma adlıdır: öğrenci bir takma ad seçer, sistem bir kez gösterilen bir token üretir; token
 özetlenerek saklanır. Gerçek isim, öğrenci numarası, e-posta istenmez ve saklanmaz. Okul girişi, e-posta
 doğrulaması gibi gerçek kimlik denetimi kapsam dışıdır.
+
+Takma ad kuralı (Arda, 28 Kasım): küçük harfe çevrilir; 3–32 karakter, yalnızca `a-z`, `0-9`, `_` ve `-`.
+Türkçe karakter ve boşluk yoktur; böylece hesap IRI'si temiz kalır ve "Ali" ile "ali" iki ayrı hesap
+olmaz. Token özetleri `data/accounts.sqlite`'ta durur, grafiğe girmez (`02` bölüm 2 ve 7).
 
 ## K-008 — Proof sayfasının zincir kontrolü
 
