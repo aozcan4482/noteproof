@@ -27,3 +27,4 @@ Not: 27 Kasım kayıtları o gün girilmedi; 28 Kasım'da, açıklamada tarihi b
 | 2026-11-28 | P07 | S1 | 1 | Added pseudonymous accounts with a one-time token stored only as a hash and the X-NoteProof-Token check | https://github.com/aozcan4482/noteproof/pull/44 | hayır |
 | 2026-11-28 | P07 | S3 | 1 | Added the note preview endpoint with type and size checks, parallel tag suggestion and copy check, and nothing saved | https://github.com/aozcan4482/noteproof/pull/48 | hayır |
 | 2026-11-28 | P07 | S4 | 1 | Added note registration with the PROV-O record, SHACL check, queueing for the daily timestamp and rollback on failure | https://github.com/aozcan4482/noteproof/pull/49 | hayır |
+| 2026-11-28 | P07 | S5 | 1 | Added the read endpoints for the note card, the proof file and the course vocabulary, checked against the web mock responses | - (commit yerelde; PR 29 Kasım'da açılacak) | hayır |
