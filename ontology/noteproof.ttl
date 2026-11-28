@@ -4,7 +4,7 @@
 # story:    S1, S2, S4, S6, S7
 # contract: 02#4 Veri modeli, 02#6 Proof dosyası
 # depends:  -
-# status:   wip
+# status:   stable
 #
 # NoteProof not ontolojisi: kayıt servisi (Arda), shape'ler (EYL-5), arama (Erdener) ve proof dosyası
 # (Burak, Erdener) bu dosyadaki adları kullanır. Burada yalnızca np: terimleri tanımlanır; schema:, prov:
@@ -20,7 +20,7 @@
 #   shape'lerinde denetlenir. rdfs:domain yalnızca tek bir sınıfa ait özelliklerde yazılır; noteHash,
 #   network, txid gibi hem not/proof hem timestamp'te geçen alanlarda domain yoktur.
 
-# NP-DECISION(K-001): np: öneki geçici namespace değeridir; core.ns.NAMESPACE ile aynı olmak zorundadır.
+# NP-DECISION(K-001): np: öneki kararlaştırılan namespace değeridir; core.ns.NAMESPACE ile aynı olmak zorundadır.
 @prefix np:     <https://github.com/aozcan4482/noteproof/ns#> .
 @prefix schema: <https://schema.org/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
