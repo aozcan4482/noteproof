@@ -1,0 +1,13 @@
+Yetkilendirme ve Kimlik Doğrulama
+
+Bitcoin'de kullanıcı adı yok, parola yok e haliyle şifremi unuttum diye basabileceğin bi tuş yok. Sistem parayı harcatmadan önce iki şeyi ayrı ayrı kontrol ediyor:
+1. Kimlik doğrulama -> Bu parayı harcamak isteyen kişi gerçekten o anahtarın sahibi mi? (Bunu dijital imza kanıtlıyor.)
+2. Yetkilendirme -> Paranın üstündeki kilit hangi şartları istiyor ve sen bunları sağlıyor musun?
+
+Çıktının üstündeki kilit dediğimiz şey aslında minik bi program -> buna locking script (scriptPubKey) deniyor. Parayı harcayan kişi buna karşılık kilidi açan veriyi (unlocking) sunuyor; düğüm de ikisini beraber çalıştırıp bakıyor, sonuç doğruysa "harca hakkındır" diyor. Bu iş için kullanılan Bitcoin Script dili yığın (stack) tabanlı ve bilerek sınırlı tutulmuş -> içinde döngü (loop) falan yok ki sonsuza kadar dönüp ağı kilitlemesin, her script illaki bi yerde bitsin. En klasik kilitler "bu açık anahtarın sahibi kimse o imzalasın" mantığıyla çalışıyor (P2PKH, P2WPKH, Taproot tarafında P2TR). Ama istersen çok daha karmaşık şartlar da yazabiliyorsun:
+
+Multisig:
+Mesela 2-of-3 yapıyorsun -> ortada 3 anahtar var ama bunlardan herhangi ikisi imzalamadan para yerinden oynamıyor. Şirket kasalarında tek kişi parayı alıp kaçmasın diye ya da anahtarlardan birini kaybedersem ortada kalmayayım diye yedek niyetine kullanılıyor.
+
+Zaman Kilitleri:
+Paraya vakit şartı koyma olayı. nLockTime ve CLTV "şu tarihten ya da şu blok yüksekliğinden önce bu paraya dokunamazsın" der. CSV ise biraz farklı -> çıktı oluştuktan sonra üstünden belli bi süre geçmeden harcanmasını engeller.
