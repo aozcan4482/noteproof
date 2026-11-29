@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T11:54:59.839Z",
+ "saved": "2026-11-29T12:36:05.346Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -1913,6 +1913,48 @@
     "ref": "",
     "prev": "ed1fe9f112f3ee3ebf2c60650cf066991cc1996caddc02a7a22cce12b65416fc",
     "hash": "7c4a07395a58d8a9880f3918783291197126a3a38509f47d29f07ad7908a7501"
+   },
+   {
+    "seq": 86,
+    "ts": "2026-11-29T12:33:12.782Z",
+    "member": "Erdener Çimen",
+    "process": "P07",
+    "story": "S7",
+    "hours": 0.5,
+    "description": "Drew the Merkle path as a tree on the proof page and added the signet check of the root in the OP_RETURN output",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/66",
+    "kind": "work",
+    "ref": "",
+    "prev": "7c4a07395a58d8a9880f3918783291197126a3a38509f47d29f07ad7908a7501",
+    "hash": "ba4a7a45c7d5c5983c1f6eb15a9aaf08d3a927bd5a7726cdf75ca8311cc00981"
+   },
+   {
+    "seq": 87,
+    "ts": "2026-11-29T12:33:56.912Z",
+    "member": "Erdener Çimen",
+    "process": "P13",
+    "story": "",
+    "hours": 0.5,
+    "description": "Updated the README with the current setup, run and test steps and wrote the user guide for the three users",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/68",
+    "kind": "work",
+    "ref": "",
+    "prev": "ba4a7a45c7d5c5983c1f6eb15a9aaf08d3a927bd5a7726cdf75ca8311cc00981",
+    "hash": "3865ffdee2df1d5d6d496d1df7a5f6838a07dc45faf29482406eff0611729ed0"
+   },
+   {
+    "seq": 88,
+    "ts": "2026-11-29T12:34:33.510Z",
+    "member": "Erdener Çimen",
+    "process": "P07",
+    "story": "S5",
+    "hours": 0.5,
+    "description": "Raised form field contrast, pointed the Merkle tree arrows to the parent and blocked double save requests",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/70",
+    "kind": "work",
+    "ref": "",
+    "prev": "3865ffdee2df1d5d6d496d1df7a5f6838a07dc45faf29482406eff0611729ed0",
+    "hash": "d39e288105eef3ef0610ac66e49abbf55b0c109f542691cbcc9e9091ae6ecea9"
    }
   ],
   "repoCheck": {
