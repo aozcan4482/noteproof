@@ -9,3 +9,7 @@
 # Test vektörleri byte byte aynı kalmalı: Windows'ta Git satır sonlarını değiştirseydi
 # sample_note.txt'nin SHA-256'sı, dolayısıyla bütün proof değişirdi (BRK-3).
 tests/vectors/* -text
+
+# BRK-5: signet'e yazılan ilk test notları. Proof'ları bu dosyaların byte'larına bağlı; satır sonu değişirse
+# hash'ler, dolayısıyla zincirdeki kök artık bu dosyalarla eşleşmez.
+docs/ops/brk5/notes/* -text

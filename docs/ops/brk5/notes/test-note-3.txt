@@ -1,0 +1,3 @@
+NoteProof BRK-5 test notu 3
+SEN0401 - OP_RETURN: 6a 20 ve ardindan 32 byte lik Merkle koku.
+Gunun butun notlari tek bir signet islemiyle zincire yazilir.
