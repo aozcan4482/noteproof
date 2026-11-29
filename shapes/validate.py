@@ -4,7 +4,7 @@
 # story:    S1, S4
 # contract: 02#5.2 Violation, Report, validate_note
 # depends:  ontology.vocab.Vocabulary
-# status:   wip
+# status:   stable
 """Bir notun grafiğini SHACL shape'lerinden geçirir (proposal'daki kayıt akışında adım 6).
 
 Kayıt servisi (Arda) notu kaydetmeden hemen önce `validate_note` çağırır; `Report.conforms` False ise

@@ -4,7 +4,7 @@
 # story:    S1, S4
 # contract: 02#4 NoteShape, 02#5.2 validate_note
 # depends:  ontology/courses.ttl (doğrulama sırasında sözlük grafiği veriye eklenir)
-# status:   wip
+# status:   stable
 #
 # Kaydedilmeye hazır bir notun SHACL shape'leri. Önizleme aşamasındaki AI önerisi burada denetlenmez;
 # yalnızca yazarın onayladığı hâl denetlenir (uyeler/eylem.md, tasarım notları).
@@ -17,7 +17,7 @@
 # Ders ve konunun sözlükte olup olmadığı, doğrulama sırasında veri grafiğine eklenen sözlük grafiğinden
 # (ontology/courses.ttl) skos:inScheme np:CourseScheme ile anlaşılır.
 
-# NP-DECISION(K-001): np: öneki geçici namespace değeridir; core.ns.NAMESPACE ile aynı olmak zorundadır.
+# NP-DECISION(K-001): np: öneki kararlaştırılan namespace değeridir; core.ns.NAMESPACE ile aynı olmak zorundadır.
 @prefix np:   <https://github.com/aozcan4482/noteproof/ns#> .
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .

@@ -4,7 +4,7 @@
 # story:    S3, S5
 # contract: -
 # depends:  -
-# status:   wip
+# status:   stable
 """Sözlükteki bütün ders ve konu kimliklerini tablo olarak yazar.
 
 Çalıştırma (repo kökünden): `python -m ontology.list`

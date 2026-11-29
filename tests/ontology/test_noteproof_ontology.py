@@ -4,7 +4,7 @@
 # story:    S1, S2, S4, S6, S7
 # contract: 02#4 Veri modeli, 02#6 Proof dosyası
 # depends:  -
-# status:   wip
+# status:   stable
 """ontology/noteproof.ttl ve ontology/context.jsonld testleri (EYL-4).
 
 Ontolojideki np: terimlerinin 02 bölüm 4 ve 6'daki adlarla birebir aynı olduğunu, her terimin iki dilde
@@ -19,18 +19,10 @@ import re
 from pathlib import Path
 
 import pytest
+import rdflib
+from rdflib.namespace import OWL, RDF, RDFS
 
-# NP-TODO(burak): pyproject.toml'da rdflib yok; "ontology" grubu eklenene kadar rdflib kurulu değilse
-# bu dosya hata vermek yerine atlanır, böylece main'deki diğer testler kırmızıya dönmez.
-rdflib = pytest.importorskip("rdflib")
-
-from rdflib.namespace import OWL, RDF, RDFS  # noqa: E402
-
-try:
-    from core.ns import NAMESPACE
-except ImportError:  # core/ henüz main'de değilse
-    # NP-TODO(arda): core.ns main'e girince bu yedek değer silinecek; değer K-001'deki geçici değerdir.
-    NAMESPACE = "https://github.com/aozcan4482/noteproof/ns#"
+from core.ns import NAMESPACE
 
 ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY_TTL = ROOT / "ontology" / "noteproof.ttl"
