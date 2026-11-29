@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Eylem düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-28)
+## Durum (2026-11-29)
 
-Biten (main'de): EYL-R1, EYL-R2 (#19) · EYL-2, EYL-3 (#16) · EYL-4 (#22) · EYL-5 (#23) · EYL-6 (#16 açıklaması)
-PR'da: EYL-1, EYL-2, EYL-3, EYL-4, EYL-5 `(done)` (branch: feature/S5-close-ontology-tasks; K-001 kararından sonra merge edilir)
+Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6
+PR'da: EYL-7 (branch: feature/S5-integration-checks)
 Sürüyor: —
-Beklediklerim: K-001 "Verildi" (Arda kabul eder, Erdener 07_KARARLAR.md'yi günceller) · EYL-7 için ARD-4 (#49) ve ERD-5 · EYL-8 için Aysu'nun pilot ders listesi
-Sıradaki adım: #49 merge edilince EYL-7: kayıt servisinin gerçek not grafiğini shape'lerden geçiren testleri incelemek
-Açık sorular: —
+Beklediklerim: EYL-8 için Aysu'nun pilot ders listesi (AYS-3, 2 Aralık) · EYL-9 için pilot
+Sıradaki adım: Aysu'nun listesi gelince EYL-8: pilot derslerinin ders ve konu kavramları
+Açık sorular: np:hasProof'u şu an hiçbir modül yazmıyor (arama proof dosyasına bakıyor) — Burak ve Erdener'e not
 
 ## Work log taslakları
 
@@ -22,5 +22,6 @@ Açık sorular: —
 | 2026-11-27 | P06 | S5 | 0.5 | Extracted the 14 chapters of Mastering Bitcoin 3rd ed. into topic IDs and drafted the Transactions hierarchy | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 20, #28) |
 | 2026-11-27 | P06 | S3 | 0.25 | Correction of entry 5: entry 5 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 21, #28) |
 | 2026-11-27 | P05 | S4 | 0.25 | Correction of entry 6: entry 6 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 22, #28) |
-| 2026-11-27 | P07 | S4 | 0.5 | Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review | https://github.com/aozcan4482/noteproof/pull/23 | hayır |
-| 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | PR_LINKI_F | hayır |
+| 2026-11-27 | P07 | S4 | 0.5 | Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review | https://github.com/aozcan4482/noteproof/pull/23 | evet (kayıt 84, #69) |
+| 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | https://github.com/aozcan4482/noteproof/pull/61 | evet (kayıt 85, #69) |
+| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | PR_LINKI_G | hayır |
