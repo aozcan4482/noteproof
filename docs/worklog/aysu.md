@@ -4,16 +4,16 @@ Bu dosyayı yalnızca Aysu düzenler (K-009). En üstteki "Durum" bölümü her 
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilen work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-29)
+## Durum (2026-11-29, akşam)
 
 Biten (main'de): AYS-R1 ve AYS-R2 (#30) · AYS-1 (#32) · AYS-2 (#33, KVKK eki #51)
-PR'da: —
-Sürüyor: AYS-3 `(part)` (#34 main'de; kalan: pilot dersleri listesi → Eylem, EYL-8 için, son tarih 2 Aralık) ·
-AYS-4 (Erdener'in `web/`, `search/` ve `docs/guide/` PR'larının incelemesi: #70 onaylandı, #68'de değişiklik istendi)
+PR'da: AYS-3 `(done)` (#78: pilot dersleri listesi `docs/pilot/courses.md` ve planın son hâli; Emine ve Eylem
+incelemesinde) · Bu devir notu (#76)
+Sürüyor: AYS-4 (Erdener'in `web/`, `search/` ve `docs/guide/` PR'larının incelemesi: #70 onaylandı, #68'de
+değişiklik istendi)
 Beklediklerim: `v0.3.0` (Burak) — AYS-5 deneme oturumu (1 Aralık) için · Uygulamanın oturumda hangi
-bilgisayarda çalışacağı (Arda) · Öğrencilerden pilot dersleri
-Sıradaki adım: AYS-5 hazırlığı (2–3 öğrenci, SEN0401 notlarıyla; not alma şablonu ve `docs/pilot/dry-run.md`) ·
-pilot dersleri listesi → Eylem
+bilgisayarda çalışacağı (Arda) · #68'de istenen üç maddenin kılavuza eklenmesi (Erdener)
+Sıradaki adım: AYS-5 hazırlığı (2–3 öğrenci, SEN0401 notlarıyla; not alma şablonu ve `docs/pilot/dry-run.md`)
 Açık sorular: Öğrencilerin yükleme istekleri (Word, 25 MB, kendi notunu silme düğmesi, ses kaydı) Arda'da
 (`docs/pilot/upload-rules.md` bölüm 6) · Kabul senaryolarındaki açık noktalar (S2, S4, S7) Arda ve Emine'de ·
 Değerlendirme seti için 9 not Emine'ye verilecek
@@ -30,10 +30,9 @@ Değerlendirme seti için 9 not Emine'ye verilecek
 | 2026-11-28 | P11 | S5 | 1 | Set up GitHub Desktop and the repository and checked the web pages on mock data for the review of web pull requests | https://github.com/aozcan4482/noteproof/pull/13 | evet (#60) |
 | 2026-11-28 | P09 | - | 0.25 | Recorded work-log entries 36 to 38 and 56 to 58 and opened and merged the work-log pull request | https://github.com/aozcan4482/noteproof/pull/37 | evet (#61) |
 | 2026-11-28 | P02 | S1 | 0.5 | Added the cross-border transfer of note text to the upload rules and the pilot consent text after the quality review | https://github.com/aozcan4482/noteproof/pull/51 | evet (#62) |
-| 2026-11-28 | P11 | - | 1 | Applied the quality review and the team lead's approval to the pilot plan: protocol columns, topic list rules, consent text and data rules | https://github.com/aozcan4482/noteproof/pull/34 | hayır |
-| 2026-11-29 | P09 | S5 | 1 | Reviewed the user guide and the accessibility changes of the web pages and asked for the KVKK, visibility and removal points in the guide | https://github.com/aozcan4482/noteproof/pull/68 | hayır |
+| 2026-11-28 | P11 | - | 1 | Applied the quality review and the team lead's approval to the pilot plan: protocol columns, topic list rules, consent text and data rules | https://github.com/aozcan4482/noteproof/pull/34 | evet (#100) |
+| 2026-11-29 | P09 | S5 | 1 | Reviewed the user guide and the accessibility changes of the web pages and asked for the KVKK, visibility and removal points in the guide | https://github.com/aozcan4482/noteproof/pull/68 | evet (#101) |
+| 2026-11-29 | P11 | - | 1 | Prepared the pilot course list with sources and bilingual topics from five syllabi for the vocabulary | https://github.com/aozcan4482/noteproof/pull/78 | evet (#102) |
+| 2026-11-29 | P09 | - | 0.25 | Wrote the work-log draft and handover note with the session status and every recorded entry | https://github.com/aozcan4482/noteproof/pull/76 | evet (#103) |
 
-Düzeltme kayıtları: #57 (#2 için) ve #58 (#4 için) girildi. Eski #2 ve #4'ün çıktısı repoya hiç konmamıştı;
-iş yeniden yapılıp #56'da teslim edildi.
-
-Chain head (#62): `9e5d61bf54b4246e4a941d6ca3408e2430e49f4e387d2cb1d2bfb2cf359d9e9f`
+Düzeltme kayıtları: #57 (#2 için) ve #58 (#4 için) girildi. Eski #2
