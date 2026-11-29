@@ -24,4 +24,4 @@ Açık sorular: np:hasProof'u şu an hiçbir modül yazmıyor (arama proof dosya
 | 2026-11-27 | P05 | S4 | 0.25 | Correction of entry 6: entry 6 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 22, #28) |
 | 2026-11-27 | P07 | S4 | 0.5 | Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review | https://github.com/aozcan4482/noteproof/pull/23 | evet (kayıt 84, #69) |
 | 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | https://github.com/aozcan4482/noteproof/pull/61 | evet (kayıt 85, #69) |
-| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | PR_LINKI_G | hayır |
+| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | #71 | hayır |
