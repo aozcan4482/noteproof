@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-28T23:46:47.177Z",
+ "saved": "2026-11-29T11:54:59.839Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -1885,6 +1885,34 @@
     "ref": "",
     "prev": "d44ee03ce0b28448587ff1f07321b92d1b6b549c0e5ef16239b6d3e4332558e8",
     "hash": "daa5c9fa24ba0bedd3313bbac66ebef0f12189a298250646c839acabaf1748a5"
+   },
+   {
+    "seq": 84,
+    "ts": "2026-11-29T11:52:26.010Z",
+    "member": "Eylem Sarıbal",
+    "process": "P07",
+    "story": "S4",
+    "hours": 0.5,
+    "description": "Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/23",
+    "kind": "work",
+    "ref": "",
+    "prev": "daa5c9fa24ba0bedd3313bbac66ebef0f12189a298250646c839acabaf1748a5",
+    "hash": "ed1fe9f112f3ee3ebf2c60650cf066991cc1996caddc02a7a22cce12b65416fc"
+   },
+   {
+    "seq": 85,
+    "ts": "2026-11-29T11:53:57.756Z",
+    "member": "Eylem Sarıbal",
+    "process": "P07",
+    "story": "S5",
+    "hours": 1,
+    "description": "Closed the ontology tasks EYL-1 to EYL-5: core.ns import, removed fallbacks and test skips, marked the files stable",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/61",
+    "kind": "work",
+    "ref": "",
+    "prev": "ed1fe9f112f3ee3ebf2c60650cf066991cc1996caddc02a7a22cce12b65416fc",
+    "hash": "7c4a07395a58d8a9880f3918783291197126a3a38509f47d29f07ad7908a7501"
    }
   ],
   "repoCheck": {
