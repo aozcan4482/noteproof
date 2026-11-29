@@ -201,3 +201,18 @@ legend { font-weight: 600; padding: 0; }
 @media (min-width: 720px) {
   main { padding: 24px; }
 }
+
+/* Proof sayfası: Merkle yolunun ağaç çizimi (kökten yaprağa) */
+.merkle-tree { list-style: none; padding: 0; margin: 12px 0; }
+.merkle-tree li { display: flex; justify-content: center; gap: 8px; position: relative; padding-bottom: 18px; }
+.merkle-tree li:last-child { padding-bottom: 0; }
+.merkle-tree li:not(:last-child)::after {
+  content: "↑"; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: var(--muted);
+  line-height: 18px;
+}
+.merkle-tree .node {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 11ch; padding: 4px 8px;
+  border: 1px solid var(--muted); border-radius: 6px; background: #fff;
+}
+.merkle-tree .node.own { background: var(--proven-bg); border-color: var(--proven-text); font-weight: 600; }
+.merkle-tree .node small { font-weight: 400; color: var(--muted); }

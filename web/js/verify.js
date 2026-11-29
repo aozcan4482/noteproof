@@ -77,6 +77,34 @@ export async function merkleRootFrom(noteHash, merklePath) {
   return bytesToHex(cur);
 }
 
+/**
+ * Ağaç çizimi için path'in her düzeyi, yapraktan köke: [{own, sibling, side, parent}].
+ * own: bu düzeyde notun dalındaki düğüm (ilki yaprak), sibling: kardeşi, side: kardeşin tarafı,
+ * parent: ikisinden hesaplanan üst düğüm. Son düzeyin parent'ı köktür. Boş path için boş liste.
+ */
+export async function merkleLevels(noteHash, merklePath) {
+  if (!HEX64.test(noteHash ?? "")) throw new TypeError("noteHash 64 karakter küçük harf hex olmalı.");
+  if (!isValidPath(merklePath)) throw new TypeError("merklePath biçimi geçersiz.");
+  const levels = [];
+  let cur = await sha256(Uint8Array.of(0x00), hexToBytes(noteHash));
+  for (const step of merklePath) {
+    const sibling = hexToBytes(step.sibling);
+    const parent =
+      step.side === "left"
+        ? await sha256(Uint8Array.of(0x01), sibling, cur)
+        : await sha256(Uint8Array.of(0x01), cur, sibling);
+    levels.push({ own: bytesToHex(cur), sibling: step.sibling, side: step.side, parent: bytesToHex(parent) });
+    cur = parent;
+  }
+  return levels;
+}
+
+/** Notun yaprak düğümü: SHA256(0x00 ‖ noteHash). Tek yapraklı ağaçta kökün kendisidir. */
+export async function leafOf(noteHash) {
+  if (!HEX64.test(noteHash ?? "")) throw new TypeError("noteHash 64 karakter küçük harf hex olmalı.");
+  return bytesToHex(await sha256(Uint8Array.of(0x00), hexToBytes(noteHash)));
+}
+
 /** Path, bu hash'i bu köke bağlıyor mu. Biçimi bozuk girdi için false (hata fırlatmaz). */
 export async function verifyMerkle(noteHash, merklePath, merkleRoot) {
   if (!HEX64.test(merkleRoot ?? "")) return false;
