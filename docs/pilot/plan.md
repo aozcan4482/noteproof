@@ -2,8 +2,8 @@
 
 Görev: AYS-3 · Sahip: aysu · İnceleyen: arda, emine · Kural seti sürüm 2.3
 
-**Durum: incelendi (28 Kasım).** Arda onayladı; Emine'nin yorumları işlendi. Önceki "öneri" maddeleri
-kesinleşti. Açık kalan tek madde: pilot dersleri listesi (bölüm 4), Eylem'e 2 Aralık'a kadar.
+**Durum: tamam (29 Kasım).** Arda onayladı; Emine'nin yorumları işlendi; önceki "öneri" maddeleri
+kesinleşti. Pilot dersleri listesi (bölüm 4) Eylem'e iletildi.
 Ölçüm protokolü (bölüm 6) pilot başlamadan önce kesinleşir ve pilot sırasında değişmez.
 
 ## 1. Amaç
@@ -40,18 +40,23 @@ tarih Arda ile konuşulur.
 | Nasıl bulunur | 3. ve 4. sınıf WhatsApp gruplarına duyuru; ankete katılanlara öncelik. Katılım gönüllüdür, karşılığında not ya da ödül yoktur |
 | Kimlik | Her gönüllü kendi takma adını seçer. Belgelerde `gönüllü-01` … diye anılır. Takma adla `gönüllü-NN` eşleşmesi yalnızca Aysu'nun bilgisayarında tutulur, repoya girmez |
 
-## 4. Dersler (Eylem'e iletilecek liste)
+## 4. Dersler (Eylem'e iletilen liste)
 
-Şu an sözlükte yalnızca SEN0401 (Blokzincir) var. Pilotta gönüllülerin kendi notlarını yükleyebilmesi
-için notlarının olduğu derslerin sözlüğe eklenmesi gerekir (EYL-8).
+Pilotta gönüllülerin kendi notlarını yükleyebilmesi için notlarının olduğu derslerin sözlükte olması
+gerekir (EYL-8). Öğrenciler SEN0401'e ek olarak dört ders istedi. Her dersin kaynağı, ana konuları ve alt
+konuları (Türkçe ve İngilizce, en çok üç düzey) `docs/pilot/courses.md`'de; liste 29 Kasım'da Eylem'e
+iletildi.
 
-Gönüllü kayıt formunda "Hangi derslerin notunu yükleyebilirsin?" sorusu sorulur. En çok
-işaretlenen 2–3 ders (SEN0401 dahil) 2 Aralık'tan önce Eylem'e iletilir.
-
-| Ders kodu | Ders adı | Kaç gönüllünün notu var |
+| Ders kodu | Ders adı | Durum |
 | --- | --- | --- |
-| SEN0401 | Özel Konular: Blokzincir | |
-| | | |
+| SEN0401 | Özel Konular: Blokzincir / Special Topics: Blockchain | Sözlükte var |
+| COM5031 | İşletim Sistemleri / Operating Systems | Eylem ekleyecek |
+| SEN0414 | İleri Programlama / Advanced Programming | Eylem ekleyecek |
+| SEN0415 | İleri Web Programlama / Advanced Web Programming | Eylem ekleyecek |
+| COM0418 | Görüntü İşleme / Image Processing | Eylem ekleyecek |
+
+Gönüllü kayıt formunda yine "Hangi derslerin notunu yükleyebilirsin?" sorulur. Listede olmayan bir ders
+çıkarsa Eylem'e ayrıca iletilir.
 
 ## 5. Görevler
 
@@ -162,4 +167,4 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 | --- | --- | --- |
 | Arda | Tarihler, ön koşullar, "öneri" maddeleri, ölçüm protokolü | Onaylandı (28 Kas) |
 | Emine | Ölçüm protokolü (O4 raporuna girecek), form soruları | Yorumları işlendi (28 Kas): 12 kişiye ulaşma, bulunma oranı, arama sırası ve ağ sütunları, konu listesi, 1 dakikalık ilk kullanım, Groq'un metni saklamaması, notların görünürlüğü, ham verinin erişimi ve silinmesi |
-| Eylem | Dersler listesi (bölüm 4) | Gönüllü kaydından sonra |
+| Eylem | Dersler listesi (bölüm 4) | İletildi (29 Kas): `docs/pilot/courses.md` |
