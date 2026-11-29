@@ -1,0 +1,15 @@
+# NOTEPROOF-FILE
+# module:   search
+# owner:    erdener         second: aysu
+# story:    S6
+# contract: 02#4 np:CopyWarning
+# depends:  register/registration.py (uyarıları yazan)
+# status:   wip
+#
+# Olası kopya uyarıları: sonraki not, önceki not ve benzerlik skoru. Önek satırları service.py'de eklenir.
+SELECT ?later ?earlier ?score WHERE {
+  ?warning a np:CopyWarning ;
+           np:laterNote ?later ;
+           np:earlierNote ?earlier ;
+           np:score ?score .
+}
