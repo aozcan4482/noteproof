@@ -30,9 +30,11 @@ status:   wip
     <section id="account-view" hidden>
       <form id="account-form">
         <label for="pseudonym">Takma ad</label>
-        <input id="pseudonym" name="pseudonym" type="text" autocomplete="off" required
-               pattern="[a-z0-9_]{3,30}" placeholder="ör. kuzgun">
-        <p class="hint">3–30 karakter: küçük harf, rakam ve alt çizgi. Gerçek adını ya da öğrenci numaranı yazma.</p>
+        <input id="pseudonym" name="pseudonym" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+               required minlength="3" maxlength="32" pattern="[a-z0-9_\-]{3,32}" placeholder="ör. mavi_kalem">
+        <p class="hint">
+          3–32 karakter: küçük harf, rakam, alt çizgi (_) ve tire (-). Gerçek adını ya da öğrenci numaranı yazma.
+        </p>
         <button class="primary block" type="submit">Hesap oluştur</button>
       </form>
     </section>

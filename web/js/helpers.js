@@ -124,6 +124,11 @@ const ERROR_TEXTS = {
   proof_pending: "Bu notun kanıtı henüz hazır değil.",
   preview_expired: "Önizlemenin süresi doldu. Dosyayı yeniden yükle.",
   shape_violation: "Etiketler kurallara uymuyor. Konuyu listeden seç.",
+  method_not_allowed: "Bu işlem desteklenmiyor. Sayfayı yenileyip yeniden dene.",
+  pseudonym_taken: "Bu takma ad alınmış. Başka bir takma ad seç.",
+  already_registered: "Bu dosya zaten kayıtlı. Kaydını aramadan bulabilirsin.",
+  invalid_request: "Bilgiler eksik ya da hatalı. Alanları kontrol edip yeniden dene.",
+  internal_error: "Sunucuda bir hata oldu. Biraz sonra yeniden dene.",
   network: "Sunucuya ulaşılamadı. Biraz sonra yeniden dene.",
 };
 

@@ -16,10 +16,17 @@ status:   wip
 export const API_BASE = "/api";
 
 /**
- * Sahte veri anahtarı. true iken api.js gerçek API yerine web/mock/*.json dosyalarını okur.
- * Kayıt servisi main'e girene kadar (ARD-3, ARD-4) açık kalır; Faz 2 entegrasyonunda false yapılır.
+ * Sahte veri anahtarı. true iken api.js bütün çağrılarda gerçek API yerine web/mock/*.json dosyalarını okur;
+ * sayfalar sunucu olmadan (ör. python -m http.server) denenebilir. Kayıt servisiyle çalışırken false'tur.
  */
-export const USE_MOCK = true;
+export const USE_MOCK = false;
+
+/**
+ * USE_MOCK kapalıyken de sahte veriden okunan uç noktalar: kayıt servisinde henüz yoklar.
+ * "vocabulary" = GET /api/vocabulary, "note" = GET /api/notes/{hash}, "proof" = GET /api/notes/{hash}/proof.
+ * NP-TODO(arda): ARD-5 main'e girince bu üçü listeden çıkarılacak (liste boş kalır).
+ */
+export const MOCK_ENDPOINTS = ["vocabulary", "note", "proof"];
 
 /** Sahte yanıtların klasörü; sayfalara göre göreli. */
 export const MOCK_BASE = "./mock";

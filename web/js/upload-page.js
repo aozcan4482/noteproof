@@ -14,7 +14,7 @@ status:   wip
  * - Onaya kadar hiçbir kayıt isteği gitmez; "Vazgeç" hiçbir istek göndermez.
  * - Konu yalnızca sözlük listesinden eklenir; serbest metinle konu yazılamaz.
  * - Kopya uyarısı hüküm değildir: metin "Olası kopya", bağlantı önceki notun kanıtıdır; skor gösterilmez.
- * Gerçek API'ye bağlanması ve S3/S4 kabul testleri ERD-4'tedir.
+ * Sözlük (GET /api/vocabulary) kayıt servisine gelene kadar sahte veriden okunur (config.js MOCK_ENDPOINTS).
  */
 
 import { ApiError, clearSession, confirmNote, createAccount, getSession, getVocabulary, previewNote } from "./api.js";
@@ -38,9 +38,16 @@ function show(viewId) {
   for (const id of VIEWS) $(id).hidden = id !== viewId;
 }
 
-function showError(err) {
-  $("error").textContent = errorText(err instanceof ApiError ? err.code : "unknown");
+function showError(err, text) {
+  $("error").textContent = text ?? errorText(err instanceof ApiError ? err.code : "unknown");
   $("error").hidden = false;
+}
+
+/** Token geçersizse (sunucu yeniden kuruldu, hesap silindi) oturum bırakılır ve hesap adımına dönülür. */
+function onUnauthorized(err) {
+  clearSession();
+  startPick();
+  showError(err);
 }
 
 function clearError() {
@@ -71,12 +78,14 @@ function startPick() {
 async function onCreateAccount(event) {
   event.preventDefault();
   clearError();
-  const pseudonym = $("pseudonym").value.trim();
   try {
-    await createAccount(pseudonym);
+    await createAccount($("pseudonym").value);
     startPick();
   } catch (err) {
-    showError(err);
+    // Sunucu kurala uymayan takma adı invalid_request ile reddeder; kullanıcıya kuralı söyleriz.
+    const rule = "Takma ad 3–32 karakter olmalı: küçük harf, rakam, _ ve -.";
+    if (err.code === "invalid_request") showError(err, rule);
+    else showError(err);
   }
 }
 
@@ -92,9 +101,8 @@ async function onFile(file) {
     preview = await previewNote(file);
   } catch (err) {
     $("pick-status").textContent = "";
-    if (err.code === "unauthorized") clearSession();
-    showError(err);
-    if (err.code === "unauthorized") startPick();
+    if (err.code === "unauthorized") onUnauthorized(err);
+    else showError(err);
     return;
   }
   renderReview(file.name);
@@ -231,7 +239,12 @@ async function onConfirm(event) {
     show("done-view");
   } catch (err) {
     if (err.code === "shape_violation") showViolations(err.violations);
-    else showError(err);
+    else if (err.code === "unauthorized") onUnauthorized(err);
+    else if (err.code === "preview_expired") {
+      preview = null;
+      startPick();
+      showError(err);
+    } else showError(err);
   }
 }
 
@@ -269,6 +282,10 @@ async function init() {
     showError(err);
   }
   $("account-form").addEventListener("submit", onCreateAccount);
+  // Takma ad sunucuda küçük harfe çevrilir; kullanıcı yazarken de küçük harfi görsün.
+  $("pseudonym").addEventListener("input", (event) => {
+    event.target.value = event.target.value.toLowerCase();
+  });
   $("change-account").addEventListener("click", () => {
     clearSession();
     startPick();
