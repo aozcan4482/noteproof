@@ -1,6 +1,6 @@
 # Üye dosyası — Aleyna Cebeci (`aleyna`)
 
-Kural seti sürüm 3.1 · 2026-11-28
+Kural seti sürüm 3.2 · 2026-11-29
 
 Bu dosyanın tek amacı: **Aleyna'nın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Aleyna ile çalışan araç bu dosyayı uygular.
