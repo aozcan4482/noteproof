@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T13:51:06.404Z",
+ "saved": "2026-11-29T17:59:03.040Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2095,6 +2095,20 @@
     "ref": "",
     "prev": "fadb12416d776df28ea28db94d40be5f05e5a83d250de3dcdcab6848b3714246",
     "hash": "0fa75df78c7e47eda628651776f98d695c26e9a79965cc842d1b80336144a5bc"
+   },
+   {
+    "seq": 99,
+    "ts": "2026-11-29T17:58:48.312Z",
+    "member": "Eylem Sarıbal",
+    "process": "P08",
+    "story": "S5",
+    "hours": 1,
+    "description": "Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/71",
+    "kind": "work",
+    "ref": "",
+    "prev": "0fa75df78c7e47eda628651776f98d695c26e9a79965cc842d1b80336144a5bc",
+    "hash": "597e892428f66368fef42e2510e3a82efb181af6f4075c3cb17ad87ad08f3887"
    }
   ],
   "repoCheck": {
