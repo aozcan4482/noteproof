@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T17:59:03.040Z",
+ "saved": "2026-11-29T19:03:14.584Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2109,6 +2109,62 @@
     "ref": "",
     "prev": "0fa75df78c7e47eda628651776f98d695c26e9a79965cc842d1b80336144a5bc",
     "hash": "597e892428f66368fef42e2510e3a82efb181af6f4075c3cb17ad87ad08f3887"
+   },
+   {
+    "seq": 100,
+    "ts": "2026-11-29T19:01:33.166Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1,
+    "description": "Applied the quality review and the team lead's approval to the pilot plan: protocol columns, topic list rules, consent text and data rules",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/34",
+    "kind": "work",
+    "ref": "",
+    "prev": "597e892428f66368fef42e2510e3a82efb181af6f4075c3cb17ad87ad08f3887",
+    "hash": "fdb65cca573a81484ae5fcb9fb38c26a40fb7f6e41e1c3613892da391fb7689a"
+   },
+   {
+    "seq": 101,
+    "ts": "2026-11-29T19:02:02.728Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "S5",
+    "hours": 1,
+    "description": "Reviewed the user guide and the accessibility changes of the web pages and asked for the KVKK, visibility and removal points in the guide",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/68",
+    "kind": "work",
+    "ref": "",
+    "prev": "fdb65cca573a81484ae5fcb9fb38c26a40fb7f6e41e1c3613892da391fb7689a",
+    "hash": "795de552637ae160cc18a584a07fc01e982b2b553415d8684641f69dd871bc7d"
+   },
+   {
+    "seq": 102,
+    "ts": "2026-11-29T19:02:27.731Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1,
+    "description": "Prepared the pilot course list with sources and bilingual topics from five syllabi for the vocabulary",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/78",
+    "kind": "work",
+    "ref": "",
+    "prev": "795de552637ae160cc18a584a07fc01e982b2b553415d8684641f69dd871bc7d",
+    "hash": "75df22ee0b956f40bd31ed3579c4a963dd267745519fc9c2e6331b7edec6a4df"
+   },
+   {
+    "seq": 103,
+    "ts": "2026-11-29T19:02:52.023Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "",
+    "hours": 0.25,
+    "description": "Wrote the work-log draft and handover note with the session status and every recorded entry",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/76",
+    "kind": "work",
+    "ref": "",
+    "prev": "75df22ee0b956f40bd31ed3579c4a963dd267745519fc9c2e6331b7edec6a4df",
+    "hash": "63a3036724c8ee34b3ded4487ba7ddc731c5f62f5f4227b7369e3e20357cae6e"
    }
   ],
   "repoCheck": {
