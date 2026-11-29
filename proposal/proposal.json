@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T13:25:12.212Z",
+ "saved": "2026-11-29T13:51:06.404Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2053,6 +2053,48 @@
     "ref": "",
     "prev": "cab1d0b1e284acfabf77d8b50108cf5ec24d1b5406cadcdce15daa7655c6057e",
     "hash": "c96b485cd317288d926cf3fa2a463765ce5a34959cdeb9052f245e4564ad9b75"
+   },
+   {
+    "seq": 96,
+    "ts": "2026-11-29T13:49:34.524Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P07",
+    "story": "S6",
+    "hours": 1,
+    "description": "Wrote nine evaluation notes for SEN0401 as yazar-02 (sen0401-010 to 018) with vocabulary topic IDs",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/56",
+    "kind": "work",
+    "ref": "",
+    "prev": "c96b485cd317288d926cf3fa2a463765ce5a34959cdeb9052f245e4564ad9b75",
+    "hash": "b3c118e0bf3a5c253095faa1cbde2a63a90c35172b26c2a758e357b211282f2a"
+   },
+   {
+    "seq": 97,
+    "ts": "2026-11-29T13:50:13.345Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P07",
+    "story": "S6",
+    "hours": 1,
+    "description": "Added Erdener's nine notes as yazar-03 (sen0401-019 to 027), renumbered them and checked them with the manifest test; evaluation set is now 27 of 60",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/56",
+    "kind": "work",
+    "ref": "",
+    "prev": "b3c118e0bf3a5c253095faa1cbde2a63a90c35172b26c2a758e357b211282f2a",
+    "hash": "fadb12416d776df28ea28db94d40be5f05e5a83d250de3dcdcab6848b3714246"
+   },
+   {
+    "seq": 98,
+    "ts": "2026-11-29T13:50:58.155Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed pull request 67 (first signet anchor): verified the three proofs offline and the root in the OP_RETURN on signet, ran the tests; checked the hash chain of log pull request 73 and approved both",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/67",
+    "kind": "work",
+    "ref": "",
+    "prev": "fadb12416d776df28ea28db94d40be5f05e5a83d250de3dcdcab6848b3714246",
+    "hash": "0fa75df78c7e47eda628651776f98d695c26e9a79965cc842d1b80336144a5bc"
    }
   ],
   "repoCheck": {
