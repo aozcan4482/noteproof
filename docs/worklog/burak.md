@@ -46,7 +46,7 @@ Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaral�
 | 2026-11-28 | P10 | S3 | 0.5 | Added the tagger measurement job to CI and the register package to the package list | https://github.com/aozcan4482/noteproof/pull/50 | hayır |
 | 2026-11-28 | P10 | S3 | 0.5 | Limited the tagger measurement in CI to one run at a time after two parallel runs hit the Groq rate limit | https://github.com/aozcan4482/noteproof/pull/60 | hayır |
 | 2026-11-29 | P10 | S5 | 1.5 | Reviewed the search, upload and proof-page pull requests with the open pull requests merged together and merged five of them in order | https://github.com/aozcan4482/noteproof/pull/66 | hayır |
-| 2026-11-29 | P12 | S2 | 2 | Anchored the first real daily Merkle root of three test notes on signet and verified their proofs offline and on chain | <BRK-5 PR linki> | hayır |
+| 2026-11-29 | P12 | S2 | 2 | Anchored the first real daily Merkle root of three test notes on signet and verified their proofs offline and on chain | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
 
 ## `anchor/` dosya rehberi
 
