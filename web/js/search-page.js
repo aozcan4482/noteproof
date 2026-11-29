@@ -99,7 +99,12 @@ function renderResults(results) {
 }
 
 async function runSearch() {
+  const submit = $("search-form").querySelector('button[type="submit"]');
   $("search-error").hidden = true;
+  // İstek sürerken: düğme kapalı, liste meşgul, sayaç satırı ekran okuyucuya "Aranıyor" der (aria-live).
+  submit.disabled = true;
+  $("results").setAttribute("aria-busy", "true");
+  $("result-count").textContent = "Aranıyor...";
   try {
     const { results } = await searchNotes({ course: $("course").value, topic: $("topic").value, q: $("q").value.trim() });
     renderResults(results);
@@ -108,6 +113,9 @@ async function runSearch() {
     $("empty").hidden = true;
     $("search-error").textContent = errorText(err.code);
     $("search-error").hidden = false;
+  } finally {
+    submit.disabled = false;
+    $("results").removeAttribute("aria-busy");
   }
 }
 

@@ -127,8 +127,14 @@ function node(hash, label, own) {
   return box;
 }
 
-function row(...nodes) {
+/**
+ * Ağacın bir satırı. up: bu satırdaki düğümlerin birleşip verdiği üst düğümün, bir üst satırdaki yeri
+ * ("left", "right" ya da "center"); ok o yöne çizilir. İlk satırın (kök) üstü yoktur.
+ */
+function row(up, ...nodes) {
   const li = document.createElement("li");
+  li.className = nodes.length === 2 ? "pair" : "single";
+  if (up) li.dataset.up = up;
   li.append(...nodes);
   return li;
 }
@@ -141,14 +147,16 @@ async function renderTree(proof) {
   const levels = await merkleLevels(proof.noteHash, proof.merklePath);
   const rows = [];
   const root = levels.length ? levels[levels.length - 1].parent : await leafOf(proof.noteHash);
-  rows.push(row(node(root, "kök", true)));
+  rows.push(row(null, node(root, "kök", true)));
+  let parentAt = "center"; // bir üst satırda notun dalındaki düğümün yeri
   for (let i = levels.length - 1; i >= 0; i--) {
     const { own, sibling, side } = levels[i];
     const ownNode = node(own, i === 0 ? "yaprak" : "senin dalın", true);
     const siblingNode = node(sibling, "kardeş", false);
-    rows.push(side === "left" ? row(siblingNode, ownNode) : row(ownNode, siblingNode));
+    rows.push(side === "left" ? row(parentAt, siblingNode, ownNode) : row(parentAt, ownNode, siblingNode));
+    parentAt = side === "left" ? "right" : "left";
   }
-  rows.push(row(node(proof.noteHash, "dosyanın hash'i", true)));
+  rows.push(row(parentAt, node(proof.noteHash, "dosyanın hash'i", true)));
   $("tree").replaceChildren(...rows);
 }
 
