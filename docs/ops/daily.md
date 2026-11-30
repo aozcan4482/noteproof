@@ -121,7 +121,7 @@ Gece cron'un çalıştırdığı işin txid'si sabah günlükten bu tabloya yaz�
 
 | Gece | Not sayısı | txid | Blok | Elle müdahale |
 | --- | --- | --- | --- | --- |
-| 30 Kas | | | | |
+| 30 Kas | 1 | `c769854c84390a5b165fc5fb88cf06a3cdde5be53f7b35d7dc21951f5bf0e440` | 333167 | yok |
 | 1 Ara | | | | |
 | 2 Ara | | | | |
 
