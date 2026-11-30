@@ -69,7 +69,7 @@ def _possible_copy_of(graph: "pyoxigraph.Store", note) -> str | None:
     return best[1] if best else None
 
 
-def note_card(graph: "pyoxigraph.Store", note_hash: str) -> dict | None:
+def note_card(graph: "pyoxigraph.Store", note_hash: str, root: pathlib.Path | None = None) -> dict | None:
     """02 bölüm 7'deki not kartı; not yoksa ya da hash geçersizse None."""
     try:
         note = _nn(note_iri(note_hash))
@@ -85,7 +85,9 @@ def note_card(graph: "pyoxigraph.Store", note_hash: str) -> dict | None:
     title = _first(graph, note, SCHEMA + "name")
     summary = _first(graph, note, SCHEMA + "abstract")
     course = _first(graph, note, f"{NAMESPACE}course")
-    has_proof = _first(graph, note, f"{NAMESPACE}hasProof") is not None
+    # Arama (Erdener, search/service.py) ile aynı kural: np:hasProof (sync_proofs bağladı) ya da proof dosyası
+    # (anchor.daily yazdı, eşitleme henüz çalışmadı). İki uç nokta aynı not için aynı rozeti göstermeli (#80).
+    proven = _first(graph, note, f"{NAMESPACE}hasProof") is not None or proof_file(note_hash, root).is_file()
 
     return {
         "noteHash": note_hash,
@@ -95,8 +97,7 @@ def note_card(graph: "pyoxigraph.Store", note_hash: str) -> dict | None:
         "summary": summary.value if summary is not None else "",
         "author": pseudonym.value if pseudonym is not None else "",
         "registeredAt": ended.value if ended is not None else "",
-        # np:hasProof'u proof eşitleme (ARD-6, register.sync_proofs) ekler.
-        "proofStatus": "proven" if has_proof else "pending",
+        "proofStatus": "proven" if proven else "pending",
         "possibleCopyOf": _possible_copy_of(graph, note),
     }
 

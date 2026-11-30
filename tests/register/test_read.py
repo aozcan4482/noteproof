@@ -120,14 +120,25 @@ def test_proof_of_unknown_note_is_404_not_found(client):
     assert_error(client.get(f"/api/notes/{'a' * 64}/proof"), 404, "not_found")
 
 
-def test_s5_note_card_matches_the_search_result_item(client):
-    # 02 bölüm 7: GET /api/notes/{hash} yanıtı /api/search sonucundaki öğeyle aynı biçimde. Arama (Erdener,
-    # search.router) üst konuyu arayınca alt konudaki notu da bulur; iki uç noktanın kartı birebir aynı olmalı.
-    note_hash = _register(client)
+def _card_and_search_item(client, note_hash: str) -> tuple[dict, dict]:
     card = client.get(f"/api/notes/{note_hash}").json()
     results = client.get("/api/search", params={"course": "Course_SEN0401", "topic": "Topic_Transactions"}).json()
     assert [r["noteHash"] for r in results["results"]] == [note_hash]
-    assert results["results"][0] == card
+    return card, results["results"][0]
+
+
+@pytest.mark.parametrize("proof_written", [False, True])
+def test_s5_note_card_matches_the_search_result_item(client, data_dir, proof_written):
+    # 02 bölüm 7: GET /api/notes/{hash} yanıtı /api/search sonucundaki öğeyle aynı. Arama (Erdener,
+    # search.router) üst konuyu arayınca alt konudaki notu da bulur; iki uç noktanın kartı birebir aynı olmalı,
+    # anchor.daily proof dosyasını yazdıktan sonra ve eşitleme (ARD-6) çalışmadan önce de (#80 review'u).
+    note_hash = _register(client)
+    if proof_written:
+        (data_dir / "proofs").mkdir()
+        (data_dir / "proofs" / f"{note_hash}.json").write_text("{}", encoding="utf-8")
+    card, item = _card_and_search_item(client, note_hash)
+    assert card == item
+    assert card["proofStatus"] == ("proven" if proof_written else "pending")
 
 
 def test_read_endpoints_need_no_token(client):
