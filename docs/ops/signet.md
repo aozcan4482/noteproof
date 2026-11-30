@@ -50,7 +50,7 @@ kalır ve cüzdan bakiyesi tam görünmez.
 | 2026-11-24 08:59 | **signet** | 332266 / 332266 | 1.00 | **false** (senkron tamam) |
 
 Not: Node 20 Kasım'da ve 23–24 Kasım gecesi bilgisayar kapandığı için durdu; her seferinde kaldığı yerden
-yeniden başlatıldı. Node kapalıyken günlük iş çalışamaz; işletim kılavuzu BRK-7'de yazılacak.
+yeniden başlatıldı. Node kapalıyken günlük iş çalışamaz; zamanlayıcı betiği node'u kendisi başlatır (`docs/ops/daily.md`).
 
 Kontrol komutu:
 
