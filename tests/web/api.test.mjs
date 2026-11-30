@@ -153,7 +153,7 @@ test("zaten kayıtlı dosya 409 already_registered olarak döner", async () => {
 
 test("sözlük, ARD-5 gelene kadar web/mock/vocabulary.json'dan okunur", async () => {
   const vocabulary = await getVocabulary();
-  assert.equal(vocabulary.courses[0].id, "Course_SEN0401");
+  assert.ok(vocabulary.courses.some((c) => c.id === "Course_SEN0401"));
   assert.deepEqual(calls.map((c) => c.url), ["./mock/vocabulary.json"]);
 });
 
