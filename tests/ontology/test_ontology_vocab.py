@@ -4,7 +4,7 @@
 # story:    S3, S4, S5
 # contract: 02#5.2 Concept, Vocabulary
 # depends:  -
-# status:   wip
+# status:   stable
 """ontology/courses.ttl ve ontology/vocab.py testleri (EYL-2, EYL-3).
 
 Gerçek sözlük dosyası üzerinde çalışır; bozuk sözlük örnekleri küçük Turtle metinleriyle kurulur.
@@ -17,15 +17,11 @@ import dataclasses
 import re
 
 import pytest
+import rdflib
+from rdflib.namespace import RDF, SKOS
 
-# NP-TODO(burak): pyproject.toml'da rdflib yok; "ontology" grubu eklenene kadar rdflib kurulu değilse
-# bu dosya hata vermek yerine atlanır, böylece main'deki diğer testler kırmızıya dönmez.
-rdflib = pytest.importorskip("rdflib")
-
-from rdflib.namespace import RDF, SKOS  # noqa: E402
-
-from ontology import list as ontology_list  # noqa: E402
-from ontology.vocab import COURSES_TTL, MAX_TOPIC_DEPTH, NAMESPACE, Concept, Vocabulary, VocabularyError  # noqa: E402
+from ontology import list as ontology_list
+from ontology.vocab import COURSES_TTL, MAX_TOPIC_DEPTH, NAMESPACE, Concept, Vocabulary, VocabularyError
 
 # Sözlükte yayımlanan kimlikler. Bir kimlik main'e girdikten sonra yeniden adlandırılmaz (03#7);
 # bu liste değişirse ekip haberdar edilmelidir (tagger, evalset/manifest.csv, arama).

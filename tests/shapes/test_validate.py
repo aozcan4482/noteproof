@@ -4,7 +4,7 @@
 # story:    S1, S4
 # contract: 02#5.2 Violation, Report, validate_note
 # depends:  -
-# status:   wip
+# status:   stable
 """shapes/note.shapes.ttl ve shapes/validate.py testleri (EYL-5).
 
 Kabul ölçütü: olumlu örnek uyuyor; dört olumsuz örnek adıyla reddediliyor (hash yok, ders yok,

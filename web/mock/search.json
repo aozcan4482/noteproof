@@ -32,7 +32,7 @@
       "title": "Merkle ağacı ve zaman damgası",
       "course": "Course_SEN0401",
       "topics": [
-        "Topic_MerkleTrees"
+        "Topic_Blockchain"
       ],
       "summary": "Merkle ağacının nasıl kurulduğunu ve kökün tek bir işlemle nasıl damgalandığını anlatır. Merkle path ile doğrulamayı gösterir.",
       "author": "gece_kusu",

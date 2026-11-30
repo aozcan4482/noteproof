@@ -56,7 +56,7 @@ status:   wip
 
     <div id="error" class="notice error" role="alert" hidden></div>
 
-    <!-- 4b/4c. Sonuç: doğrulama ERD-2, ağaç çizimi ve zincir kontrolü ERD-3 -->
+    <!-- 4b/4c. Sonuç: dosya ve Merkle yolu (verify.js), ağaç çizimi, zincir kontrolü (chain.js) -->
     <section id="result" class="card" hidden aria-live="polite">
       <div id="verdict" class="notice info"></div>
       <dl class="facts">
@@ -66,8 +66,14 @@ status:   wip
         <dt>Zaman</dt><dd id="r-time"></dd>
         <dt>İşlem</dt><dd id="r-txid" class="mono"></dd>
       </dl>
-      <h3>Merkle yolu</h3>
-      <ol id="r-path" class="mono"></ol>
+      <div id="chain" class="notice info" hidden></div>
+      <div id="tree-section" hidden>
+        <h3>Merkle yolu</h3>
+        <p class="hint">
+          Dosyanın hash'inden köke: her düzeyde senin dalın ve kardeşi birleşip bir üst düğümü verir.
+        </p>
+        <ol id="tree" class="merkle-tree" aria-label="Merkle yolu, kökten yaprağa"></ol>
+      </div>
       <p class="meta">Kök: <span id="r-root" class="mono"></span></p>
     </section>
 

@@ -4,28 +4,24 @@ Bu dosyayı yalnızca Eylem düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-26)
+## Durum (2026-11-29)
 
-Biten (main'de): —
-PR'da: EYL-2, EYL-3 (branch: feature/S5-course-vocabulary, `(part)`) · EYL-R1, EYL-R2 (branch: docs/vocabulary-scope)
+Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6
+PR'da: EYL-7 (branch: feature/S5-integration-checks)
 Sürüyor: —
-Beklediklerim: EYL-1 / K-001 namespace kararı (Arda) → EYL-2 ve EYL-3 bu karar ve EYL-R2 main'e girince `(done)` olur · `pyproject.toml`'a rdflib ve pyshacl (Burak)
-Sıradaki adım: EYL-4 `ontology/noteproof.ttl` ve `ontology/context.jsonld`; ardından EYL-5 shape'ler
-Açık sorular: NP-TODO(arda) ontology/vocab.py — core/ main'de olmadığı için yedek NAMESPACE kullanılıyor · NP-TODO(burak) tests/ontology — rdflib bağımlılığı · Düzenlenebilir Workbench dosyası kimde?
+Beklediklerim: EYL-8 için Aysu'nun pilot ders listesi (AYS-3, 2 Aralık) · EYL-9 için pilot
+Sıradaki adım: Aysu'nun listesi gelince EYL-8: pilot derslerinin ders ve konu kavramları
+Açık sorular: np:hasProof'u şu an hiçbir modül yazmıyor (arama proof dosyasına bakıyor) — Burak ve Erdener'e not
 
 ## Work log taslakları
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-26 | P07 | S5 | 2.5 | Wrote the SKOS course vocabulary and the Vocabulary reader with 24 tests | PR_LINKI_B | hayır |
-| 2026-11-26 | P06 | S5 | SAAT | Extracted the 14 chapters of Mastering Bitcoin 3rd ed. into topic IDs and drafted the Transactions hierarchy | PR_LINKI_A | hayır |
-
-### EYL-R1 ve EYL-R2 `main`'e girince (04 bölüm 9.1)
-
-Aynı Workbench oturumunda art arda, tek `log/...` PR'ında:
-
-- **Work** · P06 · S5 · gerçek saat · yukarıdaki ikinci satırın açıklaması · Kanıt: merge edilmiş PR A linki
-- **Correction of an entry** · Corrects entry no.: **5** · Saat: 0.25 · Kanıt: aynı PR linki ·
-  Açıklama: `Entry 5 was not done at the time; the chapter list was done and delivered in entry <no>`
-- **Correction of an entry** · Corrects entry no.: **6** · Saat: 0.25 · Kanıt: aynı PR linki ·
-  Açıklama: `Entry 6 was not done at the time; the Transactions SKOS draft was done and delivered in entry <no>`
+| 2026-11-26 | P07 | S5 | 2.5 | Wrote the SKOS course vocabulary and the Vocabulary reader with 24 tests | https://github.com/aozcan4482/noteproof/pull/16 | evet (kayıt 18, #26) |
+| 2026-11-27 | P05 | S4 | 1 | Wrote the note ontology (noteproof.ttl) and the JSON-LD context with 11 tests | https://github.com/aozcan4482/noteproof/pull/22 | evet (kayıt 19, #26) |
+| 2026-11-27 | P06 | S5 | 0.5 | Extracted the 14 chapters of Mastering Bitcoin 3rd ed. into topic IDs and drafted the Transactions hierarchy | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 20, #28) |
+| 2026-11-27 | P06 | S3 | 0.25 | Correction of entry 5: entry 5 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 21, #28) |
+| 2026-11-27 | P05 | S4 | 0.25 | Correction of entry 6: entry 6 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 22, #28) |
+| 2026-11-27 | P07 | S4 | 0.5 | Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review | https://github.com/aozcan4482/noteproof/pull/23 | evet (kayıt 84, #69) |
+| 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | https://github.com/aozcan4482/noteproof/pull/61 | evet (kayıt 85, #69) |
+| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | #71 | hayır |

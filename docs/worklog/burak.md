@@ -4,45 +4,49 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-28)
+## Durum (2026-11-29)
 
-Kural seti: 2.3 (#31 ile 3.0 bekliyor)
-Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-2 (#18)
-PR'da: BRK-4 (branch: `feature/S2-anchor-maintenance`)
-Sürüyor: BRK-1 — branch koruması açık, "CI yeşil" şartı eksik (Arda) · BRK-3 — vektörler main'de (#20); Erdener'in `tests/web/` testi bekleniyor
-Beklediklerim: Erdener — vektör testi (BRK-3) · Arda — CI şartı, K-001 (BRK-5), `v0.3.0` kararı, #31 onayı
-Sıradaki adım: #31 merge edilince `CODEOWNERS`'a `AGENTS.md` ve `docs/rules/`; K-001 kapanınca BRK-5
-Açık sorular: Workbench kayıtları henüz girilmedi (ilk numara 28) · `v0.3.0` ertelensin mi? · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
-Not: #2, #5, #8, #20 ve #25'i kural 04 bölüm 6.7'nin aksine ben merge ettim; PR'lara açıklama yazıldı.
+Kural seti: 3.2
+Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-2 (#18) · BRK-4 (#35) · BRK-1 (#14; "Require status checks" ile `test` zorunlu, 29 Kas) · BRK-3 (#20; tarayıcı tarafı Erdener'in #59'u)
+PR'da: BRK-5 — signet'te ilk gerçek timestamp (branch: `feature/S2-first-signet-anchor`)
+Sürüyor: —
+Beklediklerim: Arda — `v0.3.0` kararı (BRK-9) · Aleyna — tagger-eval'de 429 için bekleme (#60 ile aynı anda tek ölçüm çalışıyor)
+Sıradaki adım: BRK-6 — K-008: public signet API adaylarının (mempool.space, blockstream.info) CORS'unu ve bu PR'daki gerçek proof'la `web/js/chain.js`'i doğrula, adresleri Erdener'e bildir
+Açık sorular: `v0.3.0` ertelensin mi? · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-20 | P06 | S2 | 2 | Summarised Nakamoto sections 3, 7 and 8 and mapped them to the anchor/ timestamp files | https://github.com/aozcan4482/noteproof/commit/b5a7263800c485c3529e27f2ef8c41912a1ad4b9 | hayır |
-| 2026-11-20 | P06 | S2 | 2 | Summarised the Mastering Bitcoin OP_RETURN section and wrote the end-to-end anchoring flow with a source-to-test table | https://github.com/aozcan4482/noteproof/commit/d6a97f0927566266bc47c48aad7db63f29d266b4 | hayır |
-| 2026-11-23 | P12 | S2 | 2 | Restarted the signet node, created the noteproof wallet and documented the node setup in docs/ops/signet.md | https://github.com/aozcan4482/noteproof/commit/e6187681acb160d478ecc9adbda4965f9f1928e1 | hayır |
-| 2026-11-24 | P12 | S2 | 1.5 | Finished the signet sync, confirmed the faucet coins and completed the BRK-R2 signet record | https://github.com/aozcan4482/noteproof/commit/0d194e3a6905cf9e26d5f6445eb0482178232951 | hayır |
-| 2026-11-24 | P10 | S2 | 0.5 | Reviewed the TestBranch pull request, ran its 61 tests and requested removal of the personal log | https://github.com/aozcan4482/noteproof/pull/3 | hayır |
-| 2026-11-25 | P10 | - | 1 | Reviewed the open pull request queue and merged the approved UI sketches pull request into main | https://github.com/aozcan4482/noteproof/pull/4 | hayır |
-| 2026-11-26 | P10 | - | 1 | Merged the approved BRK-R1 and BRK-R2 pull requests into main and deleted their branches | https://github.com/aozcan4482/noteproof/pull/5 | hayır |
-| 2026-11-26 | P10 | - | 1 | Moved the old personal progress log into the work-log file and closed the BRK-0 task | https://github.com/aozcan4482/noteproof/pull/8 | hayır |
-| 2026-11-27 | P10 | - | 2.5 | Tested and merged seven approved pull requests and reviewed the web skeleton and work-log pull requests | https://github.com/aozcan4482/noteproof/pull/13 | hayır |
-| 2026-11-27 | P10 | - | 1.5 | Added the build system, package list, dependency groups, CODEOWNERS and ignore rules for BRK-1 | https://github.com/aozcan4482/noteproof/pull/14 | hayır |
-| 2026-11-27 | P10 | - | 1 | Wrote the general CI workflow with a verified Bitcoin Core download and a regtest check that cannot be skipped | https://github.com/aozcan4482/noteproof/pull/18 | hayır |
-| 2026-11-27 | P09 | S7 | 1 | Generated the shared Merkle test vectors and a sample note with its proof and tested them against anchor/ | https://github.com/aozcan4482/noteproof/pull/20 | hayır |
+| 2026-11-20 | P06 | S2 | 2 | Summarised Nakamoto sections 3, 7 and 8 and mapped them to the anchor/ timestamp files | https://github.com/aozcan4482/noteproof/commit/b5a7263800c485c3529e27f2ef8c41912a1ad4b9 | evet |
+| 2026-11-20 | P06 | S2 | 2 | Summarised the Mastering Bitcoin OP_RETURN section and wrote the end-to-end anchoring flow with a source-to-test table | https://github.com/aozcan4482/noteproof/commit/d6a97f0927566266bc47c48aad7db63f29d266b4 | evet |
+| 2026-11-23 | P12 | S2 | 2 | Restarted the signet node, created the noteproof wallet and documented the node setup in docs/ops/signet.md | https://github.com/aozcan4482/noteproof/commit/e6187681acb160d478ecc9adbda4965f9f1928e1 | evet |
+| 2026-11-24 | P12 | S2 | 1.5 | Finished the signet sync, confirmed the faucet coins and completed the BRK-R2 signet record | https://github.com/aozcan4482/noteproof/commit/0d194e3a6905cf9e26d5f6445eb0482178232951 | evet |
+| 2026-11-24 | P10 | S2 | 0.5 | Reviewed the TestBranch pull request, ran its 61 tests and requested removal of the personal log | https://github.com/aozcan4482/noteproof/pull/3 | evet |
+| 2026-11-25 | P10 | - | 1 | Reviewed the open pull request queue and merged the approved UI sketches pull request into main | https://github.com/aozcan4482/noteproof/pull/4 | evet |
+| 2026-11-26 | P10 | - | 1 | Merged the approved BRK-R1 and BRK-R2 pull requests into main and deleted their branches | https://github.com/aozcan4482/noteproof/pull/5 | evet |
+| 2026-11-26 | P10 | - | 1 | Moved the old personal progress log into the work-log file and closed the BRK-0 task | https://github.com/aozcan4482/noteproof/pull/8 | evet |
+| 2026-11-27 | P10 | - | 2.5 | Tested and merged seven approved pull requests and reviewed the web skeleton and work-log pull requests | https://github.com/aozcan4482/noteproof/pull/13 | evet |
+| 2026-11-27 | P10 | - | 1.5 | Added the build system, package list, dependency groups, CODEOWNERS and ignore rules for BRK-1 | https://github.com/aozcan4482/noteproof/pull/14 | evet |
+| 2026-11-27 | P10 | - | 1 | Wrote the general CI workflow with a verified Bitcoin Core download and a regtest check that cannot be skipped | https://github.com/aozcan4482/noteproof/pull/18 | evet |
+| 2026-11-27 | P09 | S7 | 1 | Generated the shared Merkle test vectors and a sample note with its proof and tested them against anchor/ | https://github.com/aozcan4482/noteproof/pull/20 | evet |
 
-### BRK-R1 ve BRK-R2 `main`'de: girilecek düzeltme kayıtları (04 bölüm 9.1)
+### Düzeltme kayıtları (04 bölüm 9.1)
 
-Aynı Workbench oturumunda art arda, tek `log/...` PR'ında:
+Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaralı kaydın düzeltmesi 74 (68–69'u gösteriyor).
 
-- **Correction of an entry** · Corrects entry no.: **9** · Saat: 0.25 · Kanıt: merge edilmiş BRK-R1 PR linki ·
-  Açıklama (Burak'a sorulacak: eski iş hiç yapılmadı mı, yapılıp repoya mı konmadı?):
-  `Output of entry 9 was never committed; the timestamp design summary was redone and delivered in entry <no>`
-  ya da `... was not done; ...` · BRK-R1 PR: https://github.com/aozcan4482/noteproof/pull/2
-- **Correction of an entry** · Corrects entry no.: **10** · Saat: 0.25 · Kanıt: https://github.com/aozcan4482/noteproof/pull/5 ·
-  Açıklama (aynı soru): `Output of entry 10 was never committed; the signet node and faucet coins were redone and recorded in entry <no>`
-  ya da `... was not done; ...`
+### 28 Kasım'dan kalanlar ve 29 Kasım
+
+28 Kasım'ın işi; Workbench'e girerken açıklamanın başına "On 28 Nov " eklenir (kayıt girildiği günün tarihini alır).
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-28 | P10 | - | 1 | Added httpx to the dev dependencies, scoped the regtest check to its file and added the rule set paths to CODEOWNERS | https://github.com/aozcan4482/noteproof/pull/43 | hayır |
+| 2026-11-28 | P10 | S1 | 1.5 | Reviewed the register pull requests 41, 44, 48 and 49 by running their tests and API checks with main and merged them | https://github.com/aozcan4482/noteproof/pull/49 | hayır |
+| 2026-11-28 | P10 | S3 | 0.5 | Added the tagger measurement job to CI and the register package to the package list | https://github.com/aozcan4482/noteproof/pull/50 | hayır |
+| 2026-11-28 | P10 | S3 | 0.5 | Limited the tagger measurement in CI to one run at a time after two parallel runs hit the Groq rate limit | https://github.com/aozcan4482/noteproof/pull/60 | hayır |
+| 2026-11-29 | P10 | S5 | 1.5 | Reviewed the search, upload and proof-page pull requests with the open pull requests merged together and merged five of them in order | https://github.com/aozcan4482/noteproof/pull/66 | hayır |
+| 2026-11-29 | P12 | S2 | 2 | Anchored the first real daily Merkle root of three test notes on signet and verified their proofs offline and on chain | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
 
 ## `anchor/` dosya rehberi
 

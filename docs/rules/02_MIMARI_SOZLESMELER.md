@@ -1,6 +1,6 @@
 # 02 — Mimari ve sabit sözleşmeler
 
-Kural seti sürüm 3.0 · 2026-11-27
+Kural seti sürüm 3.2 · 2026-11-29
 
 Bu dosyanın tek amacı: **hangi kodun nerede duracağını, kimin olduğunu ve modüllerin birbirine hangi
 sabit arayüzlerle bağlandığını** tanımlamak. Yedi ayrı araçla yazılan kodun birleşince çalışması bu
@@ -68,6 +68,7 @@ data/notes/<hash>.<uzantı>    yüklenen not dosyaları
 data/text/<hash>.txt          çıkarılan metin
 data/graph/                   Oxigraph deposu
 data/noteproof.sqlite         timestamp kuyruğu
+data/accounts.sqlite          hesaplar ve token özetleri (yalnızca register/; sır grafiğe girmez)
 data/proofs/<hash>.json       üretilen proof dosyaları
 ```
 
@@ -320,6 +321,10 @@ Sunan: `register/app.py` (arda). Kullanan: `web/` (erdener). Taban yol `/api`. �
 | `GET /api/notes/{hash}/proof` | — | `200` proof dosyası (bölüm 6) ya da `404` hata kodu `proof_pending` |
 | `GET /api/search?course=&topic=&q=` | — | `200 {"results": [not kartı, ...]}` |
 
+Takma ad sunucuda boşluklardan arındırılıp küçük harfe çevrilir; 3–32 karakterdir ve yalnızca `a-z`, `0-9`,
+`_` ve `-` içerir (K-007). Kurala uymayan takma ad `422 invalid_request`, başka bir hesapta kullanılan
+takma ad `409 pseudonym_taken` döner.
+
 Önizleme yanıtı:
 
 ```json
@@ -367,8 +372,13 @@ Hata biçimi her uç noktada aynıdır:
 | 401 | `unauthorized` | Token yok ya da geçersiz |
 | 404 | `not_found` | Not yok |
 | 404 | `proof_pending` | Not var, proof henüz üretilmedi |
+| 405 | `method_not_allowed` | Uç nokta var ama bu HTTP metoduyla çağrılamaz |
+| 409 | `pseudonym_taken` | `POST /api/accounts`: takma ad başka bir hesapta kullanılıyor |
+| 409 | `already_registered` | `POST /api/notes`: bu hash zaten kayıtlı |
 | 410 | `preview_expired` | `previewToken` süresi doldu ya da bilinmiyor |
+| 422 | `invalid_request` | Gövde ya da parametre biçimi bozuk (eksik alan, geçersiz takma ad, boş başlık); SHACL denetimine gelinmedi |
 | 422 | `shape_violation` | SHACL ihlali; `violations` dolu gelir |
+| 500 | `internal_error` | Sunucuda beklenmeyen hata |
 
 Arayüz kullanıcıya `code` değerine göre kendi Türkçe metnini gösterir.
 

@@ -4,7 +4,7 @@ module:   web
 owner:    erdener         second: aysu
 story:    S7
 contract: 02#6 proof dosyası, 02#7 GET /api/notes/{hash}/proof
-depends:  web/js/api.js
+depends:  web/js/api.js, web/js/verify.js, web/js/chain.js
 status:   wip
 */
 /**
@@ -14,12 +14,16 @@ status:   wip
  * seçtiği yerel proof dosyasından. Sunucuya ulaşılamazsa sayfa yerel dosyaya yönlendirir; böylece
  * arşivin sunucusu kapalıyken de çalışır (S7).
  *
- * Bu iskelette kanıt dosyası okunur ve alanları gösterilir. Hash ve Merkle doğrulaması (verify.js)
- * ERD-2'de, ağaç çizimi ve zincir kontrolü (chain.js) ERD-3'te eklenir.
+ * Not dosyasının hash'i ve Merkle yolu tarayıcıda doğrulanır (verify.js); dosya cihazdan çıkmaz.
+ * Yol, yapraktan köke bir ağaç olarak çizilir. Dosya doğrulanırsa kökün zincirde olup olmadığı public bir
+ * signet API'sinden denetlenir (chain.js); bu adım arşivin sunucusuna hiç gitmez.
  */
 
 import { getProof } from "./api.js";
 import { errorText, formatDateTime, shortHash } from "./helpers.js";
+import { chainText, checkOnChain } from "./chain.js";
+import { SIGNET_EXPLORER_TX_URL } from "./config.js";
+import { leafOf, merkleLevels, verifyProof } from "./verify.js";
 
 const $ = (id) => document.getElementById(id);
 const HEX64 = /^[0-9a-f]{64}$/;
@@ -42,17 +46,6 @@ function showFileName(inputId, labelId) {
   $(inputId).addEventListener("change", () => {
     $(labelId).textContent = $(inputId).files[0]?.name ?? "Dosya seçilmedi";
   });
-}
-
-/** Proof dosyasının 02 bölüm 6'daki biçime uyup uymadığına kaba bir bakış. Asıl kontrol verify.js'te. */
-function looksLikeProof(proof) {
-  return (
-    proof &&
-    HEX64.test(proof.noteHash ?? "") &&
-    HEX64.test(proof.merkleRoot ?? "") &&
-    Array.isArray(proof.merklePath) &&
-    proof.merklePath.every((s) => (s.side === "left" || s.side === "right") && HEX64.test(s.sibling ?? ""))
-  );
 }
 
 async function readLocalProof(file) {
@@ -85,21 +78,103 @@ async function loadProof() {
   return readLocalProof(file);
 }
 
-function renderProof(proof) {
-  $("verdict").textContent = "Kanıt dosyası okundu. Dosyanın bu kanıtla doğrulanması bir sonraki sürümde eklenecek.";
+/** Doğrulama sonucunun kutu rengi ve kullanıcıya gösterilen metni. */
+function verdictOf(check) {
+  if (check.ok) {
+    return [
+      "success",
+      "Kanıtlandı: bu dosya kayıtlı dosyanın aynısı ve Merkle yolu kanıttaki köke varıyor.",
+    ];
+  }
+  if (check.reason === "hash_mismatch") {
+    return [
+      "error",
+      "Bu dosya kayıtlı dosya değil. Dosyanın hash'i kanıttaki hash'le eşleşmiyor; " +
+        "dosya değiştirilmiş ya da başka bir dosya seçilmiş.",
+    ];
+  }
+  if (check.reason === "root_mismatch") {
+    return ["error", "Kanıt dosyası bozuk: Merkle yolu kanıttaki köke varmıyor."];
+  }
+  return ["error", "Bu kanıt dosyası NoteProof'un kurallarıyla üretilmemiş (hash algoritması ya da önekler farklı)."];
+}
+
+/** İşlem kimliği; gezgin adresi varsa (K-008) işlemi signet gezgininde açan bağlantı. */
+function renderTxid(proof) {
+  const short = shortHash(proof.txid ?? "");
+  if (SIGNET_EXPLORER_TX_URL && proof.network === "signet" && proof.txid) {
+    const link = document.createElement("a");
+    link.href = `${SIGNET_EXPLORER_TX_URL}${proof.txid}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = short;
+    $("r-txid").replaceChildren(link);
+  } else {
+    $("r-txid").textContent = short;
+  }
+}
+
+function node(hash, label, own) {
+  const box = document.createElement("span");
+  box.className = own ? "node own" : "node";
+  const value = document.createElement("span");
+  value.className = "mono";
+  value.textContent = shortHash(hash);
+  value.title = hash;
+  const caption = document.createElement("small");
+  caption.textContent = label;
+  box.append(value, caption);
+  return box;
+}
+
+function row(...nodes) {
+  const li = document.createElement("li");
+  li.append(...nodes);
+  return li;
+}
+
+/**
+ * Merkle yolunun ağaç çizimi, kökten yaprağa: her satırda notun dalındaki düğüm (vurgulu) ve kardeşi,
+ * gerçek yerlerinde (sol/sağ). En altta dosyanın hash'i. Ekran okuyucu için sıralı bir liste.
+ */
+async function renderTree(proof) {
+  const levels = await merkleLevels(proof.noteHash, proof.merklePath);
+  const rows = [];
+  const root = levels.length ? levels[levels.length - 1].parent : await leafOf(proof.noteHash);
+  rows.push(row(node(root, "kök", true)));
+  for (let i = levels.length - 1; i >= 0; i--) {
+    const { own, sibling, side } = levels[i];
+    const ownNode = node(own, i === 0 ? "yaprak" : "senin dalın", true);
+    const siblingNode = node(sibling, "kardeş", false);
+    rows.push(side === "left" ? row(siblingNode, ownNode) : row(ownNode, siblingNode));
+  }
+  rows.push(row(node(proof.noteHash, "dosyanın hash'i", true)));
+  $("tree").replaceChildren(...rows);
+}
+
+/** Zincir kontrolü sonucu gelince kutuyu doldurur; dosya doğrulanmadıysa çağrılmaz. */
+async function renderChain(proof) {
+  const box = $("chain");
+  box.className = "notice info";
+  box.textContent = "Zincir kontrol ediliyor...";
+  const result = await checkOnChain(proof);
+  const [kind, text] = chainText(result);
+  box.className = `notice ${kind}`;
+  box.textContent = text;
+}
+
+function renderProof(proof, check) {
+  const [kind, text] = verdictOf(check);
+  $("verdict").className = `notice ${kind}`;
+  $("verdict").textContent = text;
   $("r-hash").textContent = shortHash(proof.noteHash);
   $("r-network").textContent = proof.network ?? "—";
   $("r-block").textContent = Number.isInteger(proof.blockHeight) ? `#${proof.blockHeight.toLocaleString("tr")}` : "—";
   $("r-time").textContent = formatDateTime(proof.blockTime);
-  $("r-txid").textContent = shortHash(proof.txid ?? "");
-  $("r-path").replaceChildren(
-    ...proof.merklePath.map((step) => {
-      const li = document.createElement("li");
-      li.textContent = `${step.side === "left" ? "sol" : "sağ"} kardeş: ${shortHash(step.sibling)}`;
-      return li;
-    }),
-  );
+  renderTxid(proof);
   $("r-root").textContent = shortHash(proof.merkleRoot);
+  $("tree-section").hidden = !check.ok;
+  $("chain").hidden = !check.ok;
   $("result").hidden = false;
 }
 
@@ -107,18 +182,23 @@ async function onSubmit(event) {
   event.preventDefault();
   $("error").hidden = true;
   $("result").hidden = true;
-  if (!$("note-file").files[0]) {
+  const noteFile = $("note-file").files[0];
+  if (!noteFile) {
     showError("Not dosyasını seç.");
     return;
   }
   const proof = await loadProof();
   if (!proof) return;
-  if (!looksLikeProof(proof)) {
+  const check = await verifyProof(new Uint8Array(await noteFile.arrayBuffer()), proof);
+  if (check.reason === "bad_proof") {
     showError("Kanıt dosyası okunamadı. NoteProof'tan indirilen .json dosyasını seç.");
     return;
   }
-  // ERD-2: verifyProof(fileBytes, proof) → {ok, reason}; Kanıtlandı / Değiştirilmiş rozeti.
-  renderProof(proof);
+  renderProof(proof, check);
+  if (check.ok) {
+    await renderTree(proof);
+    await renderChain(proof);
+  }
 }
 
 function init() {

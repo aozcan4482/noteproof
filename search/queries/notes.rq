@@ -1,0 +1,26 @@
+# NOTEPROOF-FILE
+# module:   search
+# owner:    erdener         second: aysu
+# story:    S5
+# contract: 02#4 veri modeli, 02#5.6 NoteCard
+# depends:  register/registration.py (üçlüleri yazan)
+# status:   wip
+#
+# Not kartlarının alanları; her konu için bir satır döner, service.py satırları nota göre toplar.
+# Önek satırları (np:, schema:, prov:) service.py'de eklenir: namespace yalnızca core/ns.py'de yazılır.
+# FILTERS işaretli satırın yerine ders ve konu süzgeçleri (VALUES) gelir;
+# değerler sözlükte denetlenmiş IRI'lerdir.
+SELECT ?note ?hash ?title ?abstract ?course ?topic ?author ?registeredAt ?proof WHERE {
+  #FILTERS
+  ?note a np:Note ;
+        np:noteHash ?hash ;
+        schema:name ?title ;
+        np:course ?course ;
+        np:topic ?topic ;
+        prov:wasAttributedTo ?account ;
+        prov:wasGeneratedBy ?registration .
+  ?registration prov:endedAtTime ?registeredAt .
+  OPTIONAL { ?account schema:alternateName ?author }
+  OPTIONAL { ?note schema:abstract ?abstract }
+  OPTIONAL { ?note np:hasProof ?proof }
+}

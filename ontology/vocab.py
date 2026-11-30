@@ -4,7 +4,7 @@
 # story:    S3, S4, S5
 # contract: 02#5.2 Concept, Vocabulary
 # depends:  core.ns.NAMESPACE
-# status:   wip
+# status:   stable
 """Ders ve konu sözlüğünün okuyucusu.
 
 `ontology/courses.ttl` dosyasını RDFLib ile okur ve diğer modüllere tek bir arayüz sunar:
@@ -26,11 +26,7 @@ from pathlib import Path
 import rdflib
 from rdflib.namespace import RDF, SKOS
 
-try:
-    from core.ns import NAMESPACE
-except ImportError:  # core/ henüz main'de değilse
-    # NP-TODO(arda): core.ns main'e girince bu yedek değer silinecek; değer K-001'deki geçici değerdir.
-    NAMESPACE = "https://github.com/aozcan4482/noteproof/ns#"
+from core.ns import NAMESPACE  # NP-CONTRACT(02#5.1): namespace yalnızca core.ns'ten gelir
 
 COURSES_TTL = Path(__file__).with_name("courses.ttl")
 SCHEME_ID = "CourseScheme"
