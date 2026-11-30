@@ -82,8 +82,10 @@ def test_s7_acceptance_synced_proof_makes_the_note_proven(client, data_dir):
     ts = f"{NAMESPACE}timestamp/{SAMPLE_PROOF['txid']}"
     assert _objects(ts, "http://www.w3.org/1999/02/22-rdf-syntax-ns#type") == [f"{NAMESPACE}DailyTimestamp"]
     assert _objects(ts, f"{NAMESPACE}merkleRoot") == [SAMPLE_PROOF["merkleRoot"]]
-    # Arama (Erdener) aynı notu artık "Kanıtlandı" gösterir.
+    # Arama (Erdener) ve not kartı (ARD-5) aynı notu artık "Kanıtlandı" gösterir; proof uç noktası dosyayı verir.
     assert _search_status(client, note_hash) == "proven"
+    assert client.get(f"/api/notes/{note_hash}").json()["proofStatus"] == "proven"
+    assert client.get(f"/api/notes/{note_hash}/proof").json()["txid"] == SAMPLE_PROOF["txid"]
 
 
 def test_sync_is_idempotent(client, data_dir):

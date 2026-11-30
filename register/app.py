@@ -34,7 +34,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from copywarn import CopyChecker
 from ontology.vocab import Vocabulary
 
-from . import preview, registration, state, sync_proofs
+from . import cards, preview, registration, state, sync_proofs
 from .accounts import AccountStore, InvalidPseudonym, PseudonymTaken, pseudonym_of
 from .errors import (
     ALREADY_REGISTERED,
@@ -44,6 +44,7 @@ from .errors import (
     NOT_CONFIRMED,
     NOT_FOUND,
     PREVIEW_EXPIRED,
+    PROOF_PENDING,
     PSEUDONYM_TAKEN,
     SHAPE_VIOLATION,
     TOO_LARGE,
@@ -267,6 +268,36 @@ def register_note(
         "status": registration.STATUS_REGISTERED,
         "proofStatus": "pending",
     }
+
+
+# --- Okuma uç noktaları: kimlik istemez (02 bölüm 7) ----------------------------------------------------
+
+# NP-CONTRACT(02#7): GET /api/vocabulary → {"courses": [{"id", "labelTr", "labelEn", "topics": [...]}]}
+@app.get("/api/vocabulary")
+def get_vocabulary(vocabulary: Annotated[Vocabulary, Depends(state.vocabulary)]) -> dict:
+    return cards.vocabulary_response(vocabulary)
+
+
+# NP-CONTRACT(02#7): GET /api/notes/{hash} → not kartı (/api/search öğesiyle aynı biçim) ya da 404 not_found.
+@app.get("/api/notes/{note_hash}")
+def get_note(note_hash: str, graph: Annotated[object, Depends(state.graph_store)]) -> dict:
+    card = cards.note_card(graph, note_hash)
+    if card is None:
+        raise ApiError(404, NOT_FOUND, "Böyle bir not yok.")
+    return card
+
+
+# NP-CONTRACT(02#7): GET /api/notes/{hash}/proof → proof dosyası (02 bölüm 6) ya da 404 proof_pending.
+@app.get("/api/notes/{note_hash}/proof")
+def get_proof(note_hash: str, graph: Annotated[object, Depends(state.graph_store)]) -> dict:
+    # Önce notun varlığı: hash biçimi de burada denetlenir, dosya yolu ancak ondan sonra kurulur.
+    if cards.note_card(graph, note_hash) is None:
+        raise ApiError(404, NOT_FOUND, "Böyle bir not yok.")
+    try:
+        return cards.read_proof(note_hash)
+    except cards.ProofPending as exc:
+        message = "Proof henüz üretilmedi; bir sonraki günlük zaman damgasını bekleyin."
+        raise ApiError(404, PROOF_PENDING, message) from exc
 
 
 # Arama servisinin router'ı (Erdener, 02 bölüm 5.6): GET /api/search.
