@@ -1,0 +1,3 @@
+NoteProof BRK-5 test notu 1
+SEN0401 - Bitcoin: Nakamoto 2008, bolum 3: timestamp server.
+Bir ogenin hash i yayinlanir; yayin, ogenin o anda var oldugunu kanitlar.

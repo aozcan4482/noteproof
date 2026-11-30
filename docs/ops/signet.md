@@ -1,6 +1,6 @@
 # Signet node'u ve test coin'i
 
-Görev: BRK-R2 · Sahibi: burak · İnceleyen: arda · Durum: tamam
+Görev: BRK-R2 (bölüm 1–5), BRK-5 (bölüm 6) · Sahibi: burak · İnceleyen: arda · Durum: tamam
 
 Bu belge, günlük zaman damgasının yazılacağı Bitcoin signet node'unun nasıl kurulduğunu ve hazır olduğunun
 nasıl doğrulandığını kayda geçirir. Proposal'daki eski kayıt (#10, "signet node'u kuruldu, faucet'ten coin
@@ -102,3 +102,97 @@ bitcoin-cli -signet -rpcwallet=noteproof getbalances
 - [x] Cüzdan bakiyesi sıfırdan büyük: 0,0185805 signet BTC (bölüm 4)
 - [x] Coin'in hangi faucet'ten ne zaman alındığı yazılı (bölüm 4)
 - [x] Şifre, cüzdan dosyası ve özel anahtar belgede yok
+
+## 6. İlk gerçek günlük timestamp (BRK-5)
+
+2026-11-29'da üç test notu kuyruğa alındı ve `python -m anchor.daily` ile signet'e yazıldı. K-001 kapandığı için
+proof'lardaki namespace (`https://github.com/aozcan4482/noteproof/ns#`) kalıcıdır.
+
+| Ne | Değer |
+| --- | --- |
+| Notlar | `docs/ops/brk5/notes/test-note-1.txt`, `-2.txt`, `-3.txt` (`.gitattributes` ile byte byte korunur) |
+| Merkle kökü | `4d2c9fa465b4b4eac73dd43acd859c7ea9771b74783a75770370f8cfadd4dbfa` (3 yaprak; 3. not tek kaldığı için bir üst seviyeye taşındı, path'i 1 adım) |
+| İşlem (txid) | `3285188fb91a73cb32dbea1ebd5a2a6a4340ee6ac538822cd91e5a9237acb966` |
+| OP_RETURN çıktısı | `6a20` + kök (34 byte); işlemde başka OP_RETURN yok |
+| Ücret | 310 sat, 154 vB (yaklaşık 2 sat/vB) |
+| Gönderim | 2026-11-29 10:59:56 UTC |
+| Blok | 332973 · `0000000f6bbe12a09608882c2bd7daeb1f084ba21ee6ac9d4ad6334955c4c312` · 2026-11-29 11:15:08 UTC |
+| Proof'lar | `docs/ops/brk5/proofs/test-note-<n>.proof.json` (`data/proofs/<hash>.json`'ın kopyası) |
+| Bakiye sonrası | 0,0185774 signet BTC |
+
+İşlem herkese açık bir gezginde de görülebilir: `https://mempool.space/signet/tx/<txid>`. Hangi public servisin
+proof sayfasında kullanılacağı ayrı bir karardır (K-008, BRK-6).
+
+### Adımlar
+
+1. Node'u başlat ve güncel olduğunu kontrol et (`initialblockdownload: false`, `blocks` = `headers`):
+
+   ```
+   bitcoind -signet -daemon
+   bitcoin-cli -signet getblockchaininfo
+   ```
+
+2. Notların SHA-256 hash'lerini kuyruğa al (`Store.enqueue`, 02 bölüm 5.5; kayıt servisi bunu her onaylanan not için yapar):
+
+   ```
+   python - <<'PY'
+   import hashlib, pathlib
+   from anchor.store import Store
+   s = Store(None)  # data/noteproof.sqlite
+   for f in sorted(pathlib.Path("docs/ops/brk5/notes").glob("*.txt")):
+       s.enqueue(hashlib.sha256(f.read_bytes()).hexdigest())
+   PY
+   ```
+
+3. RPC bilgilerini ortam değişkenine ver (`NOTEPROOF_RPC_USER`, `NOTEPROOF_RPC_PASSWORD`, `NOTEPROOF_RPC_WALLET=noteproof`;
+   değerler `bitcoin.conf`'ta, belgeye yazılmaz) ve günlük işi çalıştır:
+
+   ```
+   python -m anchor.daily
+   ```
+
+   İş işlemi gönderir, bir onay gelene kadar 30 saniyede bir kontrol eder ve proof'ları `data/proofs/` altına yazar.
+   Çıktı: `Batch 1: kök 4d2c9fa4… -> txid 3285188f… (blok 332973)`.
+
+4. Proof'ları doğrula:
+
+   ```
+   python - <<'PY'
+   import hashlib, json, pathlib
+   from anchor.proof import verify_offline, verify_on_chain
+   from anchor.rpc import BitcoinRPC
+   rpc = BitcoinRPC.from_env()
+   for n in (1, 2, 3):
+       note = pathlib.Path(f"docs/ops/brk5/notes/test-note-{n}.txt").read_bytes()
+       proof = json.loads(pathlib.Path(f"docs/ops/brk5/proofs/test-note-{n}.proof.json").read_text())
+       print(n, verify_offline(proof, note), verify_on_chain(proof, rpc))
+   PY
+   ```
+
+### Sonuç
+
+| Not | `verify_offline` | `verify_on_chain` | Tarayıcı (`web/js/verify.js`, `verifyProof`) | Bir byte değişince |
+| --- | --- | --- | --- | --- |
+| test-note-1 | geçti | geçti | `ok: true` | `hash eşleşmiyor` |
+| test-note-2 | geçti | geçti | `ok: true` | `hash eşleşmiyor` |
+| test-note-3 | geçti | geçti | `ok: true` | `hash eşleşmiyor` |
+
+### İlk denemede çıkan sorun: ücret tahmini
+
+İlk çalıştırmada `fundrawtransaction` şu hatayı verdi: `Fee estimation failed. Fallbackfee is disabled.` Node yeni
+başladığında ücret tahmini için yeterli blok görmemiş oluyor. İşlem gönderilmeden durdu; batch `built` olarak kaldı ve
+ikinci çalıştırmada kaldığı yerden devam etti (yarıda kalan batch'ler önce bitirilir).
+
+Çözüm, `bitcoin.conf`'un `[signet]` bölümüne yedek ücret eklemek (regtest testi de `-fallbackfee` kullanır):
+
+```
+fallbackfee=0.00002
+```
+
+Bu, ücret tahmini yokken 2 sat/vB demektir. Ayarlandıktan sonra node yeniden başlatılır.
+
+### BRK-5 kabul ölçütü
+
+- [x] Onaylı bir signet txid: `3285188f…acb966`, blok 332973
+- [x] Üretilen proof'lar `verify_offline` ve `verify_on_chain`'den geçiyor (üç not da)
+- [x] txid ve adımlar bu belgede
