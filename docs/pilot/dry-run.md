@@ -2,7 +2,7 @@
 
 Görev: AYS-5 · Sahip: aysu · İnceleyen: emine · Kural seti sürüm 3.2
 
-**Durum: oturumlar tamam (3 öğrenci).** Bulgular issue olarak açılınca issue numaraları tabloya eklenir.
+**Durum: tamam (30 Kasım).** Üç öğrenciyle yapıldı; on bulgunun her biri bir GitHub issue'su (#86–#95).
 
 Amaç: 5–9 Aralık pilotundan önce uygulamadaki, kılavuzdaki ve rıza metnindeki sorunları görmek. Her öğrenci
 üç görevi yapar (not yükle, not ara, kanıtı kontrol et); gözlemci yardım etmez, takılınan yerleri not alır.
@@ -126,16 +126,16 @@ Beklenmeyen şey: İlk aramada yanlış konu seçtiği için notu bulamadı; fil
 
 | # | Bulgu | Kaç öğrenci | Kime | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Hash, Merkle ağacı, signet anlaşılmıyor; kısa açıklama ("?"), hash yerine "dijital parmak izi" | 3 | Erdener | |
-| 2 | Gizlilik seçeneği: herkese açık / yalnızca sınıf / yalnızca ben | 3 | Arda | |
-| 3 | Rıza metninde yurt dışı aktarım (hangi bilgi gidiyor, saklanıyor mu) ve görünürlük kısa ve öne çıkmış olmalı | 3 | Aysu | |
-| 4 | "Beklemede"nin anlamı ve ne zaman biteceği belli değil; hata sanılabilir | 2 | Erdener | |
-| 5 | Kanıt sayfası zor bulunuyor ve neyi kanıtladığı (tarih, yazarlık değil) anlaşılmıyor | 3 | Erdener | |
-| 6 | Yükle düğmesi ana sayfada yeterince belirgin değil | 2 | Erdener | |
-| 7 | Açıklama yazıları telefonda küçük; onay kutusu ve düğmeler parmakla kolay basılmalı | 3 | Erdener | |
-| 8 | "Etiketleri kontrol ettim" kutusunun zorunlu olduğu anlaşılmıyor | 1 | Erdener | |
-| 9 | Ders ve konu filtreleri ilk kullanımda anlaşılmıyor; yanlış konu seçilince sonuç yok | 1 | Erdener | |
-| 10 | "Olası kopya" uyarısı hüküm gibi anlaşılabilir | 1 | Erdener, Emine | |
+| 1 | Hash, Merkle ağacı, signet anlaşılmıyor; kısa açıklama ("?"), hash yerine "dijital parmak izi" | 3 | Erdener | #86 |
+| 2 | Gizlilik seçeneği: herkese açık / yalnızca sınıf / yalnızca ben | 3 | Arda | #87 |
+| 3 | Rıza metninde yurt dışı aktarım (hangi bilgi gidiyor, saklanıyor mu) ve görünürlük kısa ve öne çıkmış olmalı | 3 | Aysu | #88 |
+| 4 | "Beklemede"nin anlamı ve ne zaman biteceği belli değil; hata sanılabilir | 2 | Erdener | #89 |
+| 5 | Kanıt sayfası zor bulunuyor ve neyi kanıtladığı (tarih, yazarlık değil) anlaşılmıyor | 3 | Erdener | #90 |
+| 6 | Yükle düğmesi ana sayfada yeterince belirgin değil | 2 | Erdener | #91 |
+| 7 | Açıklama yazıları telefonda küçük; onay kutusu ve düğmeler parmakla kolay basılmalı | 3 | Erdener | #92 |
+| 8 | "Etiketleri kontrol ettim" kutusunun zorunlu olduğu anlaşılmıyor | 1 | Erdener | #93 |
+| 9 | Ders ve konu filtreleri ilk kullanımda anlaşılmıyor; yanlış konu seçilince sonuç yok | 1 | Erdener | #94 |
+| 10 | "Olası kopya" uyarısı hüküm gibi anlaşılabilir | 1 | Erdener, Emine | #95 |
 
 Kullanır mı (1–5): 4, 4, 3.
 
