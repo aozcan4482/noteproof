@@ -20,7 +20,7 @@ Sistemin gerçek kullanıcılar için çalıştığını göstermek (P11 Validat
 
 | Tarih | Ne |
 | --- | --- |
-| 1 Aralık | Deneme oturumu, `v0.3.0` ile 2–3 öğrenci (AYS-5). Plan ve form burada denenir |
+| 29 Kasım | Deneme oturumu, 3 öğrenci (AYS-5, `docs/pilot/dry-run.md`). Bulgular #86–#95 |
 | 2–4 Aralık | Gönüllü çağrısı ve kayıt; dersler listesi Eylem'de (EYL-8, 2 Aralık) |
 | 4 Aralık | `v0.9.0` (signet'te günlük timestamp çalışıyor) |
 | 5–6 Aralık | **Yükleme:** gönüllüler kendi notlarını yükler |
@@ -96,6 +96,16 @@ yazısında belirtilir.
 Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sorusu olarak onaylanır.
 
 > **NoteProof pilotuna katılım hakkında**
+>
+> **Kısaca, imzalamadan önce bil:**
+> - **Yurt dışına giden:** Yalnızca notunun metni, ders ve konu önerisi için yurt dışındaki bir yapay zekâ
+>   servisine (Groq) gider. Adın, takma adın ve dosyanın kendisi gitmez. Servis metni saklamaz.
+> - **Kim görür:** Yüklediğin notu arşivi kullanan herkes görebilir; yanında takma adın ve tarih yazar.
+>   Şu an "yalnızca ben" ya da "yalnızca sınıf" seçeneği yok.
+> - **Zincire giden:** Yalnızca 32 byte'lık bir parmak izi. Notun içeriği, adın ya da numaran gitmez.
+> - **Vazgeçersen:** Aysu'ya yaz; notun arşivden silinir.
+>
+> Ayrıntılar aşağıda.
 >
 > NoteProof, öğrencilerin kendi ders notlarını kaydettiği ve konuya göre aradığı bir arşivdir. Bu pilot,
 > Yazılım Mühendisliği proje dersindeki ekibimizin sistemi gerçek kullanıcılarla denemesi içindir.
