@@ -1,9 +1,9 @@
 # NOTEPROOF-FILE
 # module:   register
 # owner:    arda            second: burak
-# story:    S1
-# contract: 02#7 GET /api/health, POST /api/accounts, X-NoteProof-Token, hata biçimi
-# depends:  core.graph.open_store
+# story:    S1, S3, S4, S6, S7
+# contract: 02#7 /api uç noktaları, X-NoteProof-Token, hata biçimi
+# depends:  core.graph.open_store, search.router.router, anchor.proof.verify_offline (sync_proofs üzerinden)
 # status:   wip
 """Kayıt servisinin FastAPI uygulaması: /api uç noktaları ve web/ sayfalarının sunumu.
 
@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import logging
 import pathlib
+import threading
+from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
@@ -32,7 +34,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from copywarn import CopyChecker
 from ontology.vocab import Vocabulary
 
-from . import cards, preview, registration, state
+from . import cards, preview, registration, state, sync_proofs
 from .accounts import AccountStore, InvalidPseudonym, PseudonymTaken, pseudonym_of
 from .errors import (
     ALREADY_REGISTERED,
@@ -58,7 +60,40 @@ log = logging.getLogger(__name__)
 # Erdener'in statik sayfaları (02 bölüm 2). Sayfalar /api'yi aynı sunucuda bekler (web/js/config.js).
 WEB_DIR = pathlib.Path(__file__).resolve().parent.parent / "web"
 
-app = FastAPI(title="NoteProof", docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
+
+def _sync_once() -> None:
+    try:
+        result = sync_proofs.sync_proofs(state.graph_store())
+        if result.synced or result.failed:
+            log.info("Proof eşitleme: %d bağlandı, %d atlandı", len(result.synced), len(result.failed))
+    except Exception:  # eşitleme hatası sunucuyu düşürmez; bir sonraki turda yeniden denenir
+        log.exception("Proof eşitleme başarısız")
+
+
+@asynccontextmanager
+async def _lifespan(_: FastAPI):
+    """Açılışta kopya havuzu grafikten kurulur ve proof'lar eşitlenir; sonra SYNC_INTERVAL_SECONDS'ta bir (ARD-6).
+
+    Oxigraph deposunu sunucu tuttuğu için günlük işten (anchor.daily) sonra proof'ları sunucunun kendisi işler.
+    """
+    state.copy_checker()
+    _sync_once()
+    stop = threading.Event()
+
+    def loop() -> None:
+        while not stop.wait(sync_proofs.SYNC_INTERVAL_SECONDS):
+            _sync_once()
+
+    worker = threading.Thread(target=loop, name="proof-sync", daemon=True)
+    worker.start()
+    try:
+        yield
+    finally:
+        stop.set()
+
+
+app = FastAPI(title="NoteProof", docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None,
+              lifespan=_lifespan)
 
 
 # --- Hata işleyiciler: her hata 02 bölüm 7'deki ortak biçimde döner -----------------------------------
