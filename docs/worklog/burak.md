@@ -8,7 +8,7 @@ taslağıdır.
 
 Kural seti: 3.2
 Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67)
-PR'da: —
+PR'da: BRK-7 (#83, Draft; 3. geceden sonra incelemeye açılır)
 Sürüyor: BRK-7 — günlük işin zamanlanması ve işletim kılavuzu (branch: `feature/S2-daily-schedule`); kod, betik ve kılavuz hazır, `(done)` için art arda 3 gece kendiliğinden timestamp gerekiyor (30 Kas, 1 ve 2 Ara; `docs/ops/daily.md` bölüm 5)
 Beklediklerim: Erdener — K-008'i (mempool.space signet API'si) `web/js/config.js`'e yazıp kapatması (BRK-6 bunu bekliyor) · Arda — `v0.3.0` kararı (BRK-9)
 Sıradaki adım: Her sabah `~/Library/Logs/noteproof/daily.log`'dan txid'yi `docs/ops/daily.md` bölüm 5'e yaz; 3. geceden sonra BRK-7 `(done)`. Ardından BRK-8 (`anchor.report`, 4 Ara)
@@ -56,7 +56,7 @@ Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaral�
 | 2026-11-30 | P10 | - | 0.5 | Merged the pilot, handover and accessibility pull requests after the up-to-date branch rule was turned off | https://github.com/aozcan4482/noteproof/pull/70 | hayır |
 | 2026-11-30 | P10 | S5 | 1 | Reviewed the note endpoints, found the note card and search disagreeing on proof status and merged them after the fix | https://github.com/aozcan4482/noteproof/pull/80 | hayır |
 | 2026-11-30 | P10 | S7 | 1 | Reviewed the proof sync with the real signet proofs of the first anchor and merged it | https://github.com/aozcan4482/noteproof/pull/81 | hayır |
-| 2026-11-30 | P12 | S2 | 2.5 | Scheduled the daily timestamp job and tried the node down, empty wallet and stuck transaction cases on signet and regtest | (BRK-7 PR'ı) | hayır |
+| 2026-11-30 | P12 | S2 | 2.5 | Scheduled the daily timestamp job and tried the node down, empty wallet and stuck transaction cases on signet and regtest | https://github.com/aozcan4482/noteproof/pull/83 | hayır |
 
 ## `anchor/` dosya rehberi
 
