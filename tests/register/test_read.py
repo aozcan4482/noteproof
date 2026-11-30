@@ -120,6 +120,16 @@ def test_proof_of_unknown_note_is_404_not_found(client):
     assert_error(client.get(f"/api/notes/{'a' * 64}/proof"), 404, "not_found")
 
 
+def test_s5_note_card_matches_the_search_result_item(client):
+    # 02 bölüm 7: GET /api/notes/{hash} yanıtı /api/search sonucundaki öğeyle aynı biçimde. Arama (Erdener,
+    # search.router) üst konuyu arayınca alt konudaki notu da bulur; iki uç noktanın kartı birebir aynı olmalı.
+    note_hash = _register(client)
+    card = client.get(f"/api/notes/{note_hash}").json()
+    results = client.get("/api/search", params={"course": "Course_SEN0401", "topic": "Topic_Transactions"}).json()
+    assert [r["noteHash"] for r in results["results"]] == [note_hash]
+    assert results["results"][0] == card
+
+
 def test_read_endpoints_need_no_token(client):
     note_hash = _register(client)
     for path in ("/api/vocabulary", f"/api/notes/{note_hash}"):
