@@ -15,6 +15,7 @@ status:   wip
   --text: #1b1f24;
   --muted: #555e6b;
   --border: #d4d9e0;
+  --field-border: #767f8c; /* form alanlarının kenarı: beyaz üstünde 4:1 (WCAG 1.4.11 en az 3:1) */
   --accent: #1f5fbf;
   --accent-text: #ffffff;
   --pending-bg: #fff4d6;
@@ -84,7 +85,7 @@ select, input[type="text"], textarea {
   font: inherit;
   color: inherit;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 8px;
 }
 textarea { min-height: 96px; resize: vertical; }
@@ -107,6 +108,10 @@ textarea { min-height: 96px; resize: vertical; }
 }
 .button.primary, button.primary { color: var(--accent-text); background: var(--accent); }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
+[aria-busy="true"] { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
 .button.block, button.block { width: 100%; margin-top: 16px; }
 .link-button { border: none; background: none; padding: 0; min-height: auto; text-decoration: underline; }
 
@@ -177,7 +182,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* Dosya bırakma alanı */
 .dropzone {
-  border: 2px dashed var(--border);
+  border: 2px dashed var(--field-border);
   border-radius: var(--radius);
   padding: 24px 16px;
   text-align: center;
@@ -203,13 +208,20 @@ legend { font-weight: 600; padding: 0; }
 }
 
 /* Proof sayfası: Merkle yolunun ağaç çizimi (kökten yaprağa) */
-.merkle-tree { list-style: none; padding: 0; margin: 12px 0; }
-.merkle-tree li { display: flex; justify-content: center; gap: 8px; position: relative; padding-bottom: 18px; }
-.merkle-tree li:last-child { padding-bottom: 0; }
-.merkle-tree li:not(:last-child)::after {
-  content: "↑"; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: var(--muted);
-  line-height: 18px;
+/* Satırlar iki eşit sütun: sol düğüm sağa, sağ düğüm sola yaslı; tek düğümlü satır o sütunda durur.
+   Ok, satırın üstünde ve üst düğümün yönünü gösterir (data-up: left, right, center). */
+.merkle-tree { list-style: none; padding: 0; margin: 12px auto; max-width: 340px; }
+.merkle-tree li { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; position: relative; }
+.merkle-tree li + li { padding-top: 22px; }
+.merkle-tree li.pair > .node:first-child { justify-self: end; }
+.merkle-tree li.pair > .node:last-child { justify-self: start; }
+.merkle-tree li.single > .node { grid-column: 1 / -1; justify-self: center; }
+.merkle-tree li[data-up]::before {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: var(--muted); line-height: 22px;
 }
+.merkle-tree li[data-up="center"]::before { content: "↑"; }
+.merkle-tree li[data-up="left"]::before { content: "↖"; }
+.merkle-tree li[data-up="right"]::before { content: "↗"; }
 .merkle-tree .node {
   display: inline-flex; flex-direction: column; align-items: center; min-width: 11ch; padding: 4px 8px;
   border: 1px solid var(--muted); border-radius: 6px; background: #fff;

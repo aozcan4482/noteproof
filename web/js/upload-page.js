@@ -210,17 +210,23 @@ function showViolations(violations) {
   for (const v of violations) list.append(el("li", {}, v.message));
   box.replaceChildren(el("span", {}, "Konuyu listeden seç."), list);
   box.hidden = false;
-  if (violations.some((v) => v.path === "np:topic")) $("add-topic").classList.add("field-invalid");
-  if (violations.some((v) => v.path === "np:course")) $("course").classList.add("field-invalid");
-  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  for (const [path, id] of [["np:topic", "add-topic"], ["np:course", "course"]]) {
+    if (!violations.some((v) => v.path === path)) continue;
+    $(id).classList.add("field-invalid");
+    $(id).setAttribute("aria-invalid", "true");
+  }
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }
 
 async function onConfirm(event) {
   event.preventDefault();
   clearError();
   $("violations").hidden = true;
-  $("add-topic").classList.remove("field-invalid");
-  $("course").classList.remove("field-invalid");
+  for (const id of ["add-topic", "course"]) {
+    $(id).classList.remove("field-invalid");
+    $(id).removeAttribute("aria-invalid");
+  }
 
   const body = {
     previewToken: preview.previewToken,
@@ -230,6 +236,9 @@ async function onConfirm(event) {
     summary: $("summary").value.trim(),
     confirmed: $("checked").checked,
   };
+  // Kaydet düğmesi istek sürerken kapalı: çift tıklama ikinci bir kayıt isteği (409) göndermesin.
+  $("save").disabled = true;
+  $("confirm-form").setAttribute("aria-busy", "true");
   try {
     const created = await confirmNote(body);
     $("done-hash").textContent = shortHash(created.noteHash);
@@ -245,6 +254,9 @@ async function onConfirm(event) {
       startPick();
       showError(err);
     } else showError(err);
+  } finally {
+    $("confirm-form").removeAttribute("aria-busy");
+    $("save").disabled = !$("checked").checked;
   }
 }
 
