@@ -7,12 +7,12 @@ taslağıdır.
 ## Durum (2026-11-30)
 
 Kural seti: 3.2
-Biten (main'de): ARD-0 (#24) · ARD-1 (#41) · ARD-2 (#44) · ARD-3 (#48)
-PR'da: ARD-4 `(done)` işareti ve ARD-5 (branch: `feature/S5-note-endpoints`)
+Biten (main'de): ARD-0 (#24) · ARD-1 (#41) · ARD-2 (#44) · ARD-3 (#48) · ARD-4 ve ARD-5 (#80)
+PR'da: ARD-6 (#81, `(done)`, CI yeşil, review bekliyor; branch: `feature/S7-proof-sync`)
 Sürüyor: —
 Beklediklerim: —
-Sıradaki adım: ARD-6 — açılışta kopya havuzunu grafikten yükleme; `python -m register.sync_proofs` (`data/proofs/` → `timestamped`, `np:hasProof`)
-Açık sorular: ARD-R1 ve ARD-R2 bilerek ertelendi (ARD-6'dan sonra) · Değerlendirme seti için 9 kendi notum (Emine, `evalset/README.md`; Faz 3, 4 Aralık) · Yönetici ayarları 30 Kasım'da yapıldı: "Require branches to be up to date" kapalı (test zorunlu), "Automatically delete head branches" açık
+Sıradaki adım: 1 Aralık sınav (NoteProof işi yok). 2 Aralık: ARD-8 (revizyon ve kaldırma); ARD-7 (regtest'te uçtan uca akış, Emine ve Burak'la) #81 girince
+Açık sorular: ARD-R1 ve ARD-R2 bilerek ertelendi · Değerlendirme seti için 9 kendi notum (Emine, `evalset/README.md`; Faz 3, 4 Aralık) · Yönetici ayarları 30 Kasım'da yapıldı: "Require branches to be up to date" kapalı (test zorunlu), "Automatically delete head branches" açık · Proof rozeti kuralı (Arda kararı, #80): `np:hasProof` ya da `data/proofs/<hash>.json` varsa `proven`, arama ile aynı
 Not: 27 Kasım kayıtları 28 Kasım'da geç girildi, açıklamalarda tarih yazıyor (tek seferlik sapma, 04 bölüm 9). 47–55'te Story seçilmedi; sonraki kayıtlarda seçilecek.
 
 ## Work log taslakları
@@ -28,3 +28,6 @@ Not: 27 Kasım kayıtları 28 Kasım'da geç girildi, açıklamalarda tarih yaz�
 | 2026-11-28 | P07 | S3 | 1 | Added the note preview endpoint with type and size checks, parallel tag suggestion and copy check, and nothing saved | https://github.com/aozcan4482/noteproof/pull/48 | evet (53) |
 | 2026-11-28 | P07 | S4 | 1 | Added note registration with the PROV-O record, SHACL check, queueing for the daily timestamp and rollback on failure | https://github.com/aozcan4482/noteproof/pull/49 | evet (54) |
 | 2026-11-28 | P07 | S5 | 1 | Added the read endpoints for the note card, the proof file and the course vocabulary, checked against the web mock responses | - | evet (55) |
+| 2026-11-30 | P10 | S2 | 1 | Turned off the up-to-date branch rule, enabled automatic branch deletion, then reviewed and merged the first signet anchor | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
+| 2026-11-30 | P07 | S5 | 2 | Brought the read endpoints up to date, matched the note card proof status to search after review and closed ARD-4 | https://github.com/aozcan4482/noteproof/pull/80 | hayır |
+| 2026-11-30 | P07 | S7 | 2 | Added the proof sync that verifies daily timestamp proofs into the graph and rebuilt the copy pool on restart | https://github.com/aozcan4482/noteproof/pull/81 | hayır |
