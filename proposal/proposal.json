@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T19:03:14.584Z",
+ "saved": "2026-11-30T09:05:13.494Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2165,6 +2165,48 @@
     "ref": "",
     "prev": "75df22ee0b956f40bd31ed3579c4a963dd267745519fc9c2e6331b7edec6a4df",
     "hash": "63a3036724c8ee34b3ded4487ba7ddc731c5f62f5f4227b7369e3e20357cae6e"
+   },
+   {
+    "seq": 104,
+    "ts": "2026-11-30T09:03:27.645Z",
+    "member": "Arda Özcan",
+    "process": "P10",
+    "story": "S2",
+    "hours": 1.5,
+    "description": "Turned off the up-to-date branch rule, enabled automatic branch deletion, then reviewed and merged the first signet anchor",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/67",
+    "kind": "work",
+    "ref": "",
+    "prev": "63a3036724c8ee34b3ded4487ba7ddc731c5f62f5f4227b7369e3e20357cae6e",
+    "hash": "50d4e9e80c674a561d880166427f3b774a015ff10cec633bc0546ece302948ed"
+   },
+   {
+    "seq": 105,
+    "ts": "2026-11-30T09:04:03.542Z",
+    "member": "Arda Özcan",
+    "process": "P07",
+    "story": "S5",
+    "hours": 2,
+    "description": "Brought the read endpoints up to date, matched the note card proof status to search after review and closed ARD-4",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/80",
+    "kind": "work",
+    "ref": "",
+    "prev": "50d4e9e80c674a561d880166427f3b774a015ff10cec633bc0546ece302948ed",
+    "hash": "a92f2e72d6f9684918deb27e6be57f16944ba68b6188f40b546c4e157b45d2aa"
+   },
+   {
+    "seq": 106,
+    "ts": "2026-11-30T09:04:50.108Z",
+    "member": "Arda Özcan",
+    "process": "P07",
+    "story": "S7",
+    "hours": 2,
+    "description": "Added the proof sync that verifies daily timestamp proofs into the graph and rebuilt the copy pool on restart",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/81",
+    "kind": "work",
+    "ref": "",
+    "prev": "a92f2e72d6f9684918deb27e6be57f16944ba68b6188f40b546c4e157b45d2aa",
+    "hash": "cb03a6f5c1ddc210b20f806d7dc71afc9e2017af0f48e2adb31b8bd001228683"
    }
   ],
   "repoCheck": {
