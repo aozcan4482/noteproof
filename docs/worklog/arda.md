@@ -28,6 +28,6 @@ Not: 27 Kasım kayıtları 28 Kasım'da geç girildi, açıklamalarda tarih yaz�
 | 2026-11-28 | P07 | S3 | 1 | Added the note preview endpoint with type and size checks, parallel tag suggestion and copy check, and nothing saved | https://github.com/aozcan4482/noteproof/pull/48 | evet (53) |
 | 2026-11-28 | P07 | S4 | 1 | Added note registration with the PROV-O record, SHACL check, queueing for the daily timestamp and rollback on failure | https://github.com/aozcan4482/noteproof/pull/49 | evet (54) |
 | 2026-11-28 | P07 | S5 | 1 | Added the read endpoints for the note card, the proof file and the course vocabulary, checked against the web mock responses | - | evet (55) |
-| 2026-11-30 | P10 | S2 | 1 | Turned off the up-to-date branch rule, enabled automatic branch deletion, then reviewed and merged the first signet anchor | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
-| 2026-11-30 | P07 | S5 | 2 | Brought the read endpoints up to date, matched the note card proof status to search after review and closed ARD-4 | https://github.com/aozcan4482/noteproof/pull/80 | hayır |
-| 2026-11-30 | P07 | S7 | 2 | Added the proof sync that verifies daily timestamp proofs into the graph and rebuilt the copy pool on restart | https://github.com/aozcan4482/noteproof/pull/81 | hayır |
+| 2026-11-30 | P10 | S2 | 1.5 | Turned off the up-to-date branch rule, enabled automatic branch deletion, then reviewed and merged the first signet anchor | https://github.com/aozcan4482/noteproof/pull/67 | evet (104) |
+| 2026-11-30 | P07 | S5 | 2 | Brought the read endpoints up to date, matched the note card proof status to search after review and closed ARD-4 | https://github.com/aozcan4482/noteproof/pull/80 | evet (105) |
+| 2026-11-30 | P07 | S7 | 2 | Added the proof sync that verifies daily timestamp proofs into the graph and rebuilt the copy pool on restart | https://github.com/aozcan4482/noteproof/pull/81 | evet (106) |
