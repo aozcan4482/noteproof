@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-30T09:05:13.494Z",
+ "saved": "2026-11-30T18:15:23.943Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2207,6 +2207,62 @@
     "ref": "",
     "prev": "a92f2e72d6f9684918deb27e6be57f16944ba68b6188f40b546c4e157b45d2aa",
     "hash": "cb03a6f5c1ddc210b20f806d7dc71afc9e2017af0f48e2adb31b8bd001228683"
+   },
+   {
+    "seq": 107,
+    "ts": "2026-11-30T18:13:31.676Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 2.5,
+    "description": "Prepared the dry-run questions and project intro, ran the dry run with three students (29 Nov evening), collected the session notes and coordinated the environment check with Arda",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/85",
+    "kind": "work",
+    "ref": "",
+    "prev": "cb03a6f5c1ddc210b20f806d7dc71afc9e2017af0f48e2adb31b8bd001228683",
+    "hash": "654640984846527725244e3dbc1ba582e395f47b33cd8a3224fb4465c028d017"
+   },
+   {
+    "seq": 108,
+    "ts": "2026-11-30T18:14:00.980Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1,
+    "description": "Wrote the dry-run report with the three sessions and ten findings",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/85",
+    "kind": "work",
+    "ref": "",
+    "prev": "654640984846527725244e3dbc1ba582e395f47b33cd8a3224fb4465c028d017",
+    "hash": "4165e6ecc3e637f5d6591e576d6f68069cc9dae784072a6ad121540250f5086d"
+   },
+   {
+    "seq": 109,
+    "ts": "2026-11-30T18:14:35.104Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 0.25,
+    "description": "Opened ten issues for the dry-run findings (#86-#95) with feedback and story labels",
+    "evidence": "https://github.com/aozcan4482/noteproof/issues/86",
+    "kind": "work",
+    "ref": "",
+    "prev": "4165e6ecc3e637f5d6591e576d6f68069cc9dae784072a6ad121540250f5086d",
+    "hash": "130ef48359c7b0ca667b27ec4d3a9b74be9130ad4fb4853a86247282e34547e7"
+   },
+   {
+    "seq": 110,
+    "ts": "2026-11-30T18:15:20.344Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 0.25,
+    "description": "Added a four-point summary to the top of the pilot consent text (issue #88)",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/96",
+    "kind": "work",
+    "ref": "",
+    "prev": "130ef48359c7b0ca667b27ec4d3a9b74be9130ad4fb4853a86247282e34547e7",
+    "hash": "29fbcf20041e4a3bc3500a4396f5cf48e7ef4ce50a86182c59314ded96da4f9e"
    }
   ],
   "repoCheck": {
