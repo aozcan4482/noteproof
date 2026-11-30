@@ -1,0 +1,11 @@
+BRK-7 test notu, gece 1 (30 Kasım 2026)
+
+Konu: İşlem ücretleri ve ücret artırma (RBF)
+
+Bir Bitcoin işlemi mempool'da uzun süre beklerse gönderen, aynı girdileri harcayan
+ve daha yüksek ücret ödeyen yeni bir işlemle eskisinin yerini alabilir. Bunun için
+ilk işlemin "değiştirilebilir" (replaceable) olarak işaretlenmiş olması gerekir.
+Bitcoin Core'da bumpfee komutu bu yeni işlemi cüzdandan kendiliğinden kurar.
+
+Bu not NoteProof'un günlük zaman damgası işini denemek için yazılmış sentetik bir
+test notudur; gerçek bir öğrenci notu değildir.
