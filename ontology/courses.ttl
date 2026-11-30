@@ -6,8 +6,9 @@
 # depends:  -
 # status:   stable
 #
-# SEN0401 ders ve konu sözlüğü (SKOS). Konular Mastering Bitcoin 3. baskının 14 bölümünden çıkarıldı;
-# gerekçeler docs/analysis/eylem-vocabulary-scope.md içinde.
+# Ders ve konu sözlüğü (SKOS). SEN0401'in konuları Mastering Bitcoin 3. baskının 14 bölümünden çıkarıldı
+# (docs/analysis/eylem-vocabulary-scope.md). Pilot dersleri COM5031, SEN0414, SEN0415 ve COM0418 EYL-8'de
+# eklendi: içerik Aysu'nun listesinden (docs/pilot/courses.md), kimlikler docs/analysis/eylem-pilot-courses.md.
 #
 # Bu dosyayı okuyanlar: ontology/vocab.py (Vocabulary), tagger (Aleyna), arama (Erdener),
 # evalset/manifest.csv (Emine). Hepsi kavramları yerel kimlikleriyle kullanır (ör. Topic_FeeRate).
@@ -28,7 +29,11 @@
 np:CourseScheme a skos:ConceptScheme ;
     rdfs:label "NoteProof ders ve konu sözlüğü"@tr , "NoteProof course and topic vocabulary"@en ;
     rdfs:comment "Notların etiketlendiği derslerin ve konuların ortak SKOS şeması."@tr ;
-    skos:hasTopConcept np:Course_SEN0401 .
+    skos:hasTopConcept np:Course_SEN0401 ,
+                       np:Course_COM5031 ,
+                       np:Course_SEN0414 ,
+                       np:Course_SEN0415 ,
+                       np:Course_COM0418 .
 
 # ---------------------------------------------------------------------------------------------------
 # Ders: SEN0401
@@ -178,3 +183,570 @@ np:Topic_FeeBumping a skos:Concept ;
     skos:prefLabel "Ücret artırma (RBF, CPFP)"@tr , "Fee bumping (RBF, CPFP)"@en ;
     rdfs:comment "Onaylanmamış işlemin ücretini sonradan artırma: Replace by Fee, Child Pays for Parent."@tr ;
     skos:broader np:Topic_TransactionFees .
+
+# ---------------------------------------------------------------------------------------------------
+# Ders: COM5031 (EYL-8, pilot)
+# ---------------------------------------------------------------------------------------------------
+
+np:Course_COM5031 a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:topConceptOf np:CourseScheme ;
+    skos:notation "COM5031" ;
+    skos:prefLabel "İşletim Sistemleri"@tr , "Operating Systems"@en ;
+    rdfs:comment "COM5031 dersi. Kaynak: Silberschatz, Galvin ve Gagne, Operating System Concepts, 10. baskı (2019); konular docs/pilot/courses.md (AYS-3)."@tr ;
+    skos:narrower np:Topic_OperatingSystemConcepts ,
+                  np:Topic_FilesAndStorage ,
+                  np:Topic_UserManagement ,
+                  np:Topic_Processes ,
+                  np:Topic_MultithreadedProgramming ,
+                  np:Topic_ConcurrencyControl .
+
+np:Topic_OperatingSystemConcepts a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "İşletim sistemi kavramları"@tr , "Operating system concepts"@en ;
+    skos:broader np:Course_COM5031 ;
+    skos:narrower np:Topic_HardwareIntegration .
+
+np:Topic_HardwareIntegration a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Donanımla bütünleşme"@tr , "Hardware integration"@en ;
+    skos:broader np:Topic_OperatingSystemConcepts .
+
+np:Topic_FilesAndStorage a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dosyalar ve depolama"@tr , "Files and storage"@en ;
+    rdfs:comment "S5: aranınca alt konulardaki notlar da bulunur."@tr ;
+    skos:broader np:Course_COM5031 ;
+    skos:narrower np:Topic_FileAbstraction ,
+                  np:Topic_FileSystemsAndStorageManagement .
+
+np:Topic_FileAbstraction a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dosya soyutlaması"@tr , "File abstraction"@en ;
+    skos:broader np:Topic_FilesAndStorage ;
+    skos:narrower np:Topic_LowLevelIoApis ,
+                  np:Topic_StreamIoApis .
+
+np:Topic_LowLevelIoApis a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Düşük seviyeli G/Ç API'leri"@tr , "Low-level I/O APIs"@en ;
+    skos:broader np:Topic_FileAbstraction .
+
+np:Topic_StreamIoApis a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Akış G/Ç API'leri"@tr , "Stream I/O APIs"@en ;
+    skos:broader np:Topic_FileAbstraction .
+
+np:Topic_FileSystemsAndStorageManagement a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dosya sistemleri ve depolama yönetimi"@tr , "File systems and storage management"@en ;
+    skos:broader np:Topic_FilesAndStorage .
+
+np:Topic_UserManagement a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Kullanıcı yönetimi"@tr , "User management"@en ;
+    skos:broader np:Course_COM5031 .
+
+np:Topic_Processes a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Süreçler"@tr , "Processes"@en ;
+    skos:broader np:Course_COM5031 ;
+    skos:narrower np:Topic_ProcessConcept ,
+                  np:Topic_CommandPipeliningAndIoRedirection ,
+                  np:Topic_CooperatingProcesses ,
+                  np:Topic_ProcessScheduling .
+
+np:Topic_ProcessConcept a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Süreç kavramı"@tr , "Process concept"@en ;
+    skos:broader np:Topic_Processes .
+
+np:Topic_CommandPipeliningAndIoRedirection a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Komut boru hattı ve G/Ç yönlendirme"@tr , "Command pipelining and I/O redirection"@en ;
+    skos:broader np:Topic_Processes .
+
+np:Topic_CooperatingProcesses a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "İş birliği yapan süreçler"@tr , "Cooperating processes"@en ;
+    skos:broader np:Topic_Processes .
+
+np:Topic_ProcessScheduling a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Süreç zamanlama"@tr , "Process scheduling"@en ;
+    skos:broader np:Topic_Processes .
+
+np:Topic_MultithreadedProgramming a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Çok iş parçacıklı programlama"@tr , "Multithreaded programming"@en ;
+    skos:broader np:Course_COM5031 .
+
+np:Topic_ConcurrencyControl a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Eşzamanlılık denetimi"@tr , "Concurrency control"@en ;
+    skos:broader np:Course_COM5031 ;
+    skos:narrower np:Topic_PosixSemaphores ,
+                  np:Topic_CriticalSections ,
+                  np:Topic_Deadlocks .
+
+np:Topic_PosixSemaphores a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "POSIX semaforları"@tr , "POSIX semaphores"@en ;
+    skos:broader np:Topic_ConcurrencyControl .
+
+np:Topic_CriticalSections a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Kritik bölgeler"@tr , "Critical sections"@en ;
+    skos:broader np:Topic_ConcurrencyControl .
+
+np:Topic_Deadlocks a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Kilitlenmeler"@tr , "Deadlocks"@en ;
+    skos:broader np:Topic_ConcurrencyControl .
+
+# ---------------------------------------------------------------------------------------------------
+# Ders: SEN0414 (EYL-8, pilot)
+# ---------------------------------------------------------------------------------------------------
+
+np:Course_SEN0414 a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:topConceptOf np:CourseScheme ;
+    skos:notation "SEN0414" ;
+    skos:prefLabel "İleri Programlama"@tr , "Advanced Programming"@en ;
+    rdfs:comment "SEN0414 dersi. Kaynak: Sweigart, Automate the Boring Stuff with Python, 3. baskı (2025); kitabın 4 kısmı 1. düzey, 24 bölümü 2. düzey konu. Konular docs/pilot/courses.md (AYS-3)."@tr ;
+    skos:narrower np:Topic_PythonFundamentals ,
+                  np:Topic_TextFilesAndFilesystem ,
+                  np:Topic_WebSpreadsheetsAndDatabases ,
+                  np:Topic_DesktopAutomation .
+
+np:Topic_PythonFundamentals a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Python temelleri"@tr , "Python fundamentals"@en ;
+    rdfs:comment "Kitabın I. kısmı, 1–7. bölümler."@tr ;
+    skos:broader np:Course_SEN0414 ;
+    skos:narrower np:Topic_PythonBasics ,
+                  np:Topic_PythonFlowControl ,
+                  np:Topic_PythonLoops ,
+                  np:Topic_PythonFunctions ,
+                  np:Topic_PythonDebugging ,
+                  np:Topic_PythonLists ,
+                  np:Topic_PythonDictionaries .
+
+np:Topic_PythonBasics a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Python'a giriş"@tr , "Python basics"@en ;
+    rdfs:comment "1. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonFlowControl a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Koşullar ve akış denetimi"@tr , "If-else and flow control"@en ;
+    rdfs:comment "2. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonLoops a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Döngüler"@tr , "Loops"@en ;
+    rdfs:comment "3. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonFunctions a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Fonksiyonlar"@tr , "Functions"@en ;
+    rdfs:comment "4. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonDebugging a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Hata ayıklama"@tr , "Debugging"@en ;
+    rdfs:comment "5. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonLists a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Listeler"@tr , "Lists"@en ;
+    rdfs:comment "6. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_PythonDictionaries a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Sözlükler ve veri yapılandırma"@tr , "Dictionaries and structuring data"@en ;
+    rdfs:comment "7. bölüm."@tr ;
+    skos:broader np:Topic_PythonFundamentals .
+
+np:Topic_TextFilesAndFilesystem a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Metin, dosyalar ve dosya sistemi"@tr , "Text, files and the filesystem"@en ;
+    rdfs:comment "Kitabın II. kısmı, 8–12. bölümler."@tr ;
+    skos:broader np:Course_SEN0414 ;
+    skos:narrower np:Topic_StringsAndTextEditing ,
+                  np:Topic_RegularExpressions ,
+                  np:Topic_ReadingAndWritingFiles ,
+                  np:Topic_OrganizingFiles ,
+                  np:Topic_CommandLinePrograms .
+
+np:Topic_StringsAndTextEditing a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dizgiler ve metin düzenleme"@tr , "Strings and text editing"@en ;
+    rdfs:comment "8. bölüm."@tr ;
+    skos:broader np:Topic_TextFilesAndFilesystem .
+
+np:Topic_RegularExpressions a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Düzenli ifadelerle desen eşleme"@tr , "Pattern matching with regular expressions"@en ;
+    rdfs:comment "9. bölüm."@tr ;
+    skos:broader np:Topic_TextFilesAndFilesystem .
+
+np:Topic_ReadingAndWritingFiles a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dosya okuma ve yazma"@tr , "Reading and writing files"@en ;
+    rdfs:comment "10. bölüm."@tr ;
+    skos:broader np:Topic_TextFilesAndFilesystem .
+
+np:Topic_OrganizingFiles a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Dosyaları düzenleme"@tr , "Organizing files"@en ;
+    rdfs:comment "11. bölüm."@tr ;
+    skos:broader np:Topic_TextFilesAndFilesystem .
+
+np:Topic_CommandLinePrograms a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Komut satırı programları"@tr , "Command line programs"@en ;
+    rdfs:comment "12. bölüm."@tr ;
+    skos:broader np:Topic_TextFilesAndFilesystem .
+
+np:Topic_WebSpreadsheetsAndDatabases a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Web, tablolar ve veritabanları"@tr , "The web, spreadsheets and databases"@en ;
+    rdfs:comment "Kitabın III. kısmı, 13–18. bölümler."@tr ;
+    skos:broader np:Course_SEN0414 ;
+    skos:narrower np:Topic_WebScraping ,
+                  np:Topic_ExcelSpreadsheets ,
+                  np:Topic_GoogleSheets ,
+                  np:Topic_SqliteDatabases ,
+                  np:Topic_PdfAndWordDocuments ,
+                  np:Topic_CsvJsonAndXmlFiles .
+
+np:Topic_WebScraping a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Web kazıma"@tr , "Web scraping"@en ;
+    rdfs:comment "13. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_ExcelSpreadsheets a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Excel tabloları"@tr , "Excel spreadsheets"@en ;
+    rdfs:comment "14. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_GoogleSheets a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Google E-Tablolar"@tr , "Google Sheets"@en ;
+    rdfs:comment "15. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_SqliteDatabases a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "SQLite veritabanları"@tr , "SQLite databases"@en ;
+    rdfs:comment "16. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_PdfAndWordDocuments a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "PDF ve Word belgeleri"@tr , "PDF and Word documents"@en ;
+    rdfs:comment "17. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_CsvJsonAndXmlFiles a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "CSV, JSON ve XML dosyaları"@tr , "CSV, JSON and XML files"@en ;
+    rdfs:comment "18. bölüm."@tr ;
+    skos:broader np:Topic_WebSpreadsheetsAndDatabases .
+
+np:Topic_DesktopAutomation a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Masaüstünü otomatikleştirme"@tr , "Automating the desktop"@en ;
+    rdfs:comment "Kitabın IV. kısmı, 19–24. bölümler."@tr ;
+    skos:broader np:Course_SEN0414 ;
+    skos:narrower np:Topic_TimeAndScheduling ,
+                  np:Topic_EmailTextsAndNotifications ,
+                  np:Topic_GraphsAndImageManipulation ,
+                  np:Topic_TextRecognitionInImages ,
+                  np:Topic_KeyboardAndMouseControl ,
+                  np:Topic_SpeechEngines .
+
+np:Topic_TimeAndScheduling a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Zaman, görev zamanlama ve program başlatma"@tr , "Keeping time, scheduling tasks and launching programs"@en ;
+    rdfs:comment "19. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+np:Topic_EmailTextsAndNotifications a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "E-posta, SMS ve anlık bildirim"@tr , "Sending email, texts and push notifications"@en ;
+    rdfs:comment "20. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+np:Topic_GraphsAndImageManipulation a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Grafik çizme ve görüntüleri düzenleme"@tr , "Making graphs and manipulating images"@en ;
+    rdfs:comment "21. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+np:Topic_TextRecognitionInImages a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Görüntülerdeki metni tanıma"@tr , "Recognizing text in images"@en ;
+    rdfs:comment "22. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+np:Topic_KeyboardAndMouseControl a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Klavye ve fare denetimi"@tr , "Controlling the keyboard and mouse"@en ;
+    rdfs:comment "23. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+np:Topic_SpeechEngines a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Metinden konuşma ve konuşma tanıma"@tr , "Text-to-speech and speech recognition"@en ;
+    rdfs:comment "24. bölüm."@tr ;
+    skos:broader np:Topic_DesktopAutomation .
+
+# ---------------------------------------------------------------------------------------------------
+# Ders: SEN0415 (EYL-8, pilot)
+# ---------------------------------------------------------------------------------------------------
+
+np:Course_SEN0415 a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:topConceptOf np:CourseScheme ;
+    skos:notation "SEN0415" ;
+    skos:prefLabel "İleri Web Programlama"@tr , "Advanced Web Programming"@en ;
+    rdfs:comment "SEN0415 dersi. Kaynak: izlencedeki haftalık plan (Güz 2026); ders kitabı yok. Konular teknolojilere göre düzenlendi, docs/pilot/courses.md (AYS-3)."@tr ;
+    skos:narrower np:Topic_WebFundamentals ,
+                  np:Topic_JavaScriptAndTypeScript ,
+                  np:Topic_React ,
+                  np:Topic_DenoServerSide ,
+                  np:Topic_FrontendBackendIntegration ,
+                  np:Topic_BusinessIntelligenceAndMonitoring .
+
+np:Topic_WebFundamentals a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Web temelleri"@tr , "Web fundamentals"@en ;
+    rdfs:comment "1. hafta."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_HtmlAndCss ,
+                  np:Topic_HttpDnsAndOsi ,
+                  np:Topic_WebDevTooling .
+
+np:Topic_HtmlAndCss a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "HTML ve CSS"@tr , "HTML and CSS"@en ;
+    skos:broader np:Topic_WebFundamentals .
+
+np:Topic_HttpDnsAndOsi a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "HTTP, DNS ve OSI modeli"@tr , "HTTP, DNS and the OSI model"@en ;
+    skos:broader np:Topic_WebFundamentals .
+
+np:Topic_WebDevTooling a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Geliştirme araçları (Vite, Biome)"@tr , "Tooling (Vite, Biome)"@en ;
+    skos:broader np:Topic_WebFundamentals .
+
+np:Topic_JavaScriptAndTypeScript a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "JavaScript ve TypeScript"@tr , "JavaScript and TypeScript"@en ;
+    rdfs:comment "2–3. haftalar."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_ModernJavaScript ,
+                  np:Topic_TypeScriptBasics ,
+                  np:Topic_ZodValidation .
+
+np:Topic_ModernJavaScript a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Modern JavaScript"@tr , "Modern JavaScript"@en ;
+    skos:broader np:Topic_JavaScriptAndTypeScript .
+
+np:Topic_TypeScriptBasics a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "TypeScript temelleri"@tr , "TypeScript basics"@en ;
+    skos:broader np:Topic_JavaScriptAndTypeScript .
+
+np:Topic_ZodValidation a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Zod ile çalışma zamanı doğrulama"@tr , "Runtime validation with Zod"@en ;
+    skos:broader np:Topic_JavaScriptAndTypeScript .
+
+np:Topic_React a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "React"@tr , "React"@en ;
+    rdfs:comment "2–6. haftalar. S5: aranınca alt konulardaki notlar da bulunur."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_ReactComponentsStateAndProps ,
+                  np:Topic_ConditionalRenderingAndLists ,
+                  np:Topic_TailwindAndShadcnUi ,
+                  np:Topic_ReactStateManagement ,
+                  np:Topic_LocalDataPersistence .
+
+np:Topic_ReactComponentsStateAndProps a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Bileşenler, durum ve özellikler"@tr , "Components, state and props"@en ;
+    skos:broader np:Topic_React .
+
+np:Topic_ConditionalRenderingAndLists a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Koşullu gösterim ve listeler"@tr , "Conditional rendering and lists"@en ;
+    skos:broader np:Topic_React .
+
+np:Topic_TailwindAndShadcnUi a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Tailwind CSS ve shadcn/ui"@tr , "Tailwind CSS and shadcn/ui"@en ;
+    skos:broader np:Topic_React .
+
+np:Topic_ReactStateManagement a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Durum yönetimi (Context API, Zustand)"@tr , "State management (Context API, Zustand)"@en ;
+    skos:broader np:Topic_React .
+
+np:Topic_LocalDataPersistence a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Yerel veri saklama"@tr , "Local data persistence"@en ;
+    skos:broader np:Topic_React .
+
+np:Topic_DenoServerSide a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Deno ile sunucu tarafı"@tr , "Server side with Deno"@en ;
+    rdfs:comment "7. ve 9. haftalar."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_DenoRestApi ,
+                  np:Topic_DenoKvCrud ,
+                  np:Topic_DenoScheduledTasks ,
+                  np:Topic_FreshFramework .
+
+np:Topic_DenoRestApi a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Deno ile REST API"@tr , "REST APIs with Deno"@en ;
+    skos:broader np:Topic_DenoServerSide .
+
+np:Topic_DenoKvCrud a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Deno KV ile CRUD"@tr , "CRUD with Deno KV"@en ;
+    skos:broader np:Topic_DenoServerSide .
+
+np:Topic_DenoScheduledTasks a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Zamanlanmış görevler"@tr , "Scheduled tasks"@en ;
+    skos:broader np:Topic_DenoServerSide .
+
+np:Topic_FreshFramework a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Fresh çatısı"@tr , "Fresh framework"@en ;
+    skos:broader np:Topic_DenoServerSide .
+
+np:Topic_FrontendBackendIntegration a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Ön yüz ve arka yüz entegrasyonu"@tr , "Frontend-backend integration"@en ;
+    rdfs:comment "10. hafta."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_TanStackQuery ,
+                  np:Topic_HonoRouting .
+
+np:Topic_TanStackQuery a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "TanStack Query ile veri çekme"@tr , "Data fetching with TanStack Query"@en ;
+    skos:broader np:Topic_FrontendBackendIntegration .
+
+np:Topic_HonoRouting a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Hono ile yönlendirme"@tr , "Routing with Hono"@en ;
+    skos:broader np:Topic_FrontendBackendIntegration .
+
+np:Topic_BusinessIntelligenceAndMonitoring a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "İş zekâsı ve izleme araçları"@tr , "Business intelligence and monitoring"@en ;
+    rdfs:comment "11–13. haftalar ve dönem projesi."@tr ;
+    skos:broader np:Course_SEN0415 ;
+    skos:narrower np:Topic_GrafanaAndSuperset ,
+                  np:Topic_BiPluginDevelopment ,
+                  np:Topic_DataVisualization .
+
+np:Topic_GrafanaAndSuperset a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Grafana ve Apache Superset"@tr , "Grafana and Apache Superset"@en ;
+    skos:broader np:Topic_BusinessIntelligenceAndMonitoring .
+
+np:Topic_BiPluginDevelopment a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Eklenti geliştirme"@tr , "Plugin development"@en ;
+    skos:broader np:Topic_BusinessIntelligenceAndMonitoring .
+
+np:Topic_DataVisualization a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Veri görselleştirme"@tr , "Data visualization"@en ;
+    skos:broader np:Topic_BusinessIntelligenceAndMonitoring .
+
+# ---------------------------------------------------------------------------------------------------
+# Ders: COM0418 (EYL-8, pilot)
+# ---------------------------------------------------------------------------------------------------
+
+np:Course_COM0418 a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:topConceptOf np:CourseScheme ;
+    skos:notation "COM0418" ;
+    skos:prefLabel "Görüntü İşleme"@tr , "Image Processing"@en ;
+    rdfs:comment "COM0418 dersi. Kaynak: Gonzalez ve Woods, Digital Image Processing; Lim, Two-Dimensional Signal and Image Processing; konular izlencedeki haftalık plandan, docs/pilot/courses.md (AYS-3)."@tr ;
+    skos:narrower np:Topic_ImageProcessingIntroduction ,
+                  np:Topic_PointProcessing ,
+                  np:Topic_SpatialProcessing ,
+                  np:Topic_NeighborhoodProcessing ,
+                  np:Topic_FrequencyDomainTechniques ,
+                  np:Topic_ImageRestoration ,
+                  np:Topic_ImageSegmentation ,
+                  np:Topic_ColorProcessing .
+
+np:Topic_ImageProcessingIntroduction a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Görüntü işlemeye giriş"@tr , "Introduction to image processing"@en ;
+    rdfs:comment "1. hafta."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_PointProcessing a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Nokta işlemleri"@tr , "Point processing"@en ;
+    rdfs:comment "2. hafta."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_SpatialProcessing a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Uzamsal işlemler"@tr , "Spatial processing"@en ;
+    rdfs:comment "3. hafta."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_NeighborhoodProcessing a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Komşuluk işlemleri"@tr , "Neighborhood processing"@en ;
+    rdfs:comment "4. hafta."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_FrequencyDomainTechniques a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Frekans alanı teknikleri"@tr , "Frequency domain techniques"@en ;
+    rdfs:comment "5–6. haftalar."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_ImageRestoration a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Görüntü onarımı"@tr , "Image restoration"@en ;
+    rdfs:comment "7. ve 9. haftalar."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_ImageSegmentation a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Görüntü bölütleme"@tr , "Image segmentation"@en ;
+    rdfs:comment "10. hafta."@tr ;
+    skos:broader np:Course_COM0418 .
+
+np:Topic_ColorProcessing a skos:Concept ;
+    skos:inScheme np:CourseScheme ;
+    skos:prefLabel "Renk işleme"@tr , "Color processing"@en ;
+    rdfs:comment "11–12. haftalar."@tr ;
+    skos:broader np:Course_COM0418 .
