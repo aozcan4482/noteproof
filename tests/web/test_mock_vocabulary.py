@@ -3,13 +3,14 @@
 # owner:    erdener         second: burak
 # story:    S3, S4
 # contract: 02#7 GET /api/vocabulary
-# depends:  ontology.vocab.Vocabulary, web/mock/vocabulary.json
+# depends:  ontology.vocab.Vocabulary, web/mock/vocabulary.json, register.app GET /api/vocabulary
 # status:   wip
-"""Arayüzün sahte sözlüğü (web/mock/vocabulary.json) gerçek sözlükle aynı olmalı.
+"""Arayüzün sahte sözlüğü (web/mock/vocabulary.json) ve GET /api/vocabulary yanıtı aynı olmalı.
 
-Sözlük uç noktası (ARD-5) gelene kadar yükleme sayfası sözlüğü bu dosyadan okur, ama önizleme ve kayıt
-gerçek API'ye gider. İki sözlük ayrışırsa tagger'ın önerdiği konu listede görünmez ya da listeden seçilen
-konu shape'lere takılır (S4). ontology/courses.ttl değişince dosyayı yeniden üret:
+Sahte veri sayfalar sunucusuz denenirken (USE_MOCK) kullanılır; gerçek sözlükten ayrışırsa sunucusuz
+denemede sözlükte olmayan konular görünür. Ayrıca kayıt servisinin yanıtının 02 bölüm 7'deki biçimde
+kaldığını denetler.
+ontology/courses.ttl değişince dosyayı yeniden üret:
 
     python -m tests.web.test_mock_vocabulary
 """
@@ -45,6 +46,16 @@ def expected() -> dict:
 
 def test_s4_mock_vocabulary_matches_ontology():
     assert json.loads(MOCK.read_text(encoding="utf-8")) == expected()
+
+
+def test_s4_api_vocabulary_matches_the_mock_shape():
+    from fastapi.testclient import TestClient
+
+    from register.app import app
+
+    response = TestClient(app).get("/api/vocabulary")
+    assert response.status_code == 200
+    assert response.json() == expected()
 
 
 if __name__ == "__main__":
