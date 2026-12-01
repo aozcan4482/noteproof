@@ -122,7 +122,7 @@ Gece cron'un çalıştırdığı işin txid'si sabah günlükten bu tabloya yaz�
 | Gece | Not sayısı | txid | Blok | Elle müdahale |
 | --- | --- | --- | --- | --- |
 | 30 Kas | 1 | `c769854c84390a5b165fc5fb88cf06a3cdde5be53f7b35d7dc21951f5bf0e440` | 333167 | yok |
-| 1 Ara | | | | |
+| 1 Ara | 1 | `51bd9c28ac199294264a7d415b85961681ef79ef8ac2ec58a2399d02bf445c03` | 333308 | yok |
 | 2 Ara | | | | |
 
 Kabul ölçütü: üç gece de "Elle müdahale" sütunu "yok" ve her txid onaylı.
