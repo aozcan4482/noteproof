@@ -62,6 +62,8 @@ class GroqClient:
         timeout: float = 60.0,
         max_retries: int = 3,
         max_tokens: int = 2048,
+        temperature: float = 0.0,
+        reasoning_effort: str | None = None,
         urlopen: Callable[..., Any] | None = None,
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
@@ -73,7 +75,16 @@ class GroqClient:
         self.timeout = timeout
         self.max_retries = max_retries
         # gpt-oss modelleri yanıttan önce akıl yürütme token'ı harcıyor; sınır düşük olursa yanıt boş kalabilir.
+        # 2048'de 27 notluk ölçümde bir kez boş yanıt görüldü (ALY-6). 4096 yalnızca "low" ile birlikte
+        # denendi ve o ölçüm kötü çıktı; tek başına ölçülene kadar 2048 kalıyor.
         self.max_tokens = max_tokens
+        # Groq'un gpt-oss için "low" | "medium" | "high" ayarı. Varsayılan gönderilmez (modelin kendi ayarı):
+        # "low" ve max_tokens 4096 ile 27 notluk ölçümde 8 not konusuz kaldı ve O3 %79'dan %59'a düştü
+        # (ALY-6, docs/analysis/aleyna-prompt-v1.md). Parametre yeniden denemek için duruyor.
+        self.reasoning_effort = reasoning_effort
+        # 0: ölçümler arasındaki oynamayı azaltmak için. Varsayılan sıcaklıkta O3 aynı 9 notta %64 ile %90
+        # arasında oynuyordu (CI, 28-30 Kasım). 0'da da model her seferinde birebir aynı yanıtı vermiyor (ALY-6).
+        self.temperature = temperature
         self._urlopen = urlopen or urllib.request.urlopen
         self._sleep = sleep
         self._ssl = _ssl_context()
@@ -83,7 +94,15 @@ class GroqClient:
 
     def complete(self, prompt: str, *, system: str | None = None) -> str:
         messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
-        body = json.dumps({"model": self.model, "messages": messages, "max_tokens": self.max_tokens}).encode()
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "max_tokens": self.max_tokens,
+            "temperature": self.temperature,
+        }
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
+        body = json.dumps(payload).encode()
         request = urllib.request.Request(
             self.url,
             data=body,

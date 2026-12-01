@@ -15,7 +15,8 @@ Akış:
    konu eklediğinde tagger kendiliğinden onu da görür.
 2. Model bir JSON nesnesi döndürür: {"course": ..., "topics": [...], "summary": ...}.
 3. Yanıt kodla süzülür: sözlükte olmayan ders ya da konu kimliği çıktıya giremez (02#5.3). Modelin
-   "uydurduğu" bir kimlik, kayıt servisinde SHACL ihlaline (S4) dönüşmeden burada düşer.
+   "uydurduğu" bir kimlik, kayıt servisinde SHACL ihlaline (S4) dönüşmeden burada düşer. En çok
+   MAX_TOPICS konu kalır.
 4. Bozuk ya da beklenmeyen yanıt hata değil, boş öneridir: yazar dersi ve konuları listeden kendisi seçer.
 
 Bu modül hiçbir şey kaydetmez: diske, grafiğe ya da günlüğe yazmaz. Not içeriği günlüğe hiç yazılmaz.
@@ -43,11 +44,24 @@ class TagSuggestion:
     summary: str  # iki cümle, notun dilinde
 
 
+# Bir nota en çok bu kadar konu önerilir. İstem v0 not başına ortalama 3 konu öneriyordu ve bunların çoğu
+# notta yalnızca adı geçen konulardı (ALY-6, docs/analysis/aleyna-prompt-v1.md). Model sınırı aşarsa ilk
+# önerdikleri kalır; istem modelden konuları önem sırasıyla ister.
+MAX_TOPICS = 2
+
+# İstem v1 (ALY-6). v0 ve deneme sonuçları: docs/analysis/aleyna-prompt-v0.md.
 SYSTEM_PROMPT = (
     "Sen öğrencilerin ders notlarını etiketleyen bir yardımcısın. Notu oku ve aşağıdaki sözlükten "
-    "notun dersini ve konularını seç. Yalnızca sözlükte yazan kimlikleri kullan; yeni kimlik uydurma. "
-    "Notun dersini bulamıyorsan course için null, topics için boş liste döndür. "
-    "Notu iki cümleyle, notun yazıldığı dilde özetle. "
+    "notun dersini ve konusunu seç.\n"
+    "Kurallar:\n"
+    "1. Yalnızca sözlükte yazan kimlikleri kullan; yeni kimlik uydurma.\n"
+    "2. Önce dersi seç. Konular yalnızca o dersin altındaki konulardan olabilir.\n"
+    "3. Notun ANA konusunu seç: notun tamamını kapsayan en dar konu. Not tek bir alt konuyu anlatıyorsa "
+    "o alt konuyu, aynı üst konunun birkaç alt konusunu birlikte anlatıyorsa üst konuyu seç.\n"
+    "4. Notta yalnızca adı geçen, örnek olarak ya da kısaca değinilen konuları ekleme. İkinci bir konuyu "
+    "yalnızca not onu da en az ana konu kadar ayrıntılı anlatıyorsa ekle. En fazla iki konu; önce ana konu.\n"
+    "5. Notun dersini bulamıyorsan course için null, topics için boş liste döndür.\n"
+    "6. Notu iki cümleyle, notun yazıldığı dilde özetle.\n"
     "Yanıtın yalnızca şu biçimde tek bir JSON nesnesi olsun: "
     '{"course": "...", "topics": ["..."], "summary": "..."}'
 )
@@ -110,7 +124,7 @@ def _filter(data: dict, vocabulary: Vocabulary) -> TagSuggestion:
     for topic in raw_topics if isinstance(raw_topics, list) else []:
         if isinstance(topic, str) and topic in allowed and topic not in topics:
             topics.append(topic)
-    return TagSuggestion(course=course, topics=topics, summary=_summary(data))
+    return TagSuggestion(course=course, topics=topics[:MAX_TOPICS], summary=_summary(data))
 
 
 def _summary(data: dict) -> str:

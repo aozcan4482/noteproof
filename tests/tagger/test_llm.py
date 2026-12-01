@@ -95,7 +95,15 @@ def test_groq_client_sends_model_messages_and_key_and_returns_the_text():
     assert request.get_method() == "POST"
     assert request.get_header("Authorization") == f"Bearer {KEY}"
     assert body["model"] == "openai/gpt-oss-20b"
+    assert body["temperature"] == 0.0  # ölçümler arası oynamayı azaltmak için (ALY-6)
+    assert "reasoning_effort" not in body  # "low" denemesinde O3 düştü (ALY-6)
     assert body["messages"] == [{"role": "system", "content": "sistem"}, {"role": "user", "content": "not metni"}]
+
+
+def test_groq_client_sends_reasoning_effort_only_when_asked():
+    fake = FakeUrlopen(ok("{}"))
+    GroqClient("openai/gpt-oss-20b", KEY, urlopen=fake, reasoning_effort="low").complete("not")
+    assert json.loads(fake.requests[0].data)["reasoning_effort"] == "low"
 
 
 def test_groq_client_without_system_sends_only_the_user_message():
