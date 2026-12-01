@@ -1,0 +1,6 @@
+İşlemler
+
+Bitcoin'de senin bir bakiyen ya da bir hesabın yok. Arayıp ulaşabileceğin bir müşteri temsilcin de yok. Bir tane defter var, orada da sadece işlemler yazıyor, bu işlemler de eski parçaları harcayıp yenilerini oluşturuyor sürekli. UTXO diye bir kavram var, bu henüz harcanmamış "para parçalarına" deniyor. Açılımı Unspent Transaction Output. İşlem denilen şey iki taraflı: bir girdi bir de çıktı. Girdiler hangi eski çıktıların harcandığını gösterirken çıktılar da paranın nereye gittiğini gösterir. Her çıktıda bir tutar ve parayı kimin harcayabileceğini belirleyen bir kilit olmak zorunda. Bir UTXO parçalanamaz, bütün olarak harcanır. Yani 0,5 BTC'lik(an itibariyle 29622,25 USD) bir UTXO'dan 0,1 BTC(an itibariyle 5924,45 USD) ödersen ikinci bir çıktıyla kalanı kendine geri gönderirsin; buna para üstü (change) denir.
+
+Madenci Payı:
+Girdilerin toplamı ve çıktıların toplamı arasındaki fark madenciye kalır. Para üstü unutulursa farkın tamamı madenciye kalır. Madenci kar marjı yüksek işlem almak ister.

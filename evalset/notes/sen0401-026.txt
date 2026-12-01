@@ -1,0 +1,15 @@
+Bitcoin Güvenliği
+
+Bitcoin'de güvenlik mevzusu iki katmanda dönüyor: senin kendi anahtarların ve ağın kendi güvenliği.
+
+Kullanıcı Tarafı:
+Burada her şey özel anahtara bakıyor. Bankadaki gibi arayıp "yanlışlıkla yolladım iptal edin" ya da "şifrem gitti yenisini verin" diyebileceğin kimse yok. Anahtarı ele geçiren parayı harcar ve geri dönüşü olmaz; anahtarı kaybeden de parasına sonsuza kadar el sallar. O yüzden soğuk saklama (internete hiç değmeyen cihaz), donanım cüzdanı, kurtarma kelimelerini kağıda yazıp sağlam bi yere saklama ve multisig gibi önlemler alınıyor. Zaten yaşanan kayıpların çoğu Bitcoin ağı kırıldığı için değil; oltalama (phishing) yiyenler, virüs bulaştıranlar ya da parasını tuttuğu borsa hacklenenler yüzünden oluyor.
+
+Ağ Tarafı ve %51 Saldırısı:
+Ağ tarafında bilinen en meşhur tehdit %51 saldırısı. Biri diyelim ki hash gücünün çoğunluğunu eline geçirdi, ne yapabilir? 
+Son blokları yeniden yazıp kendi işlemini geri alabilir, yani parayı iki kez harcayabilir.
+Ne yapamaz?
+Başkasının parasını imzasız harcayamaz, kafasına göre yeni para basamaz, sistemin kurallarını değiştiremez; denese bile tam düğümler kural dışı bloğu anında reddeder.
+Bir işlemin üstüne ne kadar blok eklenirse onu geri almak o kadar pahalılaşıyor(ki onay beklememizin bütün sebebi bu).
+
+Bu arada gizlilik de güvenliğin bi parçası yani hep aynı adresi kullanılırsa bütün geçmiş tek bi adreste toplanmış olur, bu noktada git banka hesabı kullan daha iyi.

@@ -1,0 +1,12 @@
+Bitcoin Ağı
+
+Bitcoin'in tepesinde duran merkezi bi sunucu yok. Binlerce düğüm birbirine doğrudan eşler arası (P2P) bağlanıyor -> mainnet'te standart port 8333. Ağa yeni katılan bi düğüm "kimler var burada" deyip ilk komşularını DNS seed'lerden öğreniyor, sonra o komşularından başka adresler ala ala çevresini genişletiyor. Ağda herkes aynı işi yapmıyor, roller farklı:
+1. Tam düğümler -> Kimseye güvenmez, her şeyi kendi doğrular.
+2. Hafif istemciler (SPV) -> Çoğu mobil cüzdan böyledir. Bütün zinciri çekmek yerine sadece blok başlıklarını indiriyor, kendi işlemleri için de Merkle kanıtı istiyor (haliyle tam düğümlere biraz bel bağlamak zorunda).
+3. Madenciler -> Blokları üreten taraf.
+
+Bilgi Nasıl Yayılıyor:
+Bildiğin mahalle dedikodusu (gossip) gibi. Bi düğüm yeni işlem ya da blok gördüğü an komşularına "bende şöyle bi şey var, lazım mı?" diye haber uçuruyor (inv). Lazım olan komşu da "yolla bakalım" deyip içeriği istiyor (getdata). Peki koca bloklar nasıl hızlı yayılıyor? Compact blocks denen bi akıllılıkla -> komşunun mempool'unda o bloktaki işlemlerin çoğu zaten bekliyor. O yüzden bloğun tamamını baştan sona yollamak yerine işlemlerin kısa kimliklerini atıyorlar, karşı taraf elindekilerle eşleştirip hallediyor.
+
+Mempool ve Kurallar:
+Her düğümün kendi mempool'u var, yani iki düğümün bekleme havuzu birebir aynı olmak zorunda değil. Burada iki kural ayrılıyor: Uzlaşı kuralları kırmızı çizgi, herkes için aynı ("bu blok geçerli mi?"). Politika kuralları ise düğümden düğüme değişebiliyor ("aşırı düşük ücretli şu işlemi başkasına aktarmaya değer mi?" gibi).
