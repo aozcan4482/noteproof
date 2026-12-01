@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-30T18:15:23.943Z",
+ "saved": "2026-12-01T08:10:27.190Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2263,6 +2263,20 @@
     "ref": "",
     "prev": "130ef48359c7b0ca667b27ec4d3a9b74be9130ad4fb4853a86247282e34547e7",
     "hash": "29fbcf20041e4a3bc3500a4396f5cf48e7ef4ce50a86182c59314ded96da4f9e"
+   },
+   {
+    "seq": 111,
+    "ts": "2026-12-01T08:09:59.002Z",
+    "member": "Aleyna Cebeci",
+    "process": "P07",
+    "story": "S3",
+    "hours": 1,
+    "description": "Changed the tagging prompt to pick the main topic with at most two topics, added the two O3 measure rules and measured the 27 evaluation notes",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/99",
+    "kind": "work",
+    "ref": "",
+    "prev": "29fbcf20041e4a3bc3500a4396f5cf48e7ef4ce50a86182c59314ded96da4f9e",
+    "hash": "9003d128bf80d858d54a86f65134448e6e38c62f85c34231be0cc4172e170526"
    }
   ],
   "repoCheck": {
