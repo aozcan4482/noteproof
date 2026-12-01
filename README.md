@@ -107,8 +107,8 @@ python -m uvicorn register.app:app --reload --port 8000
 | `http://localhost:8000/api/docs` | HTTP API'nin otomatik belgesi |
 
 Çalışma verisi (`data/`: notlar, grafik deposu, kuyruk, proof'lar) ilk kayıtta oluşur ve repoya girmez.
-Kayıt servisinde henüz olmayan uç noktalar (sözlük, not kartı, sunucudan proof; ARD-5) arayüzde
-`web/mock/` altındaki örnek yanıtlardan okunur: `web/js/config.js`, `MOCK_ENDPOINTS`.
+Arayüz verileri kayıt servisinden okur. Kayıt servisinde henüz olmayan bir uç nokta `web/js/config.js`'teki
+`MOCK_ENDPOINTS` listesine yazılırsa arayüz onu `web/mock/` altındaki örnek yanıttan okur.
 
 Sayfalara sunucu olmadan bakmak için `web/js/config.js`'te `USE_MOCK = true` yapılır ve `web/` klasöründe
 `python -m http.server 8000` çalıştırılır; bütün veriler `web/mock/`'tan gelir. Bu değişiklik commit edilmez.

@@ -6,7 +6,7 @@ NoteProof'u üç kişi kullanır: notunu kaydeden **not yazarı**, not arayan **
 kaydedildiğini kontrol eden **doğrulayıcı**. Okuyucu ve doğrulayıcının hesap açmasına gerek yoktur.
 Sayfalar telefonda da çalışır.
 
-<!-- NP-TODO(erdener): her bölüme 360 px ekran görüntüleri; ARD-5 main'e girip sayfalar son hâlini alınca -->
+<!-- NP-TODO(erdener): her bölüme 360 px ekran görüntüleri; deneme oturumu düzeltmeleri (#86–#95) girince -->
 
 ## Önce bilmen gerekenler
 
@@ -16,6 +16,15 @@ Sayfalar telefonda da çalışır.
   Notun kendisi, adın ya da öğrenci numaran zincire gitmez.
 - **Yalnızca kendi notunu yükle.** Hoca slaytı, kitap sayfası ya da başkasının notu yüklenmez.
 - **Gerçek adını yazma.** Hesaplar takma adlıdır; takma adına adını ya da öğrenci numaranı koyma.
+- **Yapay zekâ ve yurt dışı (KVKK):** Notunun metni, ders ve konu önerisi için yurt dışındaki bir yapay zekâ
+  servisine (Groq, ABD) gönderilir; servis metni saklamaz. Notuna adını, öğrenci numaranı ya da başkasının
+  kişisel bilgisini yazma.
+- **Görünürlük:** Yüklediğin not, arşivi kullanan herkes tarafından aranabilir ve açılabilir; notun yanında
+  takma adın ve kayıt tarihin görünür.
+- **Kaldırma:** Notunun arşivden kaldırılmasını istersen ya da bir notun sana ait olduğunu düşünüyorsan
+  müşteri temsilcisine (Aysu) yaz; bildirimde notun bağlantısı ya da hash'i yeterli, isim gerekmez. Not,
+  dosyası ve kayıtlarıyla birlikte silinir. Zincirdeki 32 byte'lık değer silinmez ama ondan notun içeriğine
+  ulaşılamaz.
 
 ## 1. Not yazarı: notunu kaydet
 
@@ -44,7 +53,7 @@ Sık görülen mesajlar:
 
 | Mesaj | Ne yapmalı |
 | --- | --- |
-| Bu dosya türü desteklenmiyor | Dosyayı PDF, JPEG, PNG ya da metin olarak kaydet |
+| Bu dosya türü desteklenmiyor | Dosyayı PDF, JPEG, PNG ya da metin olarak kaydet; Word dosyasını Word'de "Farklı Kaydet → PDF" ile PDF olarak kaydet |
 | Dosya 10 MB'tan büyük | PDF'i sıkıştır ya da sayfaları ayır |
 | Bu dosya zaten kayıtlı | Aynı dosya daha önce kaydedilmiş; ekrandaki bağlantı o kaydın kanıtını açar |
 | Etiketler kurallara uymuyor. Konuyu listeden seç. | İşaretli alanda dersi ya da konuyu listeden yeniden seç |
