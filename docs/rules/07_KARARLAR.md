@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.2 · 2026-11-29
+Kural seti sürüm 3.3 · 2026-12-02
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -17,7 +17,7 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 | K-005 | Dil modeli sağlayıcısı | Verildi | aleyna | — |
 | K-006 | Yükleme sınırları | Verildi (müşteriyle teyit edilecek) | aysu | 27 Kasım |
 | K-007 | Hesaplar ve kimlik | Verildi | arda | — |
-| K-008 | Proof sayfasının zincir kontrolü | Açık | burak, erdener | 25 Kasım |
+| K-008 | Proof sayfasının zincir kontrolü | Verildi | burak, erdener | — |
 | K-009 | Kişisel ilerleme dosyaları | Verildi | burak | — |
 | K-010 | Kural setinin yeri | Verildi | erdener | — |
 
@@ -77,10 +77,14 @@ olmaz. Token özetleri `data/accounts.sqlite`'ta durur, grafiğe girmez (`02` b�
 
 ## K-008 — Proof sayfasının zincir kontrolü
 
-Açık. Tarayıcı, işlemin OP_RETURN çıktısını ve blok zamanını public bir signet API'sinden okuyacak.
-Karar verilecek: hangi public servis kullanılacak ve tarayıcıdan erişime (CORS) izin veriyor mu. Burak
-adayı doğrular, Erdener adresi `web/js/config.js`'e yazar. Regtest demolarında public node olmadığı için
-sayfa çevrimdışı kontrolü yapar ve "zincir kontrolü bu ağda yapılamıyor" der.
+Verildi (29 Kasım; Erdener önerdi, Burak doğruladı, #67). Tarayıcı, işlemin OP_RETURN çıktısını ve blok
+zamanını mempool.space'in signet API'sinden okur: `https://mempool.space/signet/api` (Esplora biçimi,
+`GET /tx/{txid}`). İşlemin bağlantısı `https://mempool.space/signet/tx/<txid>` gezginine açılır. Yedek:
+`https://blockstream.info/signet/api` (aynı biçim); mempool.space'e ulaşılamazsa ona geçilir. İkisi de
+tarayıcıdan erişime izin veriyor (`Access-Control-Allow-Origin: *`). Doğrulama BRK-5'in gerçek işlemiyle
+yapıldı (blok 332973): kök OP_RETURN çıktısında, blok hash'i ve zamanı proof'la aynı. Adresler
+`web/js/config.js`'tedir. Regtest demolarında public node olmadığı için sayfa çevrimdışı kontrolü yapar ve
+"zincir kontrolü bu ağda yapılamıyor" der.
 
 ## K-009 — Kişisel ilerleme dosyaları
 
