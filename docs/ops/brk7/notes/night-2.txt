@@ -1,0 +1,11 @@
+BRK-7 test notu, gece 2 (1 Aralık 2026)
+
+Konu: Merkle ağaçları ve Merkle yolu
+
+Bir bloktaki işlemler ikişer ikişer hash'lenerek tek bir Merkle köküne indirgenir
+ve bu kök blok başlığına yazılır. Bir işlemin blokta olduğunu göstermek için bütün
+işlemleri vermek gerekmez: işlemin hash'i ile köke giden yoldaki komşu hash'ler
+(Merkle yolu) yeter. Yolun uzunluğu işlem sayısının logaritmasıyla büyür.
+
+Bu not NoteProof'un günlük zaman damgası işini denemek için yazılmış sentetik bir
+test notudur; gerçek bir öğrenci notu değildir.
