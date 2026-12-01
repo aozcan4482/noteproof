@@ -32,17 +32,16 @@ export const MOCK_ENDPOINTS = ["vocabulary", "note", "proof"];
 export const MOCK_BASE = "./mock";
 
 /**
- * Public signet API'sinin adresi (proof sayfasının zincir kontrolü, ERD-3).
- * NP-DECISION(K-008): hangi servisin kullanılacağı ve CORS izni henüz açık.
- * NP-TODO(burak): K-008 kararıyla doğrulanmış public signet API adresi.
+ * Public signet API'si (proof sayfasının zincir kontrolü, ERD-3; K-008). Esplora biçimi: GET {adres}/tx/{txid}.
+ * Burak BRK-5'in gerçek işlemiyle doğruladı (#67): CORS açık, yanıt proof'la aynı.
  */
-export const SIGNET_API_BASE = null;
+export const SIGNET_API_BASE = "https://mempool.space/signet/api";
 
-/**
- * İşlemi tarayıcıda açan public signet gezgininin adresi; sonuna txid eklenir.
- * NP-TODO(burak): K-008 kararıyla birlikte gelecek.
- */
-export const SIGNET_EXPLORER_TX_URL = null;
+/** Yedek API (aynı biçim, CORS açık): ilk adrese ulaşılamazsa ya da sunucu hatası dönerse kullanılır. */
+export const SIGNET_API_FALLBACK = "https://blockstream.info/signet/api";
+
+/** İşlemi tarayıcıda açan public signet gezgini; sonuna txid eklenir (K-008). */
+export const SIGNET_EXPLORER_TX_URL = "https://mempool.space/signet/tx/";
 
 /** En büyük dosya boyutu (K-006). Sunucu da denetler; burada yalnızca erken uyarı içindir. */
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
