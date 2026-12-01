@@ -37,7 +37,9 @@ tarih Arda ile konuşulur.
 | --- | --- |
 | Kimler | Yazılım Mühendisliği 3. ve 4. sınıf öğrencileri (müşteri). Ekip üyeleri gönüllü sayılmaz |
 | Hedef sayı | **10 gönüllü**, her biri 2 ölçülü arama yapar; O4 için gereken 20 süre çıkar. Biri gelmezse 20 ölçüm yine tamamlansın diye **12 kişiye** ulaşılır |
-| Nasıl bulunur | 3. ve 4. sınıf WhatsApp gruplarına duyuru; ankete katılanlara öncelik. Katılım gönüllüdür, karşılığında not ya da ödül yoktur |
+| Nasıl bulunur | Öğrencilere tek tek mesajla ulaşıldı (1 Aralık); ankete katılanlara öncelik verildi. Gruplara duyuru yapılmadı. Katılım gönüllüdür, karşılığında not ya da ödül yoktur |
+| Kayıt | Anonim Google Formu (e-posta toplanmaz, giriş istenmez): https://forms.gle/FJjmBpboEYjm62n97. Formun açıklaması bölüm 7'deki metindir; iki onay kutusu, takma ad, sınıf, dersler ve uygun günler sorulur. Form yanıtları ham veridir, repoya girmez (bölüm 9) |
+| Kayıt durumu (1 Aralık) | **12 kayıt:** 4. sınıf 10, 3. sınıf 2; 12'si de iki kutuyu işaretledi. Dersler: SEN0401 6, SEN0415 3, COM5031 2, COM0418 1. Yükleme gününe uygun 9 kişi (5 Ara: 3, 6 Ara: 7), arama gününe uygun 10 kişi (7 Ara: 3, 8 Ara: 6, 9 Ara: 7). Yalnızca yükleme günü seçen 2 kişiye arama günü de soruldu, ikisi de kabul etti; arama yapabilecek kişi sayısı 12 (günleri birlikte ayarlanacak). Yükleyecekleri not sayısı formda sorulmadı; yükleme yapacaklara ayrıca soruluyor |
 | Kimlik | Her gönüllü kendi takma adını seçer. Belgelerde `gönüllü-01` … diye anılır. Takma adla `gönüllü-NN` eşleşmesi yalnızca Aysu'nun bilgisayarında tutulur, repoya girmez |
 
 ## 4. Dersler (Eylem'e iletilen liste)
@@ -50,10 +52,10 @@ iletildi.
 | Ders kodu | Ders adı | Durum |
 | --- | --- | --- |
 | SEN0401 | Özel Konular: Blokzincir / Special Topics: Blockchain | Sözlükte var |
-| COM5031 | İşletim Sistemleri / Operating Systems | Eylem ekleyecek |
-| SEN0414 | İleri Programlama / Advanced Programming | Eylem ekleyecek |
-| SEN0415 | İleri Web Programlama / Advanced Web Programming | Eylem ekleyecek |
-| COM0418 | Görüntü İşleme / Image Processing | Eylem ekleyecek |
+| COM5031 | İşletim Sistemleri / Operating Systems | Sözlükte (#84) |
+| SEN0414 | İleri Programlama / Advanced Programming | Sözlükte (#84) |
+| SEN0415 | İleri Web Programlama / Advanced Web Programming | Sözlükte (#84) |
+| COM0418 | Görüntü İşleme / Image Processing | Sözlükte (#84) |
 
 Gönüllü kayıt formunda yine "Hangi derslerin notunu yükleyebilirsin?" sorulur. Listede olmayan bir ders
 çıkarsa Eylem'e ayrıca iletilir.
