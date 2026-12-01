@@ -22,11 +22,10 @@ export const API_BASE = "/api";
 export const USE_MOCK = false;
 
 /**
- * USE_MOCK kapalıyken de sahte veriden okunan uç noktalar: kayıt servisinde henüz yoklar.
- * "vocabulary" = GET /api/vocabulary, "note" = GET /api/notes/{hash}, "proof" = GET /api/notes/{hash}/proof.
- * NP-TODO(arda): ARD-5 main'e girince bu üçü listeden çıkarılacak (liste boş kalır).
+ * USE_MOCK kapalıyken de sahte veriden okunacak uç noktalar; kayıt servisinde henüz olmayan bir uç nokta
+ * buraya yazılır (ör. "vocabulary" = GET /api/vocabulary). ARD-5'ten (#80) beri bütün uç noktalar var.
  */
-export const MOCK_ENDPOINTS = ["vocabulary", "note", "proof"];
+export const MOCK_ENDPOINTS = [];
 
 /** Sahte yanıtların klasörü; sayfalara göre göreli. */
 export const MOCK_BASE = "./mock";
