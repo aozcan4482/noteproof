@@ -1,0 +1,15 @@
+Bitcoin Core
+
+BitcoinCore , Satoshi'nin ilk istemcisinden gelen ve hala geliştirilen bi refernas uygulama. Open-source. C++ ile geliştiriliyor. Uygulamanın davranışı -> "Bitcoin'in kuralları ne?" sorusunun cevabı. Uygulama bir tam düğüm (full node) çalıştırır: her işini kendi halleder başkasına bağlı kalmaz, genesis bloğundan bu yana her bloğu indirir ve her işlemi kendisi doğrular, kimseye güvenmez.
+Disk yerin mi az? Sorun değil, eski blokları silen bir pruned modda da çalışabilirsin; bu modda da yine tam doğrulamanı alırsın.
+Üç parçası var: 
+1. bitcoind -> arka planda çalışır
+2. bitcoin-cli -> komut satırı aracı
+3. bitcoin-qt -> grafik arayüz işleri
+
+Ayarlar bitcoin.conf dosyasında durur; dışarıdan JSON-RPC ile yönetilir.
+Dört ağda çalışabilir:
+1. mainnet -> gerçek para olan
+2. testnet -> test için
+3. signet -> blokları belirli imzacıların ürettiği, daha öngörülebilir test ağı
+4. regtest -> tamamen yerel, blokların komutla anında üretilir

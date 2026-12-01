@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "@vocab": "https://github.com/aozcan4482/noteproof/ns#"
+  },
+  "@type": "Proof",
+  "@id": "https://github.com/aozcan4482/noteproof/ns#proof/ad6918b9240266b9a8fad4c829c24a81738e2e16561f538f6cf73b25e88eaf44",
+  "noteHash": "ad6918b9240266b9a8fad4c829c24a81738e2e16561f538f6cf73b25e88eaf44",
+  "hashAlgorithm": "SHA-256",
+  "leafPrefix": "00",
+  "nodePrefix": "01",
+  "merklePath": [
+    {
+      "side": "left",
+      "sibling": "1995d20cb606077025f6f439b938ec3cdb689a65906bca3a4878cd24a8ece1ee"
+    }
+  ],
+  "merkleRoot": "4d2c9fa465b4b4eac73dd43acd859c7ea9771b74783a75770370f8cfadd4dbfa",
+  "network": "signet",
+  "txid": "3285188fb91a73cb32dbea1ebd5a2a6a4340ee6ac538822cd91e5a9237acb966",
+  "blockHeight": 332973,
+  "blockHash": "0000000f6bbe12a09608882c2bd7daeb1f084ba21ee6ac9d4ad6334955c4c312",
+  "blockTime": "2026-11-29T11:15:08+00:00"
+}

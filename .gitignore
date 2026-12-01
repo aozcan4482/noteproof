@@ -17,10 +17,11 @@ build/
 # Çalışma verisi (02 bölüm 2): not dosyaları, çıkarılan metin, grafik, kuyruk ve proof'lar data/ altında durur
 data/
 
-# Eski varsayılan yollarla üretilen anchor/ çıktıları (BRK-4'te data/ altına taşınacak)
+# Eski varsayılan yollarla üretilen anchor/ çıktıları (BRK-4'ten beri data/ altında)
 *.sqlite
 *.sqlite3
-proofs/
+# Yalnızca repo kökündeki eski proofs/ klasörü; docs/ops/brk5/proofs/ gibi belgelenen proof'lar repoya girer (BRK-5)
+/proofs/
 
 # Yerel ayarlar ve sırlar (02 bölüm 8): RPC şifresi, dil modeli anahtarı
 .env

@@ -27,6 +27,7 @@ from ontology.vocab import Vocabulary
 from tagger.llm import LLMClient, client_from_env
 
 from .accounts import ACCOUNTS_DB, AccountStore
+from .pool import load_copy_pool
 from .preview import PreviewCache
 
 if TYPE_CHECKING:
@@ -72,8 +73,8 @@ def llm_client() -> LLMClient | None:
 
 @lru_cache(maxsize=1)
 def copy_checker() -> CopyChecker:
-    # NP-TODO(arda): ARD-6 — açılışta grafikteki kayıtlı notlarla doldurulacak; şimdilik süreç içinde boş başlar.
-    return CopyChecker()
+    """Kopya havuzu: ilk kullanımda grafikteki bütün notlarla kurulur (ARD-6); sonra kayıtlar CopyChecker.add ile."""
+    return load_copy_pool(graph_store(), data_dir())
 
 
 @lru_cache(maxsize=1)

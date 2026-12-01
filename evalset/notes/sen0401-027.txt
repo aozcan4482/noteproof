@@ -1,0 +1,11 @@
+İkinci katman uygulamaları
+
+Ana zincirin kapasitesi baya sınırlı -> ortalama 10 dakikada bir blok çıkıyor ve saniyede anca birkaç işlem geçiyor(baya yavaş). Ama bu bilerek yapılan bi tercih: bloklar küçük kaldığı sürece sıradan bilgisayarlar bile tam düğüm çalıştırabiliyor. İkinci katman fikri de şuradan çıkıyor -> günlük işlemlerin çoğunu zincirin dışında halledelim, ana zinciri sadece açılışta, kapanışta ve bir anlaşmazlık çıkarsa kullanalım.
+
+Lightning Network:
+Bu işin en bilinen örneği. İki kişi ana zincirde 2-of-2 multisig bi çıktıya para kilitleyip aralarında ödeme kanalı açıyor (bir nevi mekanda adisyon açmak gibi). Sonra kanalın içindeki bakiye dağılımını ikisinin de imzaladığı yeni işlemlerle zincire hiç yazmadan istedikleri kadar güncelliyorlar. Hesap kapanınca sadece en son durum ana zincire yazılıyor. Peki aralarında doğrudan kanal olmayan iki kişi nasıl ödeme yapacak? Aradaki diğer kanallar üzerinden köprü kurarak; bunu güvenli tutan yapı da HTLC (hash ve zaman kilitli sözleşme).
+Kazancı -> anında ve çok ucuz ödeme.
+Bedeli -> kanalın likiditeye ihtiyacı var ve düğümün sürekli çevrimiçi kalması gerekiyor.
+
+Zaman Damgası Olayı:
+Bitcoin'i sadece para değil, zaman damgası basan bi noter gibi kullanmak da aynı mantık.
