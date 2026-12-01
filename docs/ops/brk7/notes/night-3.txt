@@ -1,0 +1,11 @@
+BRK-7 test notu, gece 3 (2 Aralık 2026)
+
+Konu: İşlem çıktıları ve OP_RETURN
+
+Bir Bitcoin işleminin çıktıları, harcanabilecek miktarları ve onları açacak
+koşulları (kilitleme betiği) taşır. OP_RETURN ile başlayan bir çıktı ise hiçbir
+zaman harcanamaz; bu yüzden zincire küçük bir veri yazmak için kullanılır. Böyle
+bir çıktının değeri genellikle sıfırdır ve UTXO kümesine eklenmez.
+
+Bu not NoteProof'un günlük zaman damgası işini denemek için yazılmış sentetik bir
+test notudur; gerçek bir öğrenci notu değildir.
