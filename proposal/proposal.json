@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-01T08:10:27.190Z",
+ "saved": "2026-12-01T15:14:00.688Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2266,17 +2266,17 @@
    },
    {
     "seq": 111,
-    "ts": "2026-12-01T08:09:59.002Z",
-    "member": "Aleyna Cebeci",
+    "ts": "2026-12-01T15:13:38.941Z",
+    "member": "Eylem Sarıbal",
     "process": "P07",
-    "story": "S3",
+    "story": "S4",
     "hours": 1,
-    "description": "Changed the tagging prompt to pick the main topic with at most two topics, added the two O3 measure rules and measured the 27 evaluation notes",
-    "evidence": "https://github.com/aozcan4482/noteproof/pull/99",
+    "description": "Added the four pilot courses (COM5031, SEN0414, SEN0415, COM0418) with 80 topics from Aysu's list to the course vocabulary, with tests and an ID document",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/84",
     "kind": "work",
     "ref": "",
     "prev": "29fbcf20041e4a3bc3500a4396f5cf48e7ef4ce50a86182c59314ded96da4f9e",
-    "hash": "9003d128bf80d858d54a86f65134448e6e38c62f85c34231be0cc4172e170526"
+    "hash": "50dea95c33bd565db438064d7bb8ac91c4a5d3d3e9e64ef6533dd5cde0a31beb"
    }
   ],
   "repoCheck": {
