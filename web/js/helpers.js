@@ -121,7 +121,7 @@ const ERROR_TEXTS = {
   not_confirmed: "Kaydetmeden önce etiketleri kontrol ettiğini işaretle.",
   unauthorized: "Oturumun bulunamadı. Takma adınla yeniden hesap oluştur.",
   not_found: "Bu not bulunamadı.",
-  proof_pending: "Bu notun kanıtı henüz hazır değil.",
+  proof_pending: "Bu notun kanıtı henüz hazır değil. Kanıt her gece 23:00'te hazırlanır; yarın sabah yeniden dene.",
   preview_expired: "Önizlemenin süresi doldu. Dosyayı yeniden yükle.",
   shape_violation: "Etiketler kurallara uymuyor. Konuyu listeden seç.",
   method_not_allowed: "Bu işlem desteklenmiyor. Sayfayı yenileyip yeniden dene.",
@@ -135,6 +135,17 @@ const ERROR_TEXTS = {
 export function errorText(code) {
   return ERROR_TEXTS[code] ?? "Beklenmeyen bir hata oldu. Biraz sonra yeniden dene.";
 }
+
+/**
+ * "Beklemede" rozetinin yanındaki açıklama (issue #89): bekleme bir hata değildir, kanıt gece hazırlanır.
+ * Rozet metni sabittir (02 bölüm 3); açıklama onun yanında durur.
+ */
+export const PENDING_TEXT = "Not kaydedildi; kanıtı bu gece hazırlanıyor (yarın sabah hazır).";
+
+/**
+ * "Olası kopya" şeridinin açıklaması (issue #95). Hüküm bildirmez: benzerlik otomatik ölçülür, kararı insanlar verir.
+ */
+export const COPY_NOTE_TEXT = "Benzer bir not var: otomatik metin benzerliği, kopya kararı değildir.";
 
 /** Proof durumunun rozet metni (02 bölüm 3). */
 export function badgeText(proofStatus) {

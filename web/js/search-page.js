@@ -15,6 +15,8 @@ status:   wip
 
 import { getVocabulary, searchNotes, getNote } from "./api.js";
 import {
+  COPY_NOTE_TEXT,
+  PENDING_TEXT,
   badgeText,
   errorText,
   findCourse,
@@ -24,6 +26,7 @@ import {
   shortHash,
   topicTree,
 } from "./helpers.js";
+import { setupTerms } from "./terms.js";
 
 const $ = (id) => document.getElementById(id);
 let vocabulary = { courses: [] };
@@ -39,11 +42,12 @@ function badge(proofStatus) {
   return el("span", { class: `badge ${proofStatus === "proven" ? "proven" : "pending"}` }, badgeText(proofStatus));
 }
 
-/** "Olası kopya" satırı: hüküm vermez, önceki notun proof sayfasına bağlanır. */
+/** "Olası kopya" satırı: hüküm vermez (issue #95), önceki notun proof sayfasına bağlanır. */
 function copyNote(possibleCopyOf) {
   const box = el("div", { class: "copy-note" });
-  box.append("! Olası kopya → ");
-  box.append(el("a", { href: `proof.html?hash=${encodeURIComponent(possibleCopyOf)}` }, "önceki notun kanıtı"));
+  box.append(el("strong", {}, "! Olası kopya"), el("br"));
+  box.append(`${COPY_NOTE_TEXT} `);
+  box.append(el("a", { href: `proof.html?hash=${encodeURIComponent(possibleCopyOf)}` }, "Önceki notun kanıtı ›"));
   return box;
 }
 
@@ -82,6 +86,12 @@ function renderResults(results) {
   list.replaceChildren();
   $("result-count").textContent = results.length ? `${results.length} not bulundu` : "";
   $("empty").hidden = results.length > 0;
+  // Sonuç yoksa ve bir konu seçiliyse en sık neden yanlış konudur (issue #94): tek dokunuşla bütün konular.
+  const topicChosen = Boolean($("topic").value);
+  $("empty-text").textContent = topicChosen
+    ? "Bu konuda kayıtlı not bulunamadı. Konuyu \"Bütün konular\" yapıp yeniden dene."
+    : "Bu aramaya uyan kayıtlı not yok.";
+  $("all-topics").hidden = !topicChosen;
 
   for (const card of results) {
     const item = el("li", { class: "card" });
@@ -92,6 +102,7 @@ function renderResults(results) {
       el("p", { class: "meta" }, `@${card.author} · ${formatDate(card.registeredAt)}`),
       badge(card.proofStatus),
     );
+    if (card.proofStatus === "pending") link.append(el("p", { class: "meta" }, PENDING_TEXT));
     item.append(link);
     if (card.possibleCopyOf) item.append(copyNote(card.possibleCopyOf));
     list.append(item);
@@ -150,7 +161,7 @@ async function showDetail(noteHash) {
   $("d-badge").replaceWith(Object.assign(badge(card.proofStatus), { id: "d-badge" }));
   $("d-proof-text").textContent = proven
     ? "Bu dosya Bitcoin'e damgalandı. Kanıtı hesap açmadan kontrol edebilirsin."
-    : "Kayıt alındı. Kanıt, günlük zaman damgasından (23:00) sonra hazır olur.";
+    : `${PENDING_TEXT} Bu bir hata değil; notu yeniden yüklemen gerekmez.`;
   $("d-proof-link").hidden = !proven;
   $("d-proof-link").href = `proof.html?hash=${encodeURIComponent(card.noteHash)}`;
 
@@ -198,6 +209,11 @@ async function init() {
     event.preventDefault();
     runSearch();
   });
+  $("all-topics").addEventListener("click", () => {
+    $("topic").value = "";
+    runSearch();
+  });
+  setupTerms();
   $("reset-filters").addEventListener("click", () => {
     $("search-form").reset();
     fillTopics();

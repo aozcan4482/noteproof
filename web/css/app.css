@@ -50,7 +50,10 @@ body { margin: 0; }
 }
 
 .app-header h1 { font-size: 1.1rem; margin: 0; }
-.app-header a { color: var(--accent); }
+.app-header a { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+.app-header a.primary { color: var(--accent-text); }
+.app-header nav { justify-content: flex-end; }
+.app-header nav a { white-space: nowrap; }
 
 main {
   max-width: 640px;
@@ -89,7 +92,8 @@ select, input[type="text"], textarea {
   border-radius: 8px;
 }
 textarea { min-height: 96px; resize: vertical; }
-.hint { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+/* Açıklama yazıları gövde metniyle aynı boyda: telefonda küçük kalıyordu (issue #92). */
+.hint { color: var(--muted); font-size: 1rem; margin: 4px 0 0; }
 
 .button, button {
   display: inline-flex;
@@ -113,7 +117,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 .button.block, button.block { width: 100%; margin-top: 16px; }
-.link-button { border: none; background: none; padding: 0; min-height: auto; text-decoration: underline; }
+.link-button { border: none; background: none; padding: 0 4px; text-decoration: underline; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -131,7 +135,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .card-list { list-style: none; padding: 0; margin: 0; }
 .card-link { display: block; color: inherit; text-decoration: none; }
 .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; }
-.meta { color: var(--muted); font-size: 0.92rem; margin: 2px 0; }
+.meta { color: var(--muted); font-size: 1rem; margin: 2px 0; }
 .result-count { color: var(--muted); margin: 16px 0 4px; }
 
 /* Proof rozeti: Beklemede, Kanıtlandı, Değiştirilmiş */
@@ -140,7 +144,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   margin-top: 6px;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 .badge.pending { background: var(--pending-bg); color: var(--pending-text); }
@@ -154,9 +158,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   background: var(--warn-bg);
   border-left: 4px solid var(--warn-border);
   border-radius: 6px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
-.copy-note a { color: var(--text); font-weight: 600; }
+.copy-note a { color: var(--text); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Konu etiketleri */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; padding: 0; list-style: none; }
@@ -167,10 +171,10 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   padding: 4px 4px 4px 12px;
   background: #e7eefb;
   border-radius: 999px;
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 .chip.static { padding-right: 12px; }
-.chip button { min-height: 32px; min-width: 32px; padding: 0; border: none; border-radius: 999px; background: transparent; }
+.chip button { min-height: 44px; min-width: 44px; padding: 0; border: none; border-radius: 999px; background: transparent; }
 
 /* Mesaj kutuları */
 .notice { padding: 10px 12px; border-radius: 8px; margin: 12px 0; }
@@ -192,16 +196,44 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .dropzone p { margin: 6px 0; }
 
 /* Tanım listesi (ayrıntı ve proof bilgileri) */
-.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 0; }
-.facts dt { color: var(--muted); }
+/* Telefonda başlık üstte, değer altta: uzun başlık ("Dijital parmak izi (hash)") değeri sıkıştırmasın. */
+.facts { display: grid; grid-template-columns: 1fr; gap: 0 12px; margin: 12px 0; }
+.facts dt { color: var(--muted); margin-top: 6px; }
+@media (min-width: 480px) {
+  .facts { grid-template-columns: max-content 1fr; gap: 4px 12px; }
+  .facts dt { margin-top: 0; }
+}
 .facts dd { margin: 0; word-break: break-all; }
 .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
 
-.honesty { color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
+.honesty { color: var(--muted); font-size: 1rem; margin-top: 16px; }
+/* Kanıtın sınırı, sonucun hemen altında ve gövde renginde (issue #90). */
+.limit { margin: 8px 0 12px; padding-left: 10px; border-left: 4px solid var(--warn-border); }
 
 fieldset { border: none; padding: 0; margin: 12px 0; }
 legend { font-weight: 600; padding: 0; }
-.radio { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 8px 0; }
+.radio { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; margin: 8px 0; }
+.radio input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--accent); }
+
+/* Onay kutusu: zorunlu olduğu belli olsun diye çerçeveli ve büyük (issue #93). */
+.confirm-box {
+  margin: 16px 0; padding: 8px 12px; border: 2px solid var(--accent); border-radius: 8px; background: #eef3fc;
+}
+.confirm-box .radio { font-weight: 600; margin: 0; }
+.confirm-box .hint { color: var(--text); margin: 0 0 4px 34px; }
+
+/* Terim açıklaması: "?" düğmesi 44 piksellik dokunma alanı, içinde küçük bir daire (issue #86). */
+.term-help {
+  min-width: 44px; min-height: 44px; padding: 0; border: none; background: none; vertical-align: middle;
+}
+.term-help::before {
+  content: "?"; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border: 2px solid var(--accent); border-radius: 50%; font-weight: 700; line-height: 1;
+}
+.term-help[aria-expanded="true"]::before { color: var(--accent-text); background: var(--accent); }
+.term-text { margin: 4px 0 8px; padding: 8px 10px; background: #e7eefb; border-radius: 6px; font-family: inherit; }
+.facts .term-text { grid-column: 1 / -1; word-break: normal; }
+.facts dt:has(.term-help) { display: flex; align-items: center; }
 
 @media (min-width: 720px) {
   main { padding: 24px; }

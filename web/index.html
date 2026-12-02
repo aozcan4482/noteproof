@@ -20,13 +20,17 @@ status:   wip
 <body>
   <header class="app-header">
     <h1>NoteProof</h1>
-    <a class="button" href="upload.html">Yükle</a>
+    <nav class="row" aria-label="Sayfalar">
+      <a href="proof.html">Kanıt kontrol et</a>
+      <a class="button primary" href="upload.html">Yükle</a>
+    </nav>
   </header>
 
   <main>
     <!-- 1. ekran: arama ve sonuç listesi -->
     <section id="search-view" aria-label="Not ara">
       <form id="search-form">
+        <p class="hint">Önce dersi, sonra konuyu seç. Konudan emin değilsen "Bütün konular"da bırak.</p>
         <label for="course">Ders</label>
         <select id="course" name="course">
           <option value="">Bütün dersler</option>
@@ -48,7 +52,8 @@ status:   wip
       <p id="result-count" class="result-count" aria-live="polite"></p>
       <ul id="results" class="card-list"></ul>
       <div id="empty" class="card" hidden>
-        <p>Bu ders ve konuda kayıtlı not yok.</p>
+        <p id="empty-text">Bu ders ve konuda kayıtlı not yok.</p>
+        <button id="all-topics" class="primary" type="button" hidden>Bütün konularda ara</button>
         <button id="reset-filters" class="link-button" type="button">Süzgeçleri sıfırla</button>
       </div>
     </section>
@@ -80,9 +85,11 @@ status:   wip
         <div id="d-copy" class="copy-note" hidden></div>
 
         <div class="row">
-          <span class="meta">Hash: <span id="d-hash" class="mono"></span></span>
+          <span class="meta">Dijital parmak izi (hash): <span id="d-hash" class="mono"></span></span>
+          <button type="button" class="term-help" data-term="hash" data-target="help-hash"></button>
           <button id="d-copy-hash" type="button">Kopyala</button>
         </div>
+        <p id="help-hash" class="term-text" hidden></p>
         <p id="d-copy-status" class="hint" aria-live="polite"></p>
       </article>
     </section>
