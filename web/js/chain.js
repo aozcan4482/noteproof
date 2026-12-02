@@ -4,21 +4,22 @@ module:   web
 owner:    erdener         second: burak
 story:    S7
 contract: 02#6 proof dosyası (txid, merkleRoot, blockHash, network), 02#5.5 OP_RETURN biçimi
-depends:  web/js/config.js SIGNET_API_BASE (K-008)
+depends:  web/js/config.js SIGNET_API_BASE, SIGNET_API_FALLBACK (K-008)
 status:   wip
 */
 /**
  * Zincir kontrolü: proof'taki işlem signet'te var mı, OP_RETURN çıktısında bu kök mü yazıyor, işlem
  * proof'taki blokta onaylı mı. Arşivin sunucusuna değil, public bir signet API'sine gider (S7).
  *
- * API'nin Esplora biçiminde olduğu varsayılır (GET {base}/tx/{txid} → vout[].scriptpubkey,
- * status.confirmed/block_height/block_hash/block_time). mempool.space ve blockstream.info bu biçimdedir.
- * NP-DECISION(K-008): hangi servisin kullanılacağı açık; adres config.js'te, null iken kontrol yapılmaz.
+ * API Esplora biçimindedir (GET {base}/tx/{txid} → vout[].scriptpubkey,
+ * status.confirmed/block_height/block_hash/block_time). K-008: mempool.space, yedeği blockstream.info;
+ * adresler config.js'te. İlk adrese ulaşılamazsa ya da sunucu hatası dönerse yedek denenir; "işlem yok"
+ * yanıtı (404) kesindir, yedeğe gidilmez.
  *
  * OP_RETURN çıktısı anchor/opreturn.py'deki gibidir: 0x6a (OP_RETURN) 0x20 (32 byte) + kök.
  */
 
-import { SIGNET_API_BASE } from "./config.js";
+import { SIGNET_API_BASE, SIGNET_API_FALLBACK } from "./config.js";
 
 const HEX64 = /^[0-9a-f]{64}$/;
 
@@ -53,13 +54,25 @@ export function checkTransaction(proof, tx) {
  * Ek durumlar: "unavailable" (reason "network": regtest gibi public node'u olmayan ağ; reason "no_api":
  * adres henüz yok), "not_found" (işlem bulunamadı), "error" (API'ye ulaşılamadı ya da yanıt bozuk).
  */
-export async function checkOnChain(proof, { apiBase = SIGNET_API_BASE, fetchImpl = globalThis.fetch } = {}) {
+export async function checkOnChain(
+  proof,
+  { apiBase = SIGNET_API_BASE, fallbackBase = SIGNET_API_FALLBACK, fetchImpl = globalThis.fetch } = {},
+) {
   if (proof?.network !== "signet") return { status: "unavailable", reason: "network" };
   if (!apiBase) return { status: "unavailable", reason: "no_api" };
   if (!HEX64.test(proof.txid ?? "") || !HEX64.test(proof.merkleRoot ?? "")) return { status: "error" };
+  let result = await checkWith(apiBase, proof, fetchImpl);
+  if (result.status === "error" && fallbackBase && fallbackBase !== apiBase) {
+    result = await checkWith(fallbackBase, proof, fetchImpl);
+  }
+  return result;
+}
+
+/** Tek bir API adresine sorar; ulaşılamazsa ya da yanıt bozuksa "error". */
+async function checkWith(base, proof, fetchImpl) {
   let response;
   try {
-    response = await fetchImpl(`${apiBase.replace(/\/$/, "")}/tx/${proof.txid}`);
+    response = await fetchImpl(`${base.replace(/\/$/, "")}/tx/${proof.txid}`);
   } catch {
     return { status: "error" };
   }
