@@ -7,7 +7,7 @@ contract: -
 depends:  web/js/helpers.js
 status:   wip
 */
-// Arayüz yardımcılarının testleri: tarih ve hash biçimi, konu ağacı ve alt konular (S5), hata metinleri.
+// Arayüz yardımcılarının testleri: tarih ve hash biçimi, konu ağacı ve alt konular (S5), hata ve açıklama metinleri.
 // Çalıştırma (repo kökünde): node --test tests/web/
 
 import { test } from "node:test";
@@ -15,6 +15,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
+  COPY_NOTE_TEXT,
+  PENDING_TEXT,
   badgeText,
   errorText,
   findCourse,
@@ -70,6 +72,16 @@ test("s5 konu araması alt konuları da kapsar (skos:narrower*)", () => {
 test("hata metinleri koda göre Türkçe; bilinmeyen kod için genel metin", () => {
   assert.equal(errorText("too_large"), "Dosya 10 MB'tan büyük.");
   assert.match(errorText("başka_bir_kod"), /Beklenmeyen bir hata/);
+});
+
+test("Beklemede açıklaması notun kaydedildiğini ve kanıtın ne zaman hazır olacağını söyler (issue #89)", () => {
+  assert.match(PENDING_TEXT, /^Not kaydedildi/);
+  assert.match(PENDING_TEXT, /yarın sabah/);
+  assert.match(errorText("proof_pending"), /23:00/);
+});
+
+test("Olası kopya açıklaması hüküm bildirmez (issue #95)", () => {
+  assert.match(COPY_NOTE_TEXT, /kopya kararı değildir/);
 });
 
 test("rozet metinleri 02 bölüm 3'teki gibi", () => {

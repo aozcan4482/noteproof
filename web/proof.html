@@ -19,8 +19,8 @@ status:   wip
 </head>
 <body>
   <header class="app-header">
-    <h1>NoteProof · Kanıt kontrolü</h1>
-    <a href="index.html">Arama</a>
+    <a class="button" href="index.html">‹ Ana sayfa</a>
+    <h1>Kanıt kontrolü</h1>
   </header>
 
   <main>
@@ -51,7 +51,7 @@ status:   wip
       </fieldset>
 
       <button class="primary block" type="submit">Kontrol et</button>
-      <p class="hint">Dosyan bu cihazdan çıkmaz; hash tarayıcıda hesaplanır.</p>
+      <p class="hint">Dosyan bu cihazdan çıkmaz; dijital parmak izi (hash) tarayıcıda hesaplanır.</p>
     </form>
 
     <div id="error" class="notice error" role="alert" hidden></div>
@@ -59,25 +59,43 @@ status:   wip
     <!-- 4b/4c. Sonuç: dosya ve Merkle yolu (verify.js), ağaç çizimi, zincir kontrolü (chain.js) -->
     <section id="result" class="card" hidden aria-live="polite">
       <div id="verdict" class="notice info"></div>
+      <!-- Dürüstlük sınırı sonucun hemen altında (issue #90): kanıt tarihi gösterir, yazarlığı değil -->
+      <p id="verdict-limit" class="limit" hidden>
+        Bu kanıt, dosyanın bu tarihte var olduğunu ve kimin kaydettiğini gösterir.
+        <strong>Notu ilk kimin yazdığını göstermez.</strong>
+      </p>
+      <div id="download" hidden>
+        <a id="download-proof" class="button" href="#">Kanıt dosyasını indir</a>
+        <p class="hint">Dosyayı sakla: arşivin sunucusu kapalıyken de bu sayfada onunla kontrol edebilirsin.</p>
+      </div>
       <dl class="facts">
-        <dt>Hash</dt><dd id="r-hash" class="mono"></dd>
-        <dt>Ağ</dt><dd id="r-network"></dd>
+        <dt>Dijital parmak izi (hash)
+          <button type="button" class="term-help" data-term="hash" data-target="help-hash"></button></dt>
+        <dd id="r-hash" class="mono"></dd>
+        <dd id="help-hash" class="term-text" hidden></dd>
+        <dt>Ağ <button type="button" class="term-help" data-term="signet" data-target="help-signet"></button></dt>
+        <dd id="r-network"></dd>
+        <dd id="help-signet" class="term-text" hidden></dd>
         <dt>Blok</dt><dd id="r-block"></dd>
         <dt>Zaman</dt><dd id="r-time"></dd>
         <dt>İşlem</dt><dd id="r-txid" class="mono"></dd>
       </dl>
       <div id="chain" class="notice info" hidden></div>
       <div id="tree-section" hidden>
-        <h3>Merkle yolu</h3>
+        <div class="row">
+          <h3>Merkle yolu</h3>
+          <button type="button" class="term-help" data-term="merkle" data-target="help-merkle"></button>
+        </div>
+        <p id="help-merkle" class="term-text" hidden></p>
         <p class="hint">
-          Dosyanın hash'inden köke: her düzeyde senin dalın ve kardeşi birleşip bir üst düğümü verir.
+          Dosyanın parmak izinden köke: her düzeyde senin dalın ve kardeşi birleşip bir üst düğümü verir.
         </p>
         <ol id="tree" class="merkle-tree" aria-label="Merkle yolu, kökten yaprağa"></ol>
       </div>
       <p class="meta">Kök: <span id="r-root" class="mono"></span></p>
     </section>
 
-    <p class="honesty">
+    <p id="honesty" class="honesty">
       Kanıt, dosyanın bu tarihte var olduğunu ve kimin kaydettiğini gösterir; notu ilk kimin yazdığını göstermez.
     </p>
   </main>

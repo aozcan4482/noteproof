@@ -4,20 +4,23 @@ Bu dosyayı yalnızca Erdener düzenler (K-009). En üstteki "Durum" bölümü h
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilen work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-29, öğleden sonra)
+## Durum (2026-12-02)
 
-Biten (main'de): ERD-R1 (#4) · ERD-R2 (#9) · ERD-1 (#13) · ERD-2 (#59) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62) ·
-work log 78–83 (#65)
-`(part)` olarak main'de: ERD-5 (#63) · ERD-4 (#64) · ERD-3 (#66)
-PR'da: ERD-7 `(part)` (`docs/erd-7-readme`: README güncel kurulum ve çalıştırma, `docs/guide/kullanim.md`)
+Biten (main'de): ERD-R1 (#4) · ERD-R2 (#9) · ERD-1 (#13) · ERD-2 (#59) · ERD-4 ve ERD-5 (#104; `MOCK_ENDPOINTS`
+boş, sözlük, not kartı ve proof gerçek API'den) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62), 3.3 (#105) ·
+work log 78–83 (#65), 86–88
+`(part)` olarak main'de: ERD-7 (#68) · ERD-6 (#70)
+PR'da: ERD-3 `(done)` (`feature/erd-3-signet-api`: K-008 adresleriyle zincir kontrolü; reviewer Burak) ·
+ERD-6 deneme oturumu düzeltmeleri (`feature/erd-6-pilot-feedback`: issue #86, #89–#95 ve yükleme sayfasında
+yurt dışı aktarım bilgisi)
 Sürüyor: —
-Beklediklerim: ARD-5 (`GET /api/vocabulary`, `GET /api/notes/{hash}`, proof; gelince `web/js/config.js`
-`MOCK_ENDPOINTS` boşalır ve ERD-4, ERD-5 `(done)` olur) · K-008 / BRK-6 (Esplora biçiminde public signet API
-adresi ve gezgin adresi; gelince `web/js/config.js`'e yazılır ve ERD-3 `(done)` olur)
-Sıradaki adım: ERD-7'nin ekran görüntüleri (ARD-5'ten sonra) · ERD-6 (hız ve kullanılabilirlik; ağaç çiziminde
-okların üst düğümün altına hizalanması)
-Açık sorular: FastAPI 0.165'te `register/app.py` `_methods_for` include_router ile eklenen yolları görmüyor
-(`POST /api/search` 405 yerine 404; Arda'ya #63'te yazıldı)
+Beklediklerim: Eylem'in work log düzeltmesi (`log/eylem-112-fix`: 111 numaralı kayıt geri gelir); merge edilene
+kadar Workbench'e kayıt girilmez
+Sıradaki adım: ERD-6 telefonda 3 saniye ölçümü (Emine'ye) · ERD-7 kılavuz ekran görüntüleri (360 piksel; bu
+PR'daki metin değişikliklerinden sonra)
+Açık sorular: Yükleme sayfasında yurt dışı aktarım için ayrı bir onay kutusu gerekli mi (`docs/pilot/upload-rules.md`
+bölüm 6, Arda ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyor · FastAPI 0.165'te `register/app.py`
+`_methods_for` include_router ile eklenen yolları görmüyor (`POST /api/search` 405 yerine 404; Arda'ya #63'te yazıldı)
 
 ## Work log taslakları
 
@@ -32,9 +35,17 @@ Açık sorular: FastAPI 0.165'te `register/app.py` `_methods_for` include_router
 | 2026-11-29 | P07 | S5 | 1 | Built the search service with SPARQL topic search over narrower topics, the search API route and the S5 acceptance test | https://github.com/aozcan4482/noteproof/pull/63 | evet (#81) |
 | 2026-11-29 | P07 | S3 | 0.75 | Connected the upload page to the register API and added S3 and S4 tests for the API client | https://github.com/aozcan4482/noteproof/pull/64 | evet (#82) |
 | 2026-11-29 | P07 | S3 | 2 | Wrote nine evaluation notes on SEN0401 topics not yet covered and prepared their manifest rows | — (takma ad eşleşmesi repoya girmez) | evet (#83) |
-| 2026-11-29 | P07 | S7 | 0.5 | Drew the Merkle path as a tree on the proof page and added the signet check of the root in the OP_RETURN output | https://github.com/aozcan4482/noteproof/pull/66 | hayır |
-| 2026-11-29 | P13 | - | 0.5 | Updated the README with the current setup, run and test steps and wrote the user guide for the three users | <ERD-7 PR linki> | hayır |
+| 2026-11-29 | P07 | S7 | 0.5 | Drew the Merkle path as a tree on the proof page and added the signet check of the root in the OP_RETURN output | https://github.com/aozcan4482/noteproof/pull/66 | evet (#86) |
+| 2026-11-29 | P13 | - | 0.5 | Updated the README with the current setup, run and test steps and wrote the user guide for the three users | https://github.com/aozcan4482/noteproof/pull/68 | evet (#87) |
+| 2026-11-29 | P07 | S5 | 0.5 | Raised form field contrast, pointed the Merkle tree arrows to the parent and blocked double save requests | https://github.com/aozcan4482/noteproof/pull/70 | evet (#88) |
+| 2026-11-29 | P09 | - | 0.25 | Verified the mempool.space signet API with the first real anchor transaction and the browser CORS check for K-008 | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
+| 2026-11-29 | P09 | - | 0.5 | Reviewed work-log PR 69 and integration test PR 71: checked the hash chain and ran the full test suite | https://github.com/aozcan4482/noteproof/pull/71 | hayır |
+| 2026-12-01 | P13 | - | 0.25 | Added AI and abroad transfer, visibility and removal to the user guide after the pilot review | https://github.com/aozcan4482/noteproof/pull/68 | hayır |
+| 2026-12-01 | P07 | S5 | 0.25 | Moved vocabulary, note cards and proofs to the register API and tested the endpoint against the ontology | https://github.com/aozcan4482/noteproof/pull/104 | hayır |
+| 2026-12-02 | P13 | - | 0.25 | Recorded decision K-008 on the signet API with a fallback service and bumped the rule set to version 3.3 | https://github.com/aozcan4482/noteproof/pull/105 | hayır |
+| 2026-12-02 | P07 | S7 | 0.5 | Turned on the signet chain check with the K-008 addresses and a fallback API, tested with the real transaction | <ERD-3 PR linki> | hayır |
+| 2026-12-02 | P07 | S7 | 0.5 | Applied the dry-run findings: plain-language term help, clearer pending and proof screens, larger touch targets | https://github.com/aozcan4482/noteproof/pull/108 | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
-Chain head (#83): `daa5c9fa24ba0bedd3313bbac66ebef0f12189a298250646c839acabaf1748a5`
+Chain head (#88): `d39e288105eef3ef0610ac66e49abbf55b0c109f542691cbcc9e9091ae6ecea9`

@@ -18,7 +18,18 @@ status:   wip
  */
 
 import { ApiError, clearSession, confirmNote, createAccount, getSession, getVocabulary, previewNote } from "./api.js";
-import { errorText, findCourse, formatDate, formatDateTime, labelFor, shortHash, topicTree } from "./helpers.js";
+import {
+  COPY_NOTE_TEXT,
+  PENDING_TEXT,
+  errorText,
+  findCourse,
+  formatDate,
+  formatDateTime,
+  labelFor,
+  shortHash,
+  topicTree,
+} from "./helpers.js";
+import { setupTerms } from "./terms.js";
 
 const $ = (id) => document.getElementById(id);
 const VIEWS = ["account-view", "pick-view", "review-view", "done-view"];
@@ -114,6 +125,7 @@ function renderCopyWarnings(warnings) {
   for (const w of warnings) {
     const strip = el("div", { class: "copy-note" });
     strip.append(el("strong", {}, "! Olası kopya"), el("br"));
+    strip.append(COPY_NOTE_TEXT, el("br"));
     strip.append(`@${w.earlierAuthor} · ${formatDate(w.earlierRegisteredAt)} `);
     strip.append(el("a", { href: proofPageUrl(w.earlierNoteHash) }, "Önceki notun kanıtı ›"));
     box.append(strip);
@@ -244,6 +256,7 @@ async function onConfirm(event) {
     $("done-hash").textContent = shortHash(created.noteHash);
     $("done-registered").textContent = formatDateTime(created.registeredAt);
     $("done-view-note").href = `index.html#not/${created.noteHash}`;
+    $("done-proof").href = proofPageUrl(created.noteHash);
     $("done-copy").onclick = () => navigator.clipboard?.writeText(created.noteHash);
     show("done-view");
   } catch (err) {
@@ -311,6 +324,8 @@ async function init() {
   $("confirm-form").addEventListener("submit", onConfirm);
   $("cancel").addEventListener("click", onCancel);
   $("new-note").addEventListener("click", onCancel);
+  $("done-pending").textContent = PENDING_TEXT;
+  setupTerms();
   startPick();
 }
 
