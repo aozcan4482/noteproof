@@ -4,20 +4,17 @@ Bu dosyayı yalnızca Erdener düzenler (K-009). En üstteki "Durum" bölümü h
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilen work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-02)
+## Durum (2026-12-03)
 
-Biten (main'de): ERD-R1 (#4) · ERD-R2 (#9) · ERD-1 (#13) · ERD-2 (#59) · ERD-4 ve ERD-5 (#104; `MOCK_ENDPOINTS`
-boş, sözlük, not kartı ve proof gerçek API'den) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62), 3.3 (#105) ·
-work log 78–83 (#65), 86–88
-`(part)` olarak main'de: ERD-7 (#68) · ERD-6 (#70)
-PR'da: ERD-3 `(done)` (`feature/erd-3-signet-api`: K-008 adresleriyle zincir kontrolü; reviewer Burak) ·
-ERD-6 deneme oturumu düzeltmeleri (`feature/erd-6-pilot-feedback`: issue #86, #89–#95 ve yükleme sayfasında
-yurt dışı aktarım bilgisi)
+Biten (main'de): ERD-R1 (#4) · ERD-R2 (#9) · ERD-1 (#13) · ERD-2 (#59) · ERD-3 (#106; K-008 adresleriyle zincir
+kontrolü) · ERD-4 ve ERD-5 (#104) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62), 3.3 (#105) · work log 78–83
+(#65), 86–88
+`(part)` olarak main'de: ERD-6 (#70; deneme oturumu düzeltmeleri #108: issue #86, #89–#95) · ERD-7 (#68)
+PR'da: ERD-7 kılavuz (`docs/erd-7-guide`: metin yeni ekranlara uyarlandı, 360 piksel altı ekran görüntüsü)
 Sürüyor: —
-Beklediklerim: Eylem'in work log düzeltmesi (`log/eylem-112-fix`: 111 numaralı kayıt geri gelir); merge edilene
-kadar Workbench'e kayıt girilmez
-Sıradaki adım: ERD-6 telefonda 3 saniye ölçümü (Emine'ye) · ERD-7 kılavuz ekran görüntüleri (360 piksel; bu
-PR'daki metin değişikliklerinden sonra)
+Beklediklerim: Aysu'nun work log PR'ı #109 (113–114); merge edilince kendi kayıtlarımı 115'ten girerim
+Sıradaki adım: ERD-6 telefonda 3 saniye ölçümü (Emine'ye) · ERD-7'yi kapatmak için yeni bir kişinin yalnızca
+README ile uygulamayı yerelde açması
 Açık sorular: Yükleme sayfasında yurt dışı aktarım için ayrı bir onay kutusu gerekli mi (`docs/pilot/upload-rules.md`
 bölüm 6, Arda ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyor · FastAPI 0.165'te `register/app.py`
 `_methods_for` include_router ile eklenen yolları görmüyor (`POST /api/search` 405 yerine 404; Arda'ya #63'te yazıldı)
@@ -43,8 +40,9 @@ bölüm 6, Arda ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyo
 | 2026-12-01 | P13 | - | 0.25 | Added AI and abroad transfer, visibility and removal to the user guide after the pilot review | https://github.com/aozcan4482/noteproof/pull/68 | hayır |
 | 2026-12-01 | P07 | S5 | 0.25 | Moved vocabulary, note cards and proofs to the register API and tested the endpoint against the ontology | https://github.com/aozcan4482/noteproof/pull/104 | hayır |
 | 2026-12-02 | P13 | - | 0.25 | Recorded decision K-008 on the signet API with a fallback service and bumped the rule set to version 3.3 | https://github.com/aozcan4482/noteproof/pull/105 | hayır |
-| 2026-12-02 | P07 | S7 | 0.5 | Turned on the signet chain check with the K-008 addresses and a fallback API, tested with the real transaction | <ERD-3 PR linki> | hayır |
+| 2026-12-02 | P07 | S7 | 0.5 | Turned on the signet chain check with the K-008 addresses and a fallback API, tested with the real transaction | https://github.com/aozcan4482/noteproof/pull/106 | hayır |
 | 2026-12-02 | P07 | S7 | 0.5 | Applied the dry-run findings: plain-language term help, clearer pending and proof screens, larger touch targets | https://github.com/aozcan4482/noteproof/pull/108 | hayır |
+| 2026-12-03 | P13 | - | 0.5 | Updated the user guide to the new screens and added six 360 px screenshots taken with sample data | <bu PR'ın linki> | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
