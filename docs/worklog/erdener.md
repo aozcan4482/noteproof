@@ -44,7 +44,7 @@ bölüm 6, Arda ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyo
 | 2026-12-01 | P07 | S5 | 0.25 | Moved vocabulary, note cards and proofs to the register API and tested the endpoint against the ontology | https://github.com/aozcan4482/noteproof/pull/104 | hayır |
 | 2026-12-02 | P13 | - | 0.25 | Recorded decision K-008 on the signet API with a fallback service and bumped the rule set to version 3.3 | https://github.com/aozcan4482/noteproof/pull/105 | hayır |
 | 2026-12-02 | P07 | S7 | 0.5 | Turned on the signet chain check with the K-008 addresses and a fallback API, tested with the real transaction | <ERD-3 PR linki> | hayır |
-| 2026-12-02 | P07 | S7 | 0.5 | Applied the dry-run findings: plain-language term help, clearer pending and proof screens, larger touch targets | <bu PR'ın linki> | hayır |
+| 2026-12-02 | P07 | S7 | 0.5 | Applied the dry-run findings: plain-language term help, clearer pending and proof screens, larger touch targets | https://github.com/aozcan4482/noteproof/pull/108 | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
