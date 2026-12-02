@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-01T21:52:11.325Z",
+ "saved": "2026-12-02T19:28:27.090Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2291,6 +2291,34 @@
     "ref": "",
     "prev": "9003d128bf80d858d54a86f65134448e6e38c62f85c34231be0cc4172e170526",
     "hash": "b119484ea87faf550b94ac44ccd2671ebe1b161e12c2079e58608de20d1a5b42"
+   },
+   {
+    "seq": 113,
+    "ts": "2026-12-02T19:27:53.116Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1.5,
+    "description": "On 1 Dec built the anonymous pilot sign-up form with the consent text, reached twelve 3rd- and 4th-year students and checked their registrations",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/103",
+    "kind": "work",
+    "ref": "",
+    "prev": "b119484ea87faf550b94ac44ccd2671ebe1b161e12c2079e58608de20d1a5b42",
+    "hash": "e7d065c3dafc5a9863b219c4358c450b2bf77f82bb61c358e1ff98970861b9f7"
+   },
+   {
+    "seq": 114,
+    "ts": "2026-12-02T19:28:23.139Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "On 2 Dec re-reviewed the user guide after the fix and approved it: the KVKK, visibility and removal points match the consent text",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/68",
+    "kind": "work",
+    "ref": "",
+    "prev": "e7d065c3dafc5a9863b219c4358c450b2bf77f82bb61c358e1ff98970861b9f7",
+    "hash": "1f8c2f88c2a9f93fd916b5f778da2577d026af75806e4e028a36cda3b36efe83"
    }
   ],
   "repoCheck": {
