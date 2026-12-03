@@ -1,6 +1,6 @@
 # NoteProof — Yapay zekâ araçları için giriş dosyası
 
-Sürüm: 3.2 · 2026-11-29 · Sorumlu: Erdener Çimen
+Sürüm: 3.3 · 2026-12-02 · Sorumlu: Erdener Çimen
 
 **Kural seti repodadır** (`aozcan4482/noteproof`): bu dosya repo kökünde, diğer kural dosyaları
 `docs/rules/` altında. Geçerli kurallar her zaman `main`'deki hâlidir.
@@ -110,6 +110,7 @@ Sürüm notları:
 
 | Sürüm | Tarih | Değişiklik |
 | --- | --- | --- |
+| 3.3 | 2026-12-02 | K-008 verildi: proof sayfasının zincir kontrolü mempool.space signet API'si (yedek blockstream.info), Burak doğruladı: `07` K-008 |
 | 3.2 | 2026-11-29 | K-001 verildi: namespace `https://github.com/aozcan4482/noteproof/ns#` kalıcı (Eylem önerdi, Arda onayladı): `07` K-001 |
 | 3.1 | 2026-11-28 | Kayıt servisinin hata kodları sözleşmeye işlendi: 405 `method_not_allowed`, 409 `pseudonym_taken`, 409 `already_registered`, 422 `invalid_request`, 500 `internal_error`; takma ad kuralı (3–32 karakter, küçük harf, `a-z 0-9 _ -`); `data/accounts.sqlite`: `02` bölüm 2 ve 7, `07` K-007 |
 | 3.0 | 2026-11-27 | Kural seti repoya taşındı: `AGENTS.md` kökte, diğerleri `docs/rules/` altında. Zip dağıtımı kalktı; değişiklikleri Erdener PR ile yapar (K-010) |
@@ -122,7 +123,7 @@ Sürüm notları:
 Kural seti repoda olduğu için güncelliği `git` ile izlenir: oturum başındaki senkron (`04` bölüm 2) ile
 `main` çekildiğinde kurallar da günceldir.
 
-- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 3.2 ile çalışıyorum."
+- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 3.3 ile çalışıyorum."
 - Dosyaların başındaki sürüm satırları birbirinden farklıysa dur ve söyle; bir kural değişikliği yarım kalmıştır.
 - Üyenin branch'i `main`'den geride kaldıysa kuralları `main`'deki hâliyle oku (`git show origin/main:AGENTS.md`)
   ya da önce branch'i güncelle (`04` bölüm 2).

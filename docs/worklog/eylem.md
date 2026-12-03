@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Eylem düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-29)
+## Durum (2026-11-30)
 
-Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6
-PR'da: EYL-7 (branch: feature/S5-integration-checks)
+Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6 · EYL-7 `(done)` (#71) · EYL-8 `(done)` (#84)
+PR'da: —
 Sürüyor: —
-Beklediklerim: EYL-8 için Aysu'nun pilot ders listesi (AYS-3, 2 Aralık) · EYL-9 için pilot
-Sıradaki adım: Aysu'nun listesi gelince EYL-8: pilot derslerinin ders ve konu kavramları
-Açık sorular: np:hasProof'u şu an hiçbir modül yazmıyor (arama proof dosyasına bakıyor) — Burak ve Erdener'e not
+Beklediklerim: EYL-9 için pilot notları (yükleme 5–6 Aralık)
+Sıradaki adım: 4 Aralık steward kontrolü · pilot notları gelince EYL-9 (O2 ölçümü, 10 Aralık)
+Açık sorular: Yeni derslerle tagger ölçümü (run_tagger) yeniden çalışmalı: Aleyna
 
 ## Work log taslakları
 
@@ -24,4 +24,5 @@ Açık sorular: np:hasProof'u şu an hiçbir modül yazmıyor (arama proof dosya
 | 2026-11-27 | P05 | S4 | 0.25 | Correction of entry 6: entry 6 was not done at the time; delivered in entry 20 | https://github.com/aozcan4482/noteproof/pull/19 | evet (kayıt 22, #28) |
 | 2026-11-27 | P07 | S4 | 0.5 | Wrote the SHACL note shapes and validate_note with 18 tests, and mapped the API note fields in the JSON-LD context after review | https://github.com/aozcan4482/noteproof/pull/23 | evet (kayıt 84, #69) |
 | 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | https://github.com/aozcan4482/noteproof/pull/61 | evet (kayıt 85, #69) |
-| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | #71 | hayır |
+| 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | https://github.com/aozcan4482/noteproof/pull/71 | evet (kayıt 99, #77) |
+| 2026-11-30 | P07 | S4 | 1 | Added the four pilot courses (COM5031, SEN0414, SEN0415, COM0418) with 80 topics from Aysu's list to the course vocabulary, with tests and an ID document | https://github.com/aozcan4482/noteproof/pull/84 | evet (kayıt 112) |

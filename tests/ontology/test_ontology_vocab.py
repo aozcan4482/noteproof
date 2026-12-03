@@ -5,7 +5,7 @@
 # contract: 02#5.2 Concept, Vocabulary
 # depends:  -
 # status:   stable
-"""ontology/courses.ttl ve ontology/vocab.py testleri (EYL-2, EYL-3).
+"""ontology/courses.ttl ve ontology/vocab.py testleri (EYL-2, EYL-3, EYL-8).
 
 Gerçek sözlük dosyası üzerinde çalışır; bozuk sözlük örnekleri küçük Turtle metinleriyle kurulur.
 Dış dünyaya bağlanmaz.
@@ -25,7 +25,7 @@ from ontology.vocab import COURSES_TTL, MAX_TOPIC_DEPTH, NAMESPACE, Concept, Voc
 
 # Sözlükte yayımlanan kimlikler. Bir kimlik main'e girdikten sonra yeniden adlandırılmaz (03#7);
 # bu liste değişirse ekip haberdar edilmelidir (tagger, evalset/manifest.csv, arama).
-EXPECTED_TOPICS = {
+EXPECTED_SEN0401_TOPICS = {
     "Topic_BitcoinIntroduction",
     "Topic_HowBitcoinWorks",
     "Topic_BitcoinCore",
@@ -46,6 +46,107 @@ EXPECTED_TOPICS = {
     "Topic_SecondLayerApplications",
 }
 
+# Pilot dersleri (EYL-8). İçerik: docs/pilot/courses.md (Aysu); kimlikler: docs/analysis/eylem-pilot-courses.md.
+EXPECTED_COM5031_TOPICS = {
+    "Topic_OperatingSystemConcepts",
+    "Topic_HardwareIntegration",
+    "Topic_FilesAndStorage",
+    "Topic_FileAbstraction",
+    "Topic_LowLevelIoApis",
+    "Topic_StreamIoApis",
+    "Topic_FileSystemsAndStorageManagement",
+    "Topic_UserManagement",
+    "Topic_Processes",
+    "Topic_ProcessConcept",
+    "Topic_CommandPipeliningAndIoRedirection",
+    "Topic_CooperatingProcesses",
+    "Topic_ProcessScheduling",
+    "Topic_MultithreadedProgramming",
+    "Topic_ConcurrencyControl",
+    "Topic_PosixSemaphores",
+    "Topic_CriticalSections",
+    "Topic_Deadlocks",
+}
+
+EXPECTED_SEN0414_TOPICS = {
+    "Topic_PythonFundamentals",
+    "Topic_PythonBasics",
+    "Topic_PythonFlowControl",
+    "Topic_PythonLoops",
+    "Topic_PythonFunctions",
+    "Topic_PythonDebugging",
+    "Topic_PythonLists",
+    "Topic_PythonDictionaries",
+    "Topic_TextFilesAndFilesystem",
+    "Topic_StringsAndTextEditing",
+    "Topic_RegularExpressions",
+    "Topic_ReadingAndWritingFiles",
+    "Topic_OrganizingFiles",
+    "Topic_CommandLinePrograms",
+    "Topic_WebSpreadsheetsAndDatabases",
+    "Topic_WebScraping",
+    "Topic_ExcelSpreadsheets",
+    "Topic_GoogleSheets",
+    "Topic_SqliteDatabases",
+    "Topic_PdfAndWordDocuments",
+    "Topic_CsvJsonAndXmlFiles",
+    "Topic_DesktopAutomation",
+    "Topic_TimeAndScheduling",
+    "Topic_EmailTextsAndNotifications",
+    "Topic_GraphsAndImageManipulation",
+    "Topic_TextRecognitionInImages",
+    "Topic_KeyboardAndMouseControl",
+    "Topic_SpeechEngines",
+}
+
+EXPECTED_SEN0415_TOPICS = {
+    "Topic_WebFundamentals",
+    "Topic_HtmlAndCss",
+    "Topic_HttpDnsAndOsi",
+    "Topic_WebDevTooling",
+    "Topic_JavaScriptAndTypeScript",
+    "Topic_ModernJavaScript",
+    "Topic_TypeScriptBasics",
+    "Topic_ZodValidation",
+    "Topic_React",
+    "Topic_ReactComponentsStateAndProps",
+    "Topic_ConditionalRenderingAndLists",
+    "Topic_TailwindAndShadcnUi",
+    "Topic_ReactStateManagement",
+    "Topic_LocalDataPersistence",
+    "Topic_DenoServerSide",
+    "Topic_DenoRestApi",
+    "Topic_DenoKvCrud",
+    "Topic_DenoScheduledTasks",
+    "Topic_FreshFramework",
+    "Topic_FrontendBackendIntegration",
+    "Topic_TanStackQuery",
+    "Topic_HonoRouting",
+    "Topic_BusinessIntelligenceAndMonitoring",
+    "Topic_GrafanaAndSuperset",
+    "Topic_BiPluginDevelopment",
+    "Topic_DataVisualization",
+}
+
+EXPECTED_COM0418_TOPICS = {
+    "Topic_ImageProcessingIntroduction",
+    "Topic_PointProcessing",
+    "Topic_SpatialProcessing",
+    "Topic_NeighborhoodProcessing",
+    "Topic_FrequencyDomainTechniques",
+    "Topic_ImageRestoration",
+    "Topic_ImageSegmentation",
+    "Topic_ColorProcessing",
+}
+
+EXPECTED_TOPICS = {
+    "Course_COM0418": EXPECTED_COM0418_TOPICS,
+    "Course_COM5031": EXPECTED_COM5031_TOPICS,
+    "Course_SEN0401": EXPECTED_SEN0401_TOPICS,
+    "Course_SEN0414": EXPECTED_SEN0414_TOPICS,
+    "Course_SEN0415": EXPECTED_SEN0415_TOPICS,
+}
+
 PREFIXES = f"""
 @prefix np:   <{NAMESPACE}> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -60,6 +161,10 @@ np:Course_TEST1 a skos:Concept ; skos:inScheme np:CourseScheme ; skos:notation "
 @pytest.fixture(scope="module")
 def vocab() -> Vocabulary:
     return Vocabulary.load()
+
+
+def _all_concepts(vocab: Vocabulary) -> list[Concept]:
+    return [*vocab.courses(), *(t for c in vocab.courses() for t in vocab.topics(c.id))]
 
 
 def _from_turtle(body: str) -> Vocabulary:
@@ -84,39 +189,53 @@ def test_ttl_namespace_matches_core_namespace() -> None:
     assert match.group(1) == NAMESPACE
 
 
-def test_course_sen0401_with_notation_and_labels(vocab: Vocabulary) -> None:
-    assert [c.id for c in vocab.courses()] == ["Course_SEN0401"]
-    course = vocab.get("Course_SEN0401")
-    assert course.broader is None
-    assert course.label_tr and course.label_en
+def test_courses_with_notation_and_labels(vocab: Vocabulary) -> None:
+    assert [c.id for c in vocab.courses()] == sorted(EXPECTED_TOPICS)
     graph = vocab.as_graph()
-    notations = [str(n) for n in graph.objects(rdflib.URIRef(NAMESPACE + "Course_SEN0401"), SKOS.notation)]
-    assert notations == ["SEN0401"]
+    for course in vocab.courses():
+        assert course.broader is None
+        assert course.label_tr and course.label_en
+        notations = [str(n) for n in graph.objects(rdflib.URIRef(NAMESPACE + course.id), SKOS.notation)]
+        assert notations == [course.id.removeprefix("Course_")]
 
 
-def test_published_topic_ids_are_exactly_the_expected_set(vocab: Vocabulary) -> None:
-    assert {c.id for c in vocab.topics("Course_SEN0401")} == EXPECTED_TOPICS
+@pytest.mark.parametrize("course_id", sorted(EXPECTED_TOPICS))
+def test_published_topic_ids_are_exactly_the_expected_set(vocab: Vocabulary, course_id: str) -> None:
+    assert {c.id for c in vocab.topics(course_id)} == EXPECTED_TOPICS[course_id]
+
+
+def test_eyl8_sen0401_ids_did_not_change(vocab: Vocabulary) -> None:
+    # EYL-8 kabul ölçütü: yeni dersler eklenirken mevcut kimlikler değişmez (03#7).
+    for topic_id in EXPECTED_SEN0401_TOPICS:
+        assert vocab.is_topic(topic_id), topic_id
+    assert vocab.get("Topic_FeeRate").broader == "Topic_TransactionFees"
+
+
+def test_topic_ids_belong_to_exactly_one_course(vocab: Vocabulary) -> None:
+    per_course = [{t.id for t in vocab.topics(c.id)} for c in vocab.courses()]
+    assert sum(len(ids) for ids in per_course) == len(set().union(*per_course))
 
 
 def test_every_topic_has_broader_chain_to_course(vocab: Vocabulary) -> None:
-    for topic in vocab.topics("Course_SEN0401"):
-        current = topic
-        steps = 0
-        while current.broader is not None:
-            current = vocab.get(current.broader)
-            steps += 1
-        assert current.id == "Course_SEN0401", topic.id
-        assert 1 <= steps <= MAX_TOPIC_DEPTH, topic.id
+    for course in vocab.courses():
+        for topic in vocab.topics(course.id):
+            current = topic
+            steps = 0
+            while current.broader is not None:
+                current = vocab.get(current.broader)
+                steps += 1
+            assert current.id == course.id, topic.id
+            assert 1 <= steps <= MAX_TOPIC_DEPTH, topic.id
 
 
 def test_every_concept_has_tr_and_en_label(vocab: Vocabulary) -> None:
-    for concept in [*vocab.courses(), *vocab.topics("Course_SEN0401")]:
+    for concept in _all_concepts(vocab):
         assert concept.label_tr.strip(), concept.id
         assert concept.label_en.strip(), concept.id
 
 
 def test_ids_are_ascii_without_spaces(vocab: Vocabulary) -> None:
-    for concept in [*vocab.courses(), *vocab.topics("Course_SEN0401")]:
+    for concept in _all_concepts(vocab):
         assert concept.id.isascii() and " " not in concept.id, concept.id
 
 
@@ -124,6 +243,19 @@ def test_s5_acceptance_transactions_fees_feerate_hierarchy(vocab: Vocabulary) ->
     assert vocab.get("Topic_Transactions").broader == "Course_SEN0401"
     assert vocab.get("Topic_TransactionFees").broader == "Topic_Transactions"
     assert vocab.get("Topic_FeeRate").broader == "Topic_TransactionFees"
+
+
+@pytest.mark.parametrize(
+    ("parent", "child"),
+    [
+        ("Topic_FilesAndStorage", "Topic_LowLevelIoApis"),        # COM5031, 3 düzey
+        ("Topic_ConcurrencyControl", "Topic_Deadlocks"),
+        ("Topic_PythonFundamentals", "Topic_PythonLoops"),        # SEN0414
+        ("Topic_React", "Topic_ReactStateManagement"),            # SEN0415
+    ],
+)
+def test_s5_pilot_courses_broader_topic_finds_narrower(vocab: Vocabulary, parent: str, child: str) -> None:
+    assert child in vocab.narrower(parent)
 
 
 # -- EYL-3: Vocabulary --------------------------------------------------------------------------------
@@ -245,8 +377,8 @@ np:Topic_D a skos:Concept ; skos:inScheme np:CourseScheme ; skos:prefLabel "D"@t
 def test_list_cli_prints_every_id_and_label(capsys: pytest.CaptureFixture[str], vocab: Vocabulary) -> None:
     assert ontology_list.main() == 0
     out = capsys.readouterr().out
-    for concept in [*vocab.courses(), *vocab.topics("Course_SEN0401")]:
+    for concept in _all_concepts(vocab):
         assert f"`{concept.id}`" in out
         assert concept.label_tr in out
         assert concept.label_en in out
-    assert "1 ders, 18 konu." in out
+    assert "5 ders, 98 konu." in out

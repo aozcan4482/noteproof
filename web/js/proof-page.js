@@ -23,6 +23,7 @@ import { getProof } from "./api.js";
 import { errorText, formatDateTime, shortHash } from "./helpers.js";
 import { chainText, checkOnChain } from "./chain.js";
 import { SIGNET_EXPLORER_TX_URL } from "./config.js";
+import { setupTerms } from "./terms.js";
 import { leafOf, merkleLevels, verifyProof } from "./verify.js";
 
 const $ = (id) => document.getElementById(id);
@@ -89,7 +90,7 @@ function verdictOf(check) {
   if (check.reason === "hash_mismatch") {
     return [
       "error",
-      "Bu dosya kayıtlı dosya değil. Dosyanın hash'i kanıttaki hash'le eşleşmiyor; " +
+      "Bu dosya kayıtlı dosya değil. Dosyanın dijital parmak izi (hash) kanıttakiyle eşleşmiyor; " +
         "dosya değiştirilmiş ya da başka bir dosya seçilmiş.",
     ];
   }
@@ -156,7 +157,7 @@ async function renderTree(proof) {
     rows.push(side === "left" ? row(parentAt, siblingNode, ownNode) : row(parentAt, ownNode, siblingNode));
     parentAt = side === "left" ? "right" : "left";
   }
-  rows.push(row(parentAt, node(proof.noteHash, "dosyanın hash'i", true)));
+  rows.push(row(parentAt, node(proof.noteHash, "dosyanın parmak izi", true)));
   $("tree").replaceChildren(...rows);
 }
 
@@ -171,10 +172,28 @@ async function renderChain(proof) {
   box.textContent = text;
 }
 
+/**
+ * Sunucudan alınan kanıtı dosya olarak indirme bağlantısı (issue #90). İndirilen dosya, "Bilgisayarımdan seç"
+ * ile yeniden okunabilen aynı JSON'dur; böylece sunucu kapalıyken de kontrol yapılabilir (S7).
+ */
+let downloadUrl = null;
+function renderDownload(proof, fromServer) {
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = null;
+  $("download").hidden = !fromServer;
+  if (!fromServer) return;
+  downloadUrl = URL.createObjectURL(new Blob([JSON.stringify(proof, null, 2)], { type: "application/json" }));
+  $("download-proof").href = downloadUrl;
+  $("download-proof").download = `noteproof-kanit-${String(proof.noteHash).slice(0, 8)}.json`;
+}
+
 function renderProof(proof, check) {
   const [kind, text] = verdictOf(check);
   $("verdict").className = `notice ${kind}`;
   $("verdict").textContent = text;
+  // Sınır cümlesi "Kanıtlandı"nın hemen altında gösterilir; o zaman sayfanın altındaki tekrar gizlenir.
+  $("verdict-limit").hidden = !check.ok;
+  $("honesty").hidden = check.ok;
   $("r-hash").textContent = shortHash(proof.noteHash);
   $("r-network").textContent = proof.network ?? "—";
   $("r-block").textContent = Number.isInteger(proof.blockHeight) ? `#${proof.blockHeight.toLocaleString("tr")}` : "—";
@@ -190,11 +209,13 @@ async function onSubmit(event) {
   event.preventDefault();
   $("error").hidden = true;
   $("result").hidden = true;
+  $("honesty").hidden = false;
   const noteFile = $("note-file").files[0];
   if (!noteFile) {
     showError("Not dosyasını seç.");
     return;
   }
+  const fromServer = $("source-server").checked;
   const proof = await loadProof();
   if (!proof) return;
   const check = await verifyProof(new Uint8Array(await noteFile.arrayBuffer()), proof);
@@ -203,6 +224,7 @@ async function onSubmit(event) {
     return;
   }
   renderProof(proof, check);
+  renderDownload(proof, fromServer && check.ok);
   if (check.ok) {
     await renderTree(proof);
     await renderChain(proof);
@@ -222,6 +244,7 @@ function init() {
   }
   showFileName("note-file", "note-file-name");
   showFileName("proof-file", "proof-file-name");
+  setupTerms();
   $("proof-form").addEventListener("submit", onSubmit);
 }
 

@@ -1,6 +1,6 @@
 # 02 — Mimari ve sabit sözleşmeler
 
-Kural seti sürüm 3.2 · 2026-11-29
+Kural seti sürüm 3.3 · 2026-12-02
 
 Bu dosyanın tek amacı: **hangi kodun nerede duracağını, kimin olduğunu ve modüllerin birbirine hangi
 sabit arayüzlerle bağlandığını** tanımlamak. Yedi ayrı araçla yazılan kodun birleşince çalışması bu

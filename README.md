@@ -26,19 +26,19 @@ Zincire not içeriği, isim ya da öğrenci numarası gitmez. Hesaplar takma adl
 
 ## Modüller ve sahipleri
 
-| Klasör | İçerik | Sahip | İkinci (reviewer) | Durum |
-| --- | --- | --- | --- | --- |
-| `anchor/` | Bitcoin timestamp servisi: Merkle ağacı, OP_RETURN, kuyruk, günlük iş, proof | Burak Sami Şirin | Arda Özcan | `main`'de, testli |
-| `copywarn/` | Kopya uyarısı (karakter 5-gram ve kelime 3-shingle benzerliği) | Emine Esra Çiçek | Aleyna Cebeci | `main`'de, testli |
-| `evalset/` | Değerlendirme seti (60 not, 20 planted copy) ve ölçüm betikleri | Emine Esra Çiçek | Aleyna Cebeci | `main`'de; gerçek notlar toplanıyor |
-| `core/` | Ortak çekirdek: namespace, IRI üreticiler, hash, ayarlar, grafik deposu | Arda Özcan | Burak Sami Şirin | Henüz yok |
-| `register/` | Kayıt servisi ve HTTP API (FastAPI) | Arda Özcan | Burak Sami Şirin | Henüz yok |
-| `ontology/`, `shapes/` | Not ontolojisi, SKOS ders ve konu sözlüğü, SHACL shape'leri | Eylem Sarıbal | Aleyna Cebeci | Henüz yok |
-| `tagger/` | Metin çıkarma, dil modeli istemcisi, etiket önerisi | Aleyna Cebeci | Eylem Sarıbal | Henüz yok |
-| `search/` | SPARQL arama servisi ve `/api/search` | Erdener Çimen | Aysu Akdüzen | Henüz yok |
-| `web/` | Statik sayfalar: arama, yükleme, proof | Erdener Çimen | Aysu Akdüzen | Henüz yok |
-| `docs/acceptance/`, `docs/pilot/` | Kabul senaryoları, pilot planı ve sonuçları | Aysu Akdüzen | Emine Esra Çiçek | Henüz yok |
-| `proposal/` | Proposal ve SHA-256 zincirli work log | Arda Özcan | Erdener Çimen | `main`'de |
+| Klasör | İçerik | Sahip | İkinci (reviewer) |
+| --- | --- | --- | --- |
+| `anchor/` | Bitcoin timestamp servisi: Merkle ağacı, OP_RETURN, kuyruk, günlük iş, proof | Burak Sami Şirin | Arda Özcan |
+| `copywarn/` | Kopya uyarısı (karakter 5-gram kosinüs ve kelime 3-shingle containment, K-002) | Emine Esra Çiçek | Aleyna Cebeci |
+| `evalset/` | Değerlendirme seti (60 not, 20 planted copy) ve ölçüm betikleri | Emine Esra Çiçek | Aleyna Cebeci |
+| `core/` | Ortak çekirdek: namespace, IRI üreticiler, hash, ayarlar, grafik deposu | Arda Özcan | Burak Sami Şirin |
+| `register/` | Kayıt servisi ve HTTP API (FastAPI); web sayfalarını da sunar | Arda Özcan | Burak Sami Şirin |
+| `ontology/`, `shapes/` | Not ontolojisi, SKOS ders ve konu sözlüğü, SHACL shape'leri | Eylem Sarıbal | Aleyna Cebeci |
+| `tagger/` | Metin çıkarma (PDF, OCR), dil modeli istemcisi, etiket önerisi | Aleyna Cebeci | Eylem Sarıbal |
+| `search/` | SPARQL arama servisi ve `GET /api/search` | Erdener Çimen | Aysu Akdüzen |
+| `web/` | Statik sayfalar: arama, yükleme, proof; tarayıcıda proof doğrulama | Erdener Çimen | Aysu Akdüzen |
+| `docs/acceptance/`, `docs/pilot/` | Kabul senaryoları, pilot planı ve sonuçları | Aysu Akdüzen | Emine Esra Çiçek |
+| `proposal/` | Proposal ve SHA-256 zincirli work log | Arda Özcan | Erdener Çimen |
 
 Testler `tests/<paket>/` altında durur ve paketin sahibine aittir. Ortak yapılandırma
 (`pyproject.toml`, `.gitignore`, `.github/`) Burak'ındır. Bir klasörün sahibi olmayan üye o klasörde
@@ -48,9 +48,10 @@ Belgeler: `docs/analysis/` (üyelerin analiz ve taslakları), `docs/ops/` (signe
 `docs/reports/` (test ve değerlendirme raporları), `docs/worklog/<üye>.md` (her üyenin devir notu ve
 work log taslakları).
 
-## Kurulum (kısa)
+## Kurulum
 
-Gerekenler: Git, GitHub Desktop, Python 3.12.
+Gerekenler: Git, GitHub Desktop, Python 3.11 ya da üstü (ekip 3.12 kullanır), tarayıcı testleri için
+Node.js 22 ya da üstü.
 
 ```
 # 1. Repoyu klonla: GitHub Desktop → File → Clone repository → aozcan4482/noteproof
@@ -64,58 +65,81 @@ python3.12 -m venv .venv          # macOS
 .venv\Scripts\Activate.ps1        # Windows (PowerShell)
 source .venv/bin/activate         # macOS
 
-# 4. Bağımlılıklar
+# 4. Bağımlılıklar (bütün modüller ve test araçları)
 python -m pip install --upgrade pip
-python -m pip install "pytest>=8"
+python -m pip install -e ".[dev,all]"
 ```
 
-`pyproject.toml`'a modül bağımlılık grupları eklendiğinde 4. adım şu olacak:
-`python -m pip install -e ".[dev,all]"`. Şu an yalnızca `dev` grubu var ve paket listesi henüz yazılmadığı
-için `pip install -e .` çalışmaz.
+Windows'ta 3. adımda "running scripts is disabled" hatası gelirse bir kez
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırılır. Satırın başında `(.venv)` görünmelidir.
 
-Repo kökünde bir `.env` dosyası oluştur (repoya girmez):
+Repo kökünde bir `.env` dosyası oluştur (repoya girmez). Herkes için tek satır yeterlidir:
 
 ```
 NOTEPROOF_DATA_DIR=./data
 ```
 
-Bitcoin Core (regtest testleri ve signet için) ve dil modeli ayarları yalnızca o modüllerde çalışan
-üyeler için gereklidir; ayrıntı `docs/ops/signet.md` ve kural setindedir.
+İsteğe bağlı ayarlar (yalnızca o parçayı çalıştıracaksan):
+
+| Ne için | Değişkenler | Yoksa ne olur |
+| --- | --- | --- |
+| Yapay zekâ etiket önerisi (K-005: Groq) | `NOTEPROOF_LLM_PROVIDER=groq`, `NOTEPROOF_LLM_MODEL=openai/gpt-oss-20b`, `NOTEPROOF_LLM_API_KEY` | Yükleme çalışır, öneri gelmez; ders ve konu listeden seçilir |
+| Günlük Bitcoin timestamp (signet) | `NOTEPROOF_RPC_URL`, `NOTEPROOF_RPC_USER`, `NOTEPROOF_RPC_PASSWORD`, `NOTEPROOF_RPC_WALLET` | Notlar kaydedilir, proof "Beklemede" kalır |
+| Fotoğraftan metin (OCR) | Bilgisayara Tesseract kurulur (`tur` ve `eng` dil paketleriyle) | Fotoğraf kaydedilir ama metni çıkmaz; o not için öneri ve kopya uyarısı çalışmaz |
+
+Bitcoin Core'un kurulumu ve signet node'u `docs/ops/signet.md`'dedir. API anahtarı, RPC şifresi ve cüzdan
+dosyası hiçbir zaman repoya girmez.
+
+## Uygulamayı çalıştırma
+
+Repo kökünde, sanal ortam etkinken:
+
+```
+python -m uvicorn register.app:app --reload --port 8000
+```
+
+| Adres | Ne |
+| --- | --- |
+| `http://localhost:8000/` | Arama: ders ve konuya göre (alt konular dahil) ve metinle |
+| `http://localhost:8000/upload.html` | Not yükleme: takma adlı hesap, öneriler, onay, kayıt |
+| `http://localhost:8000/proof.html` | Proof kontrolü: not dosyası + kanıt dosyası, hesap gerekmez |
+| `http://localhost:8000/api/health` | Sağlık kontrolü: `{"status": "ok"}` |
+| `http://localhost:8000/api/docs` | HTTP API'nin otomatik belgesi |
+
+Çalışma verisi (`data/`: notlar, grafik deposu, kuyruk, proof'lar) ilk kayıtta oluşur ve repoya girmez.
+Arayüz verileri kayıt servisinden okur. Kayıt servisinde henüz olmayan bir uç nokta `web/js/config.js`'teki
+`MOCK_ENDPOINTS` listesine yazılırsa arayüz onu `web/mock/` altındaki örnek yanıttan okur.
+
+Sayfalara sunucu olmadan bakmak için `web/js/config.js`'te `USE_MOCK = true` yapılır ve `web/` klasöründe
+`python -m http.server 8000` çalıştırılır; bütün veriler `web/mock/`'tan gelir. Bu değişiklik commit edilmez.
+
+Günlük timestamp işi (Bitcoin Core bağlantısı gerekir):
+
+```
+python -m anchor.daily
+```
+
+Gün içinde kaydedilen bütün notların hash'lerinden Merkle ağacı kurar, kökü signet'e OP_RETURN ile yazar ve
+her not için `data/proofs/<hash>.json` proof dosyasını üretir.
 
 ## Testleri çalıştırma
 
 Repo kökünde, sanal ortam etkinken:
 
 ```
-python -m pytest -q
+python -m pytest -q     # Python modülleri
+node --test             # tarayıcı kodu (tests/web/)
 ```
 
-Bugün beklenen çıktı: `60 passed, 1 skipped`. Atlanan test gerçek bir `bitcoind` ister
-(`@pytest.mark.regtest`); bilgisayarda Bitcoin Core yoksa otomatik atlanır.
+Son satırda `failed` olmamalıdır. Bazı testler bilgisayarda olmayan bir şey istediği için kendiliğinden
+atlanır (`skipped`): gerçek `bitcoind` (`@pytest.mark.regtest`), Tesseract ya da dil modeli anahtarı.
+`node --test`'e klasör adı verilmez; Node 22 ve üstü `node --test tests/web/` biçimini kabul etmez.
 
-Tarayıcı kodunun testleri (`tests/web/`, Node.js 20 ya da üstü), repo kökünde:
-
-```
-node --test
-```
-
-Klasör adı verilmez; Node 22 ve üstü `node --test tests/web/` biçimini kabul etmez.
-
-## Uygulamayı çalıştırma
-
-Kayıt servisi (`register/app.py`) henüz `main`'de değil. Entegrasyondan (Faz 2) sonra:
+Hedef ölçümleri (proposal'daki objective'ler):
 
 ```
-python -m uvicorn register.app:app --reload --port 8000
-```
-
-Tarayıcıda `http://localhost:8000` arama sayfasını, `http://localhost:8000/api/health` ise
-`{"status": "ok"}` yanıtını gösterecek.
-
-Günlük timestamp işi (`anchor/`, şimdiden çalışır; Bitcoin Core bağlantısı gerekir):
-
-```
-python -m anchor.daily --db data/noteproof.sqlite --out data/proofs
+python -m evalset.run_copywarn    # O5: planted copy'lerin yakalanma oranı
+python -m evalset.run_tagger      # O3: düzeltilmeden kabul edilen konu önerileri (dil modeli anahtarı gerekir)
 ```
 
 ## Katkı kuralları (özet)

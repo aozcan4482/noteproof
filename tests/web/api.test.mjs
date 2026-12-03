@@ -19,6 +19,8 @@ import {
   clearSession,
   confirmNote,
   createAccount,
+  getNote,
+  getProof,
   getSession,
   getVocabulary,
   previewNote,
@@ -60,9 +62,9 @@ beforeEach(() => {
   clearSession();
 });
 
-test("gerçek API kullanılır; yalnızca kayıt servisinde henüz olmayan uç noktalar sahte veriden okunur", () => {
+test("bütün uç noktalar gerçek API'den okunur", () => {
   assert.equal(USE_MOCK, false);
-  assert.deepEqual([...MOCK_ENDPOINTS].sort(), ["note", "proof", "vocabulary"]);
+  assert.deepEqual(MOCK_ENDPOINTS, []);
 });
 
 test("takma ad küçük harfe çevrilip gönderilir ve token oturumda saklanır", async () => {
@@ -151,10 +153,21 @@ test("zaten kayıtlı dosya 409 already_registered olarak döner", async () => {
   await assert.rejects(confirmNote({ confirmed: true }), (err) => err.code === "already_registered");
 });
 
-test("sözlük, ARD-5 gelene kadar web/mock/vocabulary.json'dan okunur", async () => {
+test("sözlük, not kartı ve proof gerçek API'den okunur", async () => {
+  replies["GET /api/vocabulary"] = { status: 200, body: { courses: [{ id: "Course_SEN0401", topics: [] }] } };
+  replies[`GET /api/notes/${HASH}`] = { status: 200, body: { noteHash: HASH } };
+  replies[`GET /api/notes/${HASH}/proof`] = {
+    status: 404,
+    body: { error: { code: "proof_pending", message: "-" } },
+  };
   const vocabulary = await getVocabulary();
   assert.equal(vocabulary.courses[0].id, "Course_SEN0401");
-  assert.deepEqual(calls.map((c) => c.url), ["./mock/vocabulary.json"]);
+  assert.equal((await getNote(HASH)).noteHash, HASH);
+  await assert.rejects(getProof(HASH), (err) => err.status === 404 && err.code === "proof_pending");
+  assert.deepEqual(
+    calls.map((c) => `${c.method} ${c.url}`),
+    ["GET /api/vocabulary", `GET /api/notes/${HASH}`, `GET /api/notes/${HASH}/proof`],
+  );
 });
 
 test("arama gerçek API'ye parametrelerle gider", async () => {

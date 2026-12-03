@@ -19,7 +19,7 @@ status:   wip
 </head>
 <body>
   <header class="app-header">
-    <a href="index.html">‹ Arama</a>
+    <a class="button" href="index.html">‹ Ana sayfa</a>
     <h1>Not yükle</h1>
   </header>
 
@@ -45,6 +45,14 @@ status:   wip
         <span>Takma ad: <strong id="current-pseudonym"></strong></span>
         <button id="change-account" class="link-button" type="button">Değiştir</button>
       </div>
+      <!-- Yurt dışı aktarım bilgisi dosya seçilmeden önce görünür: metin önizlemede gönderilir
+           (docs/pilot/upload-rules.md bölüm 3, K-005) -->
+      <div class="notice info">
+        <strong>Notunun metni yurt dışına gider.</strong>
+        Ders ve konu önerisi için notun metni, ABD merkezli Groq şirketinin yurt dışındaki yapay zekâ
+        sunucularına gönderilir. Notuna adını, öğrenci numaranı, telefonunu ya da başka birinin kişisel bilgisini
+        yazma. Groq'a takma adın ya da hesap bilgin gönderilmez.
+      </div>
       <div id="dropzone" class="dropzone card">
         <p>Dosyayı buraya bırak</p>
         <p>ya da</p>
@@ -57,7 +65,12 @@ status:   wip
 
     <!-- 3b. Öneriler ve onay -->
     <section id="review-view" hidden>
-      <p><strong id="file-name"></strong><br><span class="meta">Hash: <span id="note-hash" class="mono"></span></span></p>
+      <p><strong id="file-name"></strong></p>
+      <div class="row">
+        <span class="meta">Dijital parmak izi (hash): <span id="note-hash" class="mono"></span></span>
+        <button type="button" class="term-help" data-term="hash" data-target="help-hash"></button>
+      </div>
+      <p id="help-hash" class="term-text" hidden></p>
 
       <div id="already" class="notice info" hidden></div>
       <div id="copy-warnings"></div>
@@ -80,7 +93,12 @@ status:   wip
         <label for="summary">Özet (AI önerisi)</label>
         <textarea id="summary" name="summary" maxlength="600"></textarea>
 
-        <label class="radio"><input id="checked" type="checkbox"> Etiketleri kontrol ettim</label>
+        <div class="confirm-box">
+          <label class="radio">
+            <input id="checked" type="checkbox" aria-describedby="checked-hint"> Etiketleri kontrol ettim
+          </label>
+          <p id="checked-hint" class="hint">Kaydetmek için işaretlemen gerekir.</p>
+        </div>
 
         <div class="row split">
           <button id="cancel" type="button">Vazgeç</button>
@@ -91,16 +109,22 @@ status:   wip
 
     <!-- 3c. Sonuç -->
     <section id="done-view" class="card" hidden>
-      <h2>Kaydedildi</h2>
+      <h2>Not kaydedildi</h2>
+      <span class="badge pending">Beklemede</span>
+      <p id="done-pending"></p>
+      <p class="hint">Bu bir hata değil; notu yeniden yüklemen gerekmez.</p>
       <dl class="facts">
-        <dt>Hash</dt><dd><span id="done-hash" class="mono"></span> <button id="done-copy" type="button">Kopyala</button></dd>
+        <dt>Dijital parmak izi (hash)
+          <button type="button" class="term-help" data-term="hash" data-target="help-done-hash"></button></dt>
+        <dd><span id="done-hash" class="mono"></span> <button id="done-copy" type="button">Kopyala</button></dd>
+        <dd id="help-done-hash" class="term-text" hidden></dd>
         <dt>Kayıt</dt><dd id="done-registered"></dd>
       </dl>
-      <span class="badge pending">Beklemede</span>
-      <p>Kanıt bu gece 23:00'teki zaman damgasından sonra hazır olur.</p>
+      <a id="done-proof" class="button primary block" href="proof.html">Kanıt sayfası ›</a>
+      <p class="hint">Kanıtı yarın sabah bu sayfadan, hesap açmadan kontrol edebilirsin.</p>
       <div class="row">
         <a id="done-view-note" class="button" href="index.html">Notu gör</a>
-        <button id="new-note" class="primary" type="button">Yeni not</button>
+        <button id="new-note" type="button">Yeni not</button>
       </div>
     </section>
   </main>

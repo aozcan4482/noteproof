@@ -1,6 +1,176 @@
 {
   "courses": [
     {
+      "id": "Course_COM0418",
+      "labelTr": "Görüntü İşleme",
+      "labelEn": "Image Processing",
+      "topics": [
+        {
+          "id": "Topic_ColorProcessing",
+          "labelTr": "Renk işleme",
+          "labelEn": "Color processing",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_FrequencyDomainTechniques",
+          "labelTr": "Frekans alanı teknikleri",
+          "labelEn": "Frequency domain techniques",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_ImageProcessingIntroduction",
+          "labelTr": "Görüntü işlemeye giriş",
+          "labelEn": "Introduction to image processing",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_ImageRestoration",
+          "labelTr": "Görüntü onarımı",
+          "labelEn": "Image restoration",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_ImageSegmentation",
+          "labelTr": "Görüntü bölütleme",
+          "labelEn": "Image segmentation",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_NeighborhoodProcessing",
+          "labelTr": "Komşuluk işlemleri",
+          "labelEn": "Neighborhood processing",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_PointProcessing",
+          "labelTr": "Nokta işlemleri",
+          "labelEn": "Point processing",
+          "broader": "Course_COM0418"
+        },
+        {
+          "id": "Topic_SpatialProcessing",
+          "labelTr": "Uzamsal işlemler",
+          "labelEn": "Spatial processing",
+          "broader": "Course_COM0418"
+        }
+      ]
+    },
+    {
+      "id": "Course_COM5031",
+      "labelTr": "İşletim Sistemleri",
+      "labelEn": "Operating Systems",
+      "topics": [
+        {
+          "id": "Topic_ConcurrencyControl",
+          "labelTr": "Eşzamanlılık denetimi",
+          "labelEn": "Concurrency control",
+          "broader": "Course_COM5031"
+        },
+        {
+          "id": "Topic_CriticalSections",
+          "labelTr": "Kritik bölgeler",
+          "labelEn": "Critical sections",
+          "broader": "Topic_ConcurrencyControl"
+        },
+        {
+          "id": "Topic_Deadlocks",
+          "labelTr": "Kilitlenmeler",
+          "labelEn": "Deadlocks",
+          "broader": "Topic_ConcurrencyControl"
+        },
+        {
+          "id": "Topic_PosixSemaphores",
+          "labelTr": "POSIX semaforları",
+          "labelEn": "POSIX semaphores",
+          "broader": "Topic_ConcurrencyControl"
+        },
+        {
+          "id": "Topic_FilesAndStorage",
+          "labelTr": "Dosyalar ve depolama",
+          "labelEn": "Files and storage",
+          "broader": "Course_COM5031"
+        },
+        {
+          "id": "Topic_FileAbstraction",
+          "labelTr": "Dosya soyutlaması",
+          "labelEn": "File abstraction",
+          "broader": "Topic_FilesAndStorage"
+        },
+        {
+          "id": "Topic_LowLevelIoApis",
+          "labelTr": "Düşük seviyeli G/Ç API'leri",
+          "labelEn": "Low-level I/O APIs",
+          "broader": "Topic_FileAbstraction"
+        },
+        {
+          "id": "Topic_StreamIoApis",
+          "labelTr": "Akış G/Ç API'leri",
+          "labelEn": "Stream I/O APIs",
+          "broader": "Topic_FileAbstraction"
+        },
+        {
+          "id": "Topic_FileSystemsAndStorageManagement",
+          "labelTr": "Dosya sistemleri ve depolama yönetimi",
+          "labelEn": "File systems and storage management",
+          "broader": "Topic_FilesAndStorage"
+        },
+        {
+          "id": "Topic_MultithreadedProgramming",
+          "labelTr": "Çok iş parçacıklı programlama",
+          "labelEn": "Multithreaded programming",
+          "broader": "Course_COM5031"
+        },
+        {
+          "id": "Topic_OperatingSystemConcepts",
+          "labelTr": "İşletim sistemi kavramları",
+          "labelEn": "Operating system concepts",
+          "broader": "Course_COM5031"
+        },
+        {
+          "id": "Topic_HardwareIntegration",
+          "labelTr": "Donanımla bütünleşme",
+          "labelEn": "Hardware integration",
+          "broader": "Topic_OperatingSystemConcepts"
+        },
+        {
+          "id": "Topic_Processes",
+          "labelTr": "Süreçler",
+          "labelEn": "Processes",
+          "broader": "Course_COM5031"
+        },
+        {
+          "id": "Topic_CommandPipeliningAndIoRedirection",
+          "labelTr": "Komut boru hattı ve G/Ç yönlendirme",
+          "labelEn": "Command pipelining and I/O redirection",
+          "broader": "Topic_Processes"
+        },
+        {
+          "id": "Topic_CooperatingProcesses",
+          "labelTr": "İş birliği yapan süreçler",
+          "labelEn": "Cooperating processes",
+          "broader": "Topic_Processes"
+        },
+        {
+          "id": "Topic_ProcessConcept",
+          "labelTr": "Süreç kavramı",
+          "labelEn": "Process concept",
+          "broader": "Topic_Processes"
+        },
+        {
+          "id": "Topic_ProcessScheduling",
+          "labelTr": "Süreç zamanlama",
+          "labelEn": "Process scheduling",
+          "broader": "Topic_Processes"
+        },
+        {
+          "id": "Topic_UserManagement",
+          "labelTr": "Kullanıcı yönetimi",
+          "labelEn": "User management",
+          "broader": "Course_COM5031"
+        }
+      ]
+    },
+    {
       "id": "Course_SEN0401",
       "labelTr": "Özel Konular: Blokzincir",
       "labelEn": "Special Topics: Blockchain",
@@ -112,6 +282,344 @@
           "labelTr": "Cüzdan kurtarma",
           "labelEn": "Wallet recovery",
           "broader": "Course_SEN0401"
+        }
+      ]
+    },
+    {
+      "id": "Course_SEN0414",
+      "labelTr": "İleri Programlama",
+      "labelEn": "Advanced Programming",
+      "topics": [
+        {
+          "id": "Topic_DesktopAutomation",
+          "labelTr": "Masaüstünü otomatikleştirme",
+          "labelEn": "Automating the desktop",
+          "broader": "Course_SEN0414"
+        },
+        {
+          "id": "Topic_EmailTextsAndNotifications",
+          "labelTr": "E-posta, SMS ve anlık bildirim",
+          "labelEn": "Sending email, texts and push notifications",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_GraphsAndImageManipulation",
+          "labelTr": "Grafik çizme ve görüntüleri düzenleme",
+          "labelEn": "Making graphs and manipulating images",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_KeyboardAndMouseControl",
+          "labelTr": "Klavye ve fare denetimi",
+          "labelEn": "Controlling the keyboard and mouse",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_SpeechEngines",
+          "labelTr": "Metinden konuşma ve konuşma tanıma",
+          "labelEn": "Text-to-speech and speech recognition",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_TextRecognitionInImages",
+          "labelTr": "Görüntülerdeki metni tanıma",
+          "labelEn": "Recognizing text in images",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_TimeAndScheduling",
+          "labelTr": "Zaman, görev zamanlama ve program başlatma",
+          "labelEn": "Keeping time, scheduling tasks and launching programs",
+          "broader": "Topic_DesktopAutomation"
+        },
+        {
+          "id": "Topic_PythonFundamentals",
+          "labelTr": "Python temelleri",
+          "labelEn": "Python fundamentals",
+          "broader": "Course_SEN0414"
+        },
+        {
+          "id": "Topic_PythonBasics",
+          "labelTr": "Python'a giriş",
+          "labelEn": "Python basics",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonDebugging",
+          "labelTr": "Hata ayıklama",
+          "labelEn": "Debugging",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonDictionaries",
+          "labelTr": "Sözlükler ve veri yapılandırma",
+          "labelEn": "Dictionaries and structuring data",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonFlowControl",
+          "labelTr": "Koşullar ve akış denetimi",
+          "labelEn": "If-else and flow control",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonFunctions",
+          "labelTr": "Fonksiyonlar",
+          "labelEn": "Functions",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonLists",
+          "labelTr": "Listeler",
+          "labelEn": "Lists",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_PythonLoops",
+          "labelTr": "Döngüler",
+          "labelEn": "Loops",
+          "broader": "Topic_PythonFundamentals"
+        },
+        {
+          "id": "Topic_TextFilesAndFilesystem",
+          "labelTr": "Metin, dosyalar ve dosya sistemi",
+          "labelEn": "Text, files and the filesystem",
+          "broader": "Course_SEN0414"
+        },
+        {
+          "id": "Topic_CommandLinePrograms",
+          "labelTr": "Komut satırı programları",
+          "labelEn": "Command line programs",
+          "broader": "Topic_TextFilesAndFilesystem"
+        },
+        {
+          "id": "Topic_OrganizingFiles",
+          "labelTr": "Dosyaları düzenleme",
+          "labelEn": "Organizing files",
+          "broader": "Topic_TextFilesAndFilesystem"
+        },
+        {
+          "id": "Topic_ReadingAndWritingFiles",
+          "labelTr": "Dosya okuma ve yazma",
+          "labelEn": "Reading and writing files",
+          "broader": "Topic_TextFilesAndFilesystem"
+        },
+        {
+          "id": "Topic_RegularExpressions",
+          "labelTr": "Düzenli ifadelerle desen eşleme",
+          "labelEn": "Pattern matching with regular expressions",
+          "broader": "Topic_TextFilesAndFilesystem"
+        },
+        {
+          "id": "Topic_StringsAndTextEditing",
+          "labelTr": "Dizgiler ve metin düzenleme",
+          "labelEn": "Strings and text editing",
+          "broader": "Topic_TextFilesAndFilesystem"
+        },
+        {
+          "id": "Topic_WebSpreadsheetsAndDatabases",
+          "labelTr": "Web, tablolar ve veritabanları",
+          "labelEn": "The web, spreadsheets and databases",
+          "broader": "Course_SEN0414"
+        },
+        {
+          "id": "Topic_CsvJsonAndXmlFiles",
+          "labelTr": "CSV, JSON ve XML dosyaları",
+          "labelEn": "CSV, JSON and XML files",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        },
+        {
+          "id": "Topic_ExcelSpreadsheets",
+          "labelTr": "Excel tabloları",
+          "labelEn": "Excel spreadsheets",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        },
+        {
+          "id": "Topic_GoogleSheets",
+          "labelTr": "Google E-Tablolar",
+          "labelEn": "Google Sheets",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        },
+        {
+          "id": "Topic_PdfAndWordDocuments",
+          "labelTr": "PDF ve Word belgeleri",
+          "labelEn": "PDF and Word documents",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        },
+        {
+          "id": "Topic_SqliteDatabases",
+          "labelTr": "SQLite veritabanları",
+          "labelEn": "SQLite databases",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        },
+        {
+          "id": "Topic_WebScraping",
+          "labelTr": "Web kazıma",
+          "labelEn": "Web scraping",
+          "broader": "Topic_WebSpreadsheetsAndDatabases"
+        }
+      ]
+    },
+    {
+      "id": "Course_SEN0415",
+      "labelTr": "İleri Web Programlama",
+      "labelEn": "Advanced Web Programming",
+      "topics": [
+        {
+          "id": "Topic_BusinessIntelligenceAndMonitoring",
+          "labelTr": "İş zekâsı ve izleme araçları",
+          "labelEn": "Business intelligence and monitoring",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_BiPluginDevelopment",
+          "labelTr": "Eklenti geliştirme",
+          "labelEn": "Plugin development",
+          "broader": "Topic_BusinessIntelligenceAndMonitoring"
+        },
+        {
+          "id": "Topic_DataVisualization",
+          "labelTr": "Veri görselleştirme",
+          "labelEn": "Data visualization",
+          "broader": "Topic_BusinessIntelligenceAndMonitoring"
+        },
+        {
+          "id": "Topic_GrafanaAndSuperset",
+          "labelTr": "Grafana ve Apache Superset",
+          "labelEn": "Grafana and Apache Superset",
+          "broader": "Topic_BusinessIntelligenceAndMonitoring"
+        },
+        {
+          "id": "Topic_DenoServerSide",
+          "labelTr": "Deno ile sunucu tarafı",
+          "labelEn": "Server side with Deno",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_DenoKvCrud",
+          "labelTr": "Deno KV ile CRUD",
+          "labelEn": "CRUD with Deno KV",
+          "broader": "Topic_DenoServerSide"
+        },
+        {
+          "id": "Topic_DenoRestApi",
+          "labelTr": "Deno ile REST API",
+          "labelEn": "REST APIs with Deno",
+          "broader": "Topic_DenoServerSide"
+        },
+        {
+          "id": "Topic_DenoScheduledTasks",
+          "labelTr": "Zamanlanmış görevler",
+          "labelEn": "Scheduled tasks",
+          "broader": "Topic_DenoServerSide"
+        },
+        {
+          "id": "Topic_FreshFramework",
+          "labelTr": "Fresh çatısı",
+          "labelEn": "Fresh framework",
+          "broader": "Topic_DenoServerSide"
+        },
+        {
+          "id": "Topic_FrontendBackendIntegration",
+          "labelTr": "Ön yüz ve arka yüz entegrasyonu",
+          "labelEn": "Frontend-backend integration",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_HonoRouting",
+          "labelTr": "Hono ile yönlendirme",
+          "labelEn": "Routing with Hono",
+          "broader": "Topic_FrontendBackendIntegration"
+        },
+        {
+          "id": "Topic_TanStackQuery",
+          "labelTr": "TanStack Query ile veri çekme",
+          "labelEn": "Data fetching with TanStack Query",
+          "broader": "Topic_FrontendBackendIntegration"
+        },
+        {
+          "id": "Topic_JavaScriptAndTypeScript",
+          "labelTr": "JavaScript ve TypeScript",
+          "labelEn": "JavaScript and TypeScript",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_ModernJavaScript",
+          "labelTr": "Modern JavaScript",
+          "labelEn": "Modern JavaScript",
+          "broader": "Topic_JavaScriptAndTypeScript"
+        },
+        {
+          "id": "Topic_TypeScriptBasics",
+          "labelTr": "TypeScript temelleri",
+          "labelEn": "TypeScript basics",
+          "broader": "Topic_JavaScriptAndTypeScript"
+        },
+        {
+          "id": "Topic_ZodValidation",
+          "labelTr": "Zod ile çalışma zamanı doğrulama",
+          "labelEn": "Runtime validation with Zod",
+          "broader": "Topic_JavaScriptAndTypeScript"
+        },
+        {
+          "id": "Topic_React",
+          "labelTr": "React",
+          "labelEn": "React",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_ConditionalRenderingAndLists",
+          "labelTr": "Koşullu gösterim ve listeler",
+          "labelEn": "Conditional rendering and lists",
+          "broader": "Topic_React"
+        },
+        {
+          "id": "Topic_LocalDataPersistence",
+          "labelTr": "Yerel veri saklama",
+          "labelEn": "Local data persistence",
+          "broader": "Topic_React"
+        },
+        {
+          "id": "Topic_ReactComponentsStateAndProps",
+          "labelTr": "Bileşenler, durum ve özellikler",
+          "labelEn": "Components, state and props",
+          "broader": "Topic_React"
+        },
+        {
+          "id": "Topic_ReactStateManagement",
+          "labelTr": "Durum yönetimi (Context API, Zustand)",
+          "labelEn": "State management (Context API, Zustand)",
+          "broader": "Topic_React"
+        },
+        {
+          "id": "Topic_TailwindAndShadcnUi",
+          "labelTr": "Tailwind CSS ve shadcn/ui",
+          "labelEn": "Tailwind CSS and shadcn/ui",
+          "broader": "Topic_React"
+        },
+        {
+          "id": "Topic_WebFundamentals",
+          "labelTr": "Web temelleri",
+          "labelEn": "Web fundamentals",
+          "broader": "Course_SEN0415"
+        },
+        {
+          "id": "Topic_HtmlAndCss",
+          "labelTr": "HTML ve CSS",
+          "labelEn": "HTML and CSS",
+          "broader": "Topic_WebFundamentals"
+        },
+        {
+          "id": "Topic_HttpDnsAndOsi",
+          "labelTr": "HTTP, DNS ve OSI modeli",
+          "labelEn": "HTTP, DNS and the OSI model",
+          "broader": "Topic_WebFundamentals"
+        },
+        {
+          "id": "Topic_WebDevTooling",
+          "labelTr": "Geliştirme araçları (Vite, Biome)",
+          "labelEn": "Tooling (Vite, Biome)",
+          "broader": "Topic_WebFundamentals"
         }
       ]
     }

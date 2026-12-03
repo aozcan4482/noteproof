@@ -15,12 +15,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import { chainText, checkOnChain, checkTransaction, opReturnScript } from "../../web/js/chain.js";
+import { SIGNET_API_BASE, SIGNET_API_FALLBACK, SIGNET_EXPLORER_TX_URL } from "../../web/js/config.js";
 import { leafOf, merkleLevels } from "../../web/js/verify.js";
 
 const vectors = JSON.parse(readFileSync(new URL("../vectors/merkle_vectors.json", import.meta.url), "utf8"));
 const sampleProof = JSON.parse(readFileSync(new URL("../vectors/sample_proof.json", import.meta.url), "utf8"));
 const signetProof = { ...sampleProof, network: "signet" };
 const API = "https://signet.example/api";
+const FALLBACK = "https://yedek.example/api";
 
 /** Esplora GET /tx/{txid} yanıtı: kök OP_RETURN'de, işlem proof'taki blokta onaylı. */
 function esploraTx(proof, overrides = {}) {
@@ -93,6 +95,31 @@ test("bulunamayan işlem, bozuk yanıt ve ağ hatası", async () => {
     throw new TypeError("failed to fetch");
   };
   assert.equal((await checkOnChain(signetProof, { apiBase: API, fetchImpl: down })).status, "error");
+});
+
+test("K-008 adresleri: mempool.space signet API'si, blockstream.info yedeği, mempool.space gezgini", () => {
+  assert.equal(SIGNET_API_BASE, "https://mempool.space/signet/api");
+  assert.equal(SIGNET_API_FALLBACK, "https://blockstream.info/signet/api");
+  assert.equal(SIGNET_EXPLORER_TX_URL, "https://mempool.space/signet/tx/");
+});
+
+test("ilk API'ye ulaşılamazsa yedek API denenir", async () => {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    if (url.startsWith(API)) throw new TypeError("failed to fetch");
+    return new Response(JSON.stringify(esploraTx(signetProof)), { status: 200 });
+  };
+  const result = await checkOnChain(signetProof, { apiBase: API, fallbackBase: FALLBACK, fetchImpl });
+  assert.equal(result.status, "ok");
+  assert.deepEqual(calls, [`${API}/tx/${signetProof.txid}`, `${FALLBACK}/tx/${signetProof.txid}`]);
+});
+
+test("işlem bulunamadıysa (404) yedeğe gidilmez", async () => {
+  const fetchImpl = fakeFetch(404, {});
+  const result = await checkOnChain(signetProof, { apiBase: API, fallbackBase: FALLBACK, fetchImpl });
+  assert.equal(result.status, "not_found");
+  assert.equal(fetchImpl.calls.length, 1);
 });
 
 test("her zincir durumunun Türkçe bir metni var", () => {
