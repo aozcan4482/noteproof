@@ -77,6 +77,20 @@ def test_s3_ids_not_in_vocabulary_never_reach_the_output(vocab):
     assert all(vocab.is_topic(t) for t in s.topics)
 
 
+def test_at_most_two_topics_are_kept_in_the_model_order(vocab):
+    # ALY-6: istem v0 not başına 3-5 konu öneriyordu; en çok MAX_TOPICS konu kalır, ilk önerilenler.
+    many = ["Topic_FeeRate", "Topic_TransactionFees", "Topic_Transactions", "Topic_Blockchain"]
+    s = suggest(FEE_NOTE, vocab, FakeLLM(answer("Course_SEN0401", many, "Özet.")))
+    assert s.topics == ["Topic_FeeRate", "Topic_TransactionFees"]
+
+
+def test_s3_prompt_asks_for_the_main_topic_only(vocab):
+    llm = FakeLLM(answer())
+    suggest(FEE_NOTE, vocab, llm)
+    _, system = llm.calls[0]
+    assert "ANA konu" in system and "En fazla iki konu" in system
+
+
 def test_s3_unknown_course_gives_no_course_and_no_topics(vocab):
     # Model sözlükte olmayan bir ders döndürürse ders None, konu boş: yazar listeden kendisi seçer.
     for bad_course in ["Course_UYDURMA", "Topic_TransactionFees", None, 7]:
