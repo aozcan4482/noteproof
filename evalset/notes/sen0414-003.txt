@@ -1,0 +1,20 @@
+input(): Programı burada duraklatır. Kullanıcı ENTER tuşuna basana kadar alt satıra geçmez.
+time.time(): 1 Ocak 1970'ten itibaren geçen süreyi saniye cinsinden (ondalıklı sayı olarak) verir. İki time.time() ölçümünün farkı bize geçen süreyi verir.
+startTime vs. lastTime:
+startTime: Kronometrenin ilk başladığı an (hiç değişmez; toplam süreyi bulmak için kullanılır)
+lastTime: En son tur tıklandığı an her turda güncellenir; o turun süresini bulmak için kullanılır.
+lapNum = 1 İlk turun numarasını 1 olarak başlatır.
+
+try:: İçindeki kodda kullanıcı Ctrl + C ile çıkarsa programın çökmesini engellemek için güvenlik bloğu açar.
+while True:: Kullanıcı durdurana kadar turları saymaya devam eden sonsuz döngüdür.
+input(): Bir sonraki tura geçmek için kullanıcının ENTER basmasını bekler.
+lapTime = round(time.time() - lastTime, 2): Şu anki zaman ile bir önceki tur zamanı (lastTime) arasındaki farkı alır ve round(..., 2) ile virgülden sonra 2 basamağa yuvarlar.
+totalTime = round(time.time() - startTime, 2): Şu anki zaman ile en baştaki startTime arasındaki toplam süreyi bulup 2 basamağa yuvarlar.
+print('Lap #%s: %s (%s)' % (lapNum, totalTime, lapTime), end=''):
+%s yer tutucularına sırasıyla lapNum, totalTime ve lapTime değerlerini yerleştirir.
+end='' normalde print sonunda alt satıra geçmeyi engeller; ancak bir sonraki döngüde input() satırına basıldığında kullanıcı ENTER'a basacağı için çıktı yine alt alta görünür.
+lapNum += 1: Tur sayacını 1 artırır.
+lastTime = time.time(): Çok kritik satır! Bir sonraki turun başlangıç noktası artık şu andır; bu yüzden lastTime güncellenir.
+Ctrl + C ile Zarif Çıkış (except KeyboardInterrupt)
+Terminalde çalışan bir Python programında Ctrl + C basıldığında Python normalde KeyboardInterrupt adlı kırmızı bir hata mesajı fırlatır.
+except KeyboardInterrupt: bu hatayı yakalar ve kullanıcıya kirli bir hata mesajı yerine temiz bir \nDone. mesajı gösterir.

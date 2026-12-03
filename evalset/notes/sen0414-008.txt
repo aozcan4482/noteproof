@@ -1,0 +1,8 @@
+2. None Değeri ve Anahtar Kelime Argümanları
+None nedir? "Değer yokluğu"nu temsil eder ve kendi başına NoneType veri tipindedir (diğer dillerdeki null / nil karşılığı gibi düşünülebilir). Bir fonksiyonda return yoksa veya boş return yazılırsa Python otomatik olarak None döndürür. Örneğin print() ekrana yazar ama geri bir değer üretmez; bu yüzden spam = print('Hello!') dediğimizde spam aslında None olur.
+
+Konumsal vs. anahtar kelime (keyword) argümanları:
+
+Konumsal argümanlarda sıra önemlidir; mesela random.randint(1, 10) alt ve üst sınırı sırayla bekler, tersi (10, 1) hata verir.
+
+Anahtar kelime argümanlarında ise end='' veya sep=',' gibi isim belirterek değer veririz; bunlar genelde opsiyonel ayarlardır. print() içinde end satır sonunu, sep ise birden fazla argümanın arasına ne konacağını belirler.
