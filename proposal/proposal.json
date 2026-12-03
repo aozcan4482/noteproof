@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-03T14:56:45.219Z",
+ "saved": "2026-12-03T20:48:30.525Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2739,6 +2739,34 @@
     "ref": "",
     "prev": "96bb9b798c56735746bf594230f7ebb09dc99bb002d676fd2f4735233e4fb829",
     "hash": "9310e1d0198824c50050d70037932c9f6845509db0ae76d961787af52705fe17"
+   },
+   {
+    "seq": 145,
+    "ts": "2026-12-03T20:46:39.758Z",
+    "member": "Erdener Çimen",
+    "process": "P09",
+    "story": "",
+    "hours": 0.25,
+    "description": "On 3 Dec reviewed work-log PR 112: recomputed the hash chain and checked that entries 126-136 were only appended",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/112",
+    "kind": "work",
+    "ref": "",
+    "prev": "9310e1d0198824c50050d70037932c9f6845509db0ae76d961787af52705fe17",
+    "hash": "9568f98bf3df6fb03912320e0e56dc77ea840d93704861ef6b86c5849b31b5f5"
+   },
+   {
+    "seq": 146,
+    "ts": "2026-12-03T20:47:01.091Z",
+    "member": "Erdener Çimen",
+    "process": "P09",
+    "story": "",
+    "hours": 0.75,
+    "description": "On 3 Dec measured search and proof check in phone emulation with 27 notes and the real signet proof: all under 3 seconds",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/117",
+    "kind": "work",
+    "ref": "",
+    "prev": "9568f98bf3df6fb03912320e0e56dc77ea840d93704861ef6b86c5849b31b5f5",
+    "hash": "08b0080f137c76807e52aec1faf46072d8c49e939085e0fb70e4578ebfe3c89e"
    }
   ],
   "repoCheck": {
