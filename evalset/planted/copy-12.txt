@@ -1,0 +1,8 @@
+İşlem Girdileri
+
+Bir işlemdeki girdi denilen şey aslında sisteme şu iki cevabı veriyor: "Ben hangi eski parayı harcıyorum?" ve "Bunu harcamaya hakkım olduğunu nasıl kanıtlıyorum?"
+Eski çıktıyı göstermek aslında baya kolay, iki bilgi yetiyor:
+
+1. O çıktıyı oluşturan işlemin txid'i
+2. Hakkını kanıtlayan taraf ise kilidi açan veri. Eski tip işlemlerde bu veri scriptSig alanında, SegWit işlemlerinde ise witness diye ayrı bi bölümde duruyor; içinde de genelde senin imzanla açık anahtarın oluyor. Tutar Mevzusu:
+Girdinin içinde "şu kadar BTC harcıyorum" diye bir miktar yazmaz. Yani bir düğüm madenci ücretini hesaplayacaksa, harcanan eski çıktılarda ne kadar para olduğunu bilmek zorunda. RBF olayı -> "İşlem beklerse sonradan daha yüksek ücret verip bunu değiştirebilirim" diye işaret koyuyor. 2. Göreli zaman kilidi -> "Bu para ancak N blok geçtikten sonra harcanabilir" şartı koyuyor. Hangi UTXO'ların toplanıp girdi olarak seçileceğiyle sen tek tek uğraşmıyorsun, cüzdan hallediyor; buna da coin selection deniyor.
