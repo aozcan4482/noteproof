@@ -1,0 +1,6 @@
+Keys and Addresses
+Bitcoin uses private keys, public keys and addresses to control and receive money. The order is:
+
+Private Key → Public Key → Bitcoin Address
+
+The most important thing I learned is that the address and public key can be shared in the appropriate situations, but the private key must always stay secret. We should never share our private key with anyone. It is very important because it gives us control over our Bitcoin. We share our address with other people when we want to receive Bitcoin. Other people can use the public key to verify digital signatures, but they cannot easily calculate the private key from it. A private key is a secret number created randomly. A Bitcoin address is created using information from the public key, usually through a hashing process. A public key is created from the private key using elliptic curve mathematics.

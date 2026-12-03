@@ -14,7 +14,7 @@ Proposal'daki deliverable: **"Evaluation set of 60 notes with known topics and 2
 - [x] Hattın kendisi `tests/copywarn/` altında **sentetik** metinlerle test ediliyor
 - [ ] **60 gerçek not** — ekipten toplanıyor (aşağıdaki kurallar). 29 Kasım: 27/60 (`yazar-01`, `yazar-02`, `yazar-03`; SEN0401)
 - [x] Manifest denetimi: `tests/copywarn/test_manifest.py` (konu kimlikleri sözlükte mi, yazar takma ad mı, kişisel veri var mı)
-- [ ] `python -m evalset.plant` ile 20 planted copy üretilip commit'lenecek
+- [x] 20 planted copy (`python -m evalset.plant`, 27 nottan): 20/20 yakalandı, 0/27 yanlış alarm, eşik 0,60 — `docs/reports/copywarn.md`. Set 60 nota çıkınca yeniden üretilecek
 - [ ] Tagger değerlendirmesi (Aleyna ile)
 
 ## Not ekleme kuralları
