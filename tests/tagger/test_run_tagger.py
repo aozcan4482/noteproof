@@ -58,6 +58,30 @@ def test_reaching_the_target_passes(vocab):
     assert r.precision == 0.8 and r.passed
 
 
+def test_a_broader_topic_of_the_known_topic_counts_as_correct(vocab):
+    # Emine'nin kararı (#47, ALY-6): bilinen konu FeeRate iken önerilen üst konular da doğru sayılır.
+    notes = [note("n1", "Topic_FeeRate")]
+    r = run_tagger.evaluate(notes, vocab, FakeLLM(answer("Topic_FeeRate", "Topic_TransactionFees")))
+    assert (r.suggested, r.correct, r.precision) == (2, 2, 1.0)
+    assert (r.exact_correct, r.exact_precision) == (1, 0.5)  # tam eşleşme ayrıca raporlanır
+
+
+def test_a_narrower_or_sibling_topic_is_still_wrong(vocab):
+    # Alt konu (bilinen TransactionFees, önerilen FeeRate) ve kardeş konu (FeeBumping) doğru sayılmaz.
+    r = run_tagger.evaluate([note("n1", "Topic_TransactionFees")], vocab, FakeLLM(answer("Topic_FeeRate")))
+    assert r.correct == 0
+    r = run_tagger.evaluate([note("n1", "Topic_FeeRate")], vocab, FakeLLM(answer("Topic_FeeBumping")))
+    assert r.correct == 0
+
+
+def test_a_note_without_any_topic_counts_as_one_wrong(vocab):
+    # Emine'nin kararı (#47, ALY-6): konusuz not paydaya girer; yazar konuyu kendisi eklemek zorunda kalır.
+    notes = [note(f"n{i}", "Topic_FeeRate") for i in range(5)]
+    llm = FakeLLM(*[answer("Topic_FeeRate")] * 4, answer())
+    r = run_tagger.evaluate(notes, vocab, llm)
+    assert (r.suggested, r.correct, r.no_topic, r.precision) == (4, 4, ["n4"], 0.8)
+
+
 def test_ids_outside_the_vocabulary_are_filtered_before_counting(vocab):
     # Model sözlükte olmayan bir kimlik uydurursa suggest onu süzer; ölçüye yanlış öneri olarak girmez.
     r = run_tagger.evaluate([note("n1", "Topic_FeeRate")], vocab, FakeLLM(answer("Topic_FeeRate", "Topic_Uydurma")))

@@ -7,8 +7,12 @@
 # status:   stable
 """AI tagger'ı değerlendirme setiyle ölçer (objective O3, story S3).
 
-Ölçü: önerilen konulardan, manifest.csv'de o not için bilinen konular arasında olanların oranı
-(hedef >= %80). Ders önerisinin doğruluğu bilgi amaçlı raporlanır, sonucu değiştirmez.
+Ölçü (hedef >= %80): doğru önerilen konular / (önerilen konular + hiç konu önerilmeyen notlar).
+- Doğru: konu, manifest.csv'de o not için bilinen konulardan biri ya da onlardan birinin üst konusu
+  (ör. bilinen Topic_FeeRate iken Topic_TransactionFees). Yazar bunu düzeltmeden kabul eder.
+- Hiç konu önerilmeyen not bir yanlış sayılır: yazar konuyu kendisi eklemek zorunda kalır.
+Bu iki kural Quality Lead'in (Emine) kararıdır (#47 review, ALY-6). Kıyas için yalnızca tam eşleşmeyi
+sayan oran (exact_precision) da raporlanır. Ders önerisinin doğruluğu bilgi amaçlıdır, sonucu değiştirmez.
 
 Her not için suggest() çağrılır; dil modeline yalnızca not metni gider. Rapora ve ekrana not metni,
 model özeti ya da API anahtarı yazılmaz; yalnızca not kimlikleri, konu kimlikleri ve sayılar.
@@ -55,14 +59,16 @@ DEFAULT_DELAY = 2.5
 class Report:
     notes: int
     suggested: int  # önerilen konu sayısı (bütün notlarda)
-    correct: int  # bunlardan manifest'te bilinen konular arasında olanlar
-    precision: float
+    correct: int  # bunlardan bilinen konu ya da bilinen konunun üst konusu olanlar
+    precision: float  # correct / (suggested + len(no_topic)); geçti/kaldı kararı buna göre
     target: float
     passed: bool
     course_correct: int  # dersi doğru önerilen not sayısı (bilgi amaçlı)
     no_topic: list[str] = field(default_factory=list)  # hiç konu önerilmeyen notlar
     errors: list[dict] = field(default_factory=list)  # öneri alınamayan notlar
     per_note: list[dict] = field(default_factory=list)
+    exact_correct: int = 0  # yalnızca tam eşleşenler (bilgi amaçlı)
+    exact_precision: float = 0.0  # exact_correct / (suggested + len(no_topic))
 
 
 def evaluate(
@@ -75,7 +81,7 @@ def evaluate(
     sleep: Callable[[float], None] = time.sleep,
 ) -> Report:
     """Her not için öneriyi üretir ve manifest'teki bilinen konularla karşılaştırır."""
-    suggested = correct = course_correct = 0
+    suggested = correct = exact = course_correct = 0
     no_topic: list[str] = []
     errors: list[dict] = []
     per_note: list[dict] = []
@@ -91,9 +97,11 @@ def evaluate(
             continue
 
         known = set(note.topics)
-        hits = [t for t in s.topics if t in known]
+        accepted = known | {b for t in known for b in _broader_chain(t, vocabulary)}
+        hits = [t for t in s.topics if t in accepted]
         suggested += len(s.topics)
         correct += len(hits)
+        exact += sum(t in known for t in s.topics)
         course_correct += s.course == note.course
         if not s.topics:
             no_topic.append(note.id)
@@ -107,10 +115,24 @@ def evaluate(
             }
         )
 
-    precision = correct / suggested if suggested else 0.0
+    denominator = suggested + len(no_topic)
+    precision = correct / denominator if denominator else 0.0
+    exact_precision = exact / denominator if denominator else 0.0
     passed = bool(suggested) and not errors and precision >= target
     return Report(len(notes), suggested, correct, round(precision, 4), target, passed, course_correct,
-                  no_topic, errors, per_note)
+                  no_topic, errors, per_note, exact, round(exact_precision, 4))
+
+
+def _broader_chain(topic_id: str, vocabulary: Vocabulary) -> list[str]:
+    """Konunun bütün üst konuları (ders hariç). Sözlükte olmayan kimlik için boş liste."""
+    chain: list[str] = []
+    if not vocabulary.is_topic(topic_id):
+        return chain
+    broader = vocabulary.get(topic_id).broader
+    while broader is not None and vocabulary.is_topic(broader) and broader not in chain:
+        chain.append(broader)
+        broader = vocabulary.get(broader).broader
+    return chain
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -147,8 +169,11 @@ def main(argv: list[str] | None = None) -> int:
 
 def _print(r: Report) -> None:
     verdict = "GEÇTİ" if r.passed else "KALDI"
-    print(f"Tagger ölçümü (O3): {r.correct}/{r.suggested} önerilen konu doğru = %{r.precision * 100:.1f} "
+    denominator = r.suggested + len(r.no_topic)
+    print(f"Tagger ölçümü (O3): {r.correct}/{denominator} doğru = %{r.precision * 100:.1f} "
           f"(hedef %{r.target * 100:.0f}) -> {verdict}")
+    print(f"Yalnızca tam eşleşme: {r.exact_correct}/{denominator} = %{r.exact_precision * 100:.1f} "
+          f"· payda: {r.suggested} önerilen konu + {len(r.no_topic)} konusuz not")
     print(f"Not: {r.notes} · ders doğru: {r.course_correct} · konu önerilmeyen: {len(r.no_topic)} "
           f"· hata: {len(r.errors)}")
     for row in r.per_note:
