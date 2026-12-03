@@ -53,32 +53,32 @@ Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaral�
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-30 | P10 | - | 0.5 | Merged the pilot, handover and accessibility pull requests after the up-to-date branch rule was turned off | https://github.com/aozcan4482/noteproof/pull/70 | hayır |
-| 2026-11-30 | P10 | S5 | 1 | Reviewed the note endpoints, found the note card and search disagreeing on proof status and merged them after the fix | https://github.com/aozcan4482/noteproof/pull/80 | hayır |
-| 2026-11-30 | P10 | S7 | 1 | Reviewed the proof sync with the real signet proofs of the first anchor and merged it | https://github.com/aozcan4482/noteproof/pull/81 | hayır |
-| 2026-11-30 | P12 | S2 | 2.5 | Scheduled the daily timestamp job and tried the node down, empty wallet and stuck transaction cases on signet and regtest | https://github.com/aozcan4482/noteproof/pull/83 | hayır |
-| 2026-11-30 | P10 | - | 0.5 | Tagged release v0.3.0 for the integration phase and wrote its short release note | https://github.com/aozcan4482/noteproof/releases/tag/v0.3.0 | hayır |
+| 2026-11-30 | P10 | - | 0.5 | Merged the pilot, handover and accessibility pull requests after the up-to-date branch rule was turned off | https://github.com/aozcan4482/noteproof/pull/70 | evet (126) |
+| 2026-11-30 | P10 | S5 | 1 | Reviewed the note endpoints, found the note card and search disagreeing on proof status and merged them after the fix | https://github.com/aozcan4482/noteproof/pull/80 | evet (127) |
+| 2026-11-30 | P10 | S7 | 1 | Reviewed the proof sync with the real signet proofs of the first anchor and merged it | https://github.com/aozcan4482/noteproof/pull/81 | evet (128) |
+| 2026-11-30 | P12 | S2 | 2.5 | Scheduled the daily timestamp job and tried the node down, empty wallet and stuck transaction cases on signet and regtest | https://github.com/aozcan4482/noteproof/pull/83 | evet (129) |
+| 2026-11-30 | P10 | - | 0.5 | Tagged release v0.3.0 for the integration phase and wrote its short release note | https://github.com/aozcan4482/noteproof/releases/tag/v0.3.0 | evet (130) |
 
 ### 1 Aralık
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-01 | P10 | - | 1 | Reviewed and merged five pull requests: the evaluation notes, the README and user guide, the K-008 rule update and the register API pages | https://github.com/aozcan4482/noteproof/pull/104 | hayır |
-| 2026-12-01 | P10 | S3 | 0.5 | Limited the tagger measurement job in CI to changes in tagger, evalset or ontology | https://github.com/aozcan4482/noteproof/pull/101 | hayır |
-| 2026-12-01 | P12 | S2 | 0.5 | Checked the first two acceptance nights of the daily job and recorded their signet transactions | https://github.com/aozcan4482/noteproof/pull/83 | hayır |
+| 2026-12-01 | P10 | - | 1 | Reviewed and merged five pull requests: the evaluation notes, the README and user guide, the K-008 rule update and the register API pages | https://github.com/aozcan4482/noteproof/pull/104 | evet (131) |
+| 2026-12-01 | P10 | S3 | 0.5 | Limited the tagger measurement job in CI to changes in tagger, evalset or ontology | https://github.com/aozcan4482/noteproof/pull/101 | evet (132) |
+| 2026-12-01 | P12 | S2 | 0.5 | Checked the first two acceptance nights of the daily job and recorded their signet transactions | https://github.com/aozcan4482/noteproof/pull/83 | evet (133) |
 
 ### 2 Aralık
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-02 | P10 | S7 | 1 | Reviewed the signet chain check and the dry-run fixes on the search, upload and proof pages and merged them | https://github.com/aozcan4482/noteproof/pull/108 | hayır |
+| 2026-12-02 | P10 | S7 | 1 | Reviewed the signet chain check and the dry-run fixes on the search, upload and proof pages and merged them | https://github.com/aozcan4482/noteproof/pull/108 | evet (134) |
 
 ### 3 Aralık
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-03 | P12 | S2 | 1 | Found from the power log why the third night did not run and added the lid and power rule to the operations guide | https://github.com/aozcan4482/noteproof/pull/83 | hayır |
-| 2026-12-03 | P10 | - | 0.5 | Checked the open pull request queue and deleted eighteen merged branches without touching open pull requests | - | hayır |
+| 2026-12-03 | P12 | S2 | 1 | Found from the power log why the third night did not run and added the lid and power rule to the operations guide | https://github.com/aozcan4482/noteproof/pull/83 | evet (135) |
+| 2026-12-03 | P10 | - | 0.5 | Checked the open pull request queue and deleted eighteen merged branches without touching open pull requests | - | evet (136) |
 
 ## `anchor/` dosya rehberi
 
