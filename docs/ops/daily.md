@@ -1,6 +1,6 @@
 # Günlük timestamp: zamanlama ve işletim kılavuzu
 
-Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: sürüyor (3 günlük kendiliğinden çalışma bekleniyor)
+Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: incelemede (2 gece kendiliğinden çalıştı, 1 gece Mac uykusu yüzünden kaçtı; bölüm 5)
 
 Bu belge, her gün 23:00'te kuyruktaki notları signet'e yazan günlük işin nasıl zamanlandığını ve bir şey ters
 gittiğinde ne yapılacağını anlatır. Node kurulumu ve cüzdan: `docs/ops/signet.md`. Signet kullanılamazsa yedek
@@ -56,7 +56,9 @@ Proof dosyaları önce geçici adla yazılıp tek adımda yerine konur; kayıt s
    sudo pmset repeat wakeorpoweron MTWRFSU 22:55:00
    ```
 
-   Kontrol: `pmset -g sched`. Dizüstü bilgisayar fişe takılı kalmalı. Linux'ta bilgisayar açık kalır.
+   Kontrol: `pmset -g sched`. Dizüstü bilgisayar **fişe takılı ve kapağı açık** kalmalı: pilde ve kapak kapalıyken
+   macOS 22:55'te yalnızca birkaç saniye uyanıp yeniden uyur ve 23:00'teki iş kaçar (2 Aralık gecesi böyle oldu).
+   Linux'ta bilgisayar açık kalır.
 
 Günlük dosyası: macOS'te `~/Library/Logs/noteproof/daily.log`, Linux'ta `~/.local/state/noteproof/daily.log`.
 Günlüğe not içeriği değil yalnızca hash ve txid yazılır (03 bölüm 9).
@@ -93,7 +95,7 @@ Her durum bir kez denendi; "Denendi" sütunu nerede ve nasıl olduğunu söyler.
 | Node açılmıyor ya da yetişmiyor | `HATA: bitcoind başlatılamadı` ya da `node 1200 saniyede güncellenmedi` | Elle: `bitcoind -signet -daemon`, sonra `bitcoin-cli -signet getblockchaininfo` ile `blocks` = `headers` olana kadar bekle, sonra betiği elle çalıştır (aşağıda) | Kısmen: güncellik denetimi 30 Kas'ta signet'te çalıştı; 20 dakikalık zaman aşımı denenmedi |
 | Bakiye bitti | `Bitcoin node hatası: RPC hata -4: The total exceeds your balance …` ve `Cüzdanda yeterli signet coin yok` | Faucet'ten coin al (`docs/ops/signet.md` bölüm 4, cüzdan adresi orada). Coin onaylanınca betiği elle çalıştır: yarıda kalan batch kaldığı yerden devam eder, notlar kaybolmaz | 30 Kas, regtest: boş cüzdanla iş durdu, batch `built` kaldı; coin gelince yeniden çalıştırma aynı batch'i bitirdi |
 | İşlem takıldı (6 blok onay yok) | İş bekler; 6 blok sonra kendiliğinden `bumpfee` yapar ve yeni txid'yi bekler | Hiçbir şey. İş bu sırada kesildiyse (bilgisayar kapandı) bir sonraki çalışma eski ve yeni txid'lerin ikisini de izleyerek devam eder | 30 Kas, regtest: ilk işlem madencide bekletildi, 6 blok sonra ücret artırıldı, yeni işlem onaylandı (batch'te 2 txid) |
-| Bilgisayar 23:00'te kapalı ya da uykudaydı | O gece için hiç satır yok | Ertesi sabah betiği elle çalıştır; kuyruk durur, hiçbir not kaybolmaz | 30 Kas, signet: betik elle çalıştırıldı |
+| Bilgisayar 23:00'te kapalı ya da uykudaydı | O gece için hiç satır yok | Ertesi sabah betiği elle çalıştır ya da ertesi geceyi bekle; kuyruk durur, hiçbir not kaybolmaz | 30 Kas, signet: betik elle çalıştırıldı. 2 Ara, signet: gerçekten oldu (Mac pilde, kapak kapalı, 22:55'te 8 sn uyandı); not kuyrukta kaldı |
 | İki çalışma üst üste | `Başka bir günlük iş hâlâ çalışıyor … atlandı` (çıkış 3) | Hiçbir şey: ilk çalışma işi bitirir | 30 Kas: canlı bir kilitle ikinci çalışma 3 ile çıktı; ölü süreçten kalan kilit kendiliğinden temizlendi |
 | Ücret tahmini yok | `Fee estimation failed. Fallbackfee is disabled.` | `bitcoin.conf` `[signet]` bölümüne `fallbackfee=0.00002`, node'u yeniden başlat (`docs/ops/signet.md` bölüm 6) | 29 Kas, signet (BRK-5) |
 
@@ -123,6 +125,10 @@ Gece cron'un çalıştırdığı işin txid'si sabah günlükten bu tabloya yaz�
 | --- | --- | --- | --- | --- |
 | 30 Kas | 1 | `c769854c84390a5b165fc5fb88cf06a3cdde5be53f7b35d7dc21951f5bf0e440` | 333167 | yok |
 | 1 Ara | 1 | `51bd9c28ac199294264a7d415b85961681ef79ef8ac2ec58a2399d02bf445c03` | 333308 | yok |
-| 2 Ara | | | | |
+| 2 Ara | 1 (kuyrukta kaldı) | — | — | çalışmadı: Mac pilde ve kapağı kapalıydı; 22:55'teki uyanma 8 saniye sürdü, 23:00'te Mac uykudaydı (`pmset -g log`). Kod çalışmadı, hata vermedi |
 
 Kabul ölçütü: üç gece de "Elle müdahale" sütunu "yok" ve her txid onaylı.
+
+Sonuç (3 Ara): iki gece (30 Kas, 1 Ara) elle müdahale olmadan geçti, ikisinin işlemi de onaylı ve proof'ları
+internetsiz doğrulandı. Üçüncü gece kodla ilgisi olmayan bir nedenle (bilgisayar uykudaydı) kaçtı; ölçüt tam olarak
+tutmuyor. Kabul kararı inceleyicide (#83). Kaçan not ertesi gece kuyruktan işlenir.

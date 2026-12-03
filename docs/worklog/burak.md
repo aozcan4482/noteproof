@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-30)
+## Durum (2026-12-03)
 
-Kural seti: 3.2
-Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67)
-PR'da: BRK-7 (#83, Draft; 3. geceden sonra incelemeye açılır)
-Sürüyor: BRK-7 — günlük işin zamanlanması ve işletim kılavuzu (branch: `feature/S2-daily-schedule`); kod, betik ve kılavuz hazır, `(done)` için art arda 3 gece kendiliğinden timestamp gerekiyor (30 Kas, 1 ve 2 Ara; `docs/ops/daily.md` bölüm 5)
-Beklediklerim: Erdener — K-008'i (mempool.space signet API'si) `web/js/config.js`'e yazıp kapatması (BRK-6 bunu bekliyor) · Arda — `v0.3.0` kararı (BRK-9)
-Sıradaki adım: Her sabah `~/Library/Logs/noteproof/daily.log`'dan txid'yi `docs/ops/daily.md` bölüm 5'e yaz; 3. geceden sonra BRK-7 `(done)`. Ardından BRK-8 (`anchor.report`, 4 Ara)
+Kural seti: 3.3
+Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · `v0.3.0` (BRK-9 part)
+PR'da: BRK-7 (#83, incelemede: 30 Kas ve 1 Ara kendiliğinden geçti, 2 Ara Mac uykusu yüzünden kaçtı; 2 geceyle kabul kararı Arda'da) · CI: tagger ölçümü yalnızca tagger/evalset/ontology değişince (#101)
+Sürüyor: —
+Beklediklerim: Arda — #83 ve #101 incelemesi
+Sıradaki adım: BRK-8 (`anchor.report`, 4 Ara) · `v0.9.0` (4 Ara) · Pilot boyunca (5–9 Ara) Mac akşamları fişte ve kapağı açık
 Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
