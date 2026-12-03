@@ -16,6 +16,8 @@ onaylanmaz, böylece fee bump yolu test edilir.
 import hashlib
 import json
 
+from anchor.rpc import RpcError
+
 
 class FakeRPC:
     def __init__(self, chain="regtest", confirm_after=1, stuck_first=False):
@@ -92,7 +94,8 @@ class FakeRPC:
     def _getrawtransaction(self, txid, verbose, blockhash=None):
         tx = self.txs[txid]
         if tx["block"] is None or blockhash != self._block_hash(tx["block"]):
-            raise KeyError("No such transaction found in the provided block")
+            # Gerçek Bitcoin Core'un bu durumda verdiği hata (-5 RPC_INVALID_ADDRESS_OR_KEY)
+            raise RpcError(-5, "No such transaction found in the provided block")
         decoded = self._decoderawtransaction(tx["hex"])
         decoded.update(in_active_chain=True, confirmations=self.height - tx["block"] + 1)
         return decoded
