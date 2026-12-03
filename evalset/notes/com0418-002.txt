@@ -1,0 +1,42 @@
+Spatial Filtering
+
+Neighbourhood processing: Point processing'den farklı olarak pixel'in çevresindeki değerler de hesaba katılır.
+
+Kernel (mask): Görüntü üzerinde gezdirilen küçük matris. Genellikle 3x3 veya 5x5 kullanılır.
+
+Linear filtering
+1) Kernel'i ilgili pixel'in üzerine yerleştir.
+2) Karşılıklı değerleri çarp.
+3) Çarpımları topla, output pixel bulunur.
+
+Average filter (3x3): Kernel'in bütün değerleri 1/9.
+Ör/ Input patch
+10 20 30
+40 50 60
+70 80 90
+Output = 450/9 = 50
+
+Correlation -> Kernel döndürülmeden uygulanır.
+Convolution -> Kernel 180 derece döndürülür.
+Kernel simetrik ise ikisinin sonucu aynıdır. cv2.filter2D aslında correlation yapar.
+
+Border handling:
+Valid: Kernel'in tamamen image içinde kaldığı yerler hesaplanır.
+Same: Output size = Input size (padding gerekir).
+Full: Kısmi çakışmalar da hesaba katılır.
+
+Ör/ 5x5 image + 3x3 kernel
+Valid -> (5-3+1) = 3x3
+Same -> 5x5
+Full -> (5+3-1) = 7x7
+
+Zero padding: Matrisin etrafına 0 eklenir. Kenarlarda yapay koyu bölgeler oluşabilir.
+
+Low pass filter: Ani intensity değişimlerini azaltır. Smoothing, noise reduction.
+Gaussian filter: Merkeze yakın piksellerin ağırlığı daha fazladır.
+High pass filter: Kenar ve detayları belirginleştirir.
+
+Median filter: Değerler küçükten büyüğe sıralanır ve ortadaki değer alınır. Linear filter değildir. Salt and pepper noise için mean filter'dan daha uygun.
+
+cv2.blur(img, (3,3)) -> Average
+cv2.medianBlur(img, 3) -> Median filtering

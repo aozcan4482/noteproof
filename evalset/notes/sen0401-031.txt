@@ -1,0 +1,18 @@
+WIF (Wallet information format): private key'in cüzdanlara aktarılması için veya içe alınması için kullanılan gösterim biçimi.
+
+Checksum veri aktarımı sırasında oluşabilecek yazım hatalarını tespit eder.
+
+P2PKH (Pay to public key hash) => Public key -> Sha-256 -> RIPEMD-160 -> Version + checksum -> Bitcoin adress
+
+Bitcoin addressleri üzerinden yapılan işlemler blockchain üzerinden takip edilebilir. Aynı adresi tekrar kullanmak farklı ödemelerin aynı adresle ilişkilendirilmesine neden olur. Use a fresh address each payment.
+
+Chapter 4: Private key: 256 bitlik bir sayı, rastgele üretilir.
+1 <= k < n -> Eliptic curve multiplication K = k.G secp256k1 -> Public key (K)
+Public point on the elliptic curve
+
+Private -> Public key hesaplamak kolay fakat tersi imkansız.
+
+Private key yalnızca gizli tutulmak için değil aynı zamanda transactionları imzalamak için kullanılır.
+
+Signing -> Private key + message
+Verification -> Public key + message + signature

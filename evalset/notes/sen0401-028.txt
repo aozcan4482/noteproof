@@ -1,0 +1,22 @@
+What is Bitcoin?
+
+Bitcoin is decentralized, peer-to-peer electronic cash system.
+* merkezi bir otoriteye ihtiyaç duymayan sistem.
+centralized: Alice -> Bank -> Bob    decentralized
+
+Peer-to-peer (P2P): Kullanıcılar ve düğümler merkezi bir otoriteye ihtiyaç duymaz.
+
+Decentralization: Tek bir kurum bütün ağı kontrol etmez.
+Consensus: Düğümler, hangi işlemlerin ve blokların geçerli olduğunu ortak kurallarla belirler.
+
+Double-Spending Problemi: temel problemlerden.
+Alice 1 coin -> Bob (geçerli), Carol (geçersiz)
+Same coin cannot spend twice
+Çözüm: shared ledger + Consensus + Proof of work.
+
+Private key: Harcama yetkisi sağlayan gizli anahtar
+Public key: Private key'den türetilen açık anahtar
+Digital signature: Gizli anahtarı açıklamadan yetkiyi kanıtlar.
+Non-custodial wallet: Private key kullanıcısının kontrolündedir.
+Custodial wallet: Private key bir hizmet sağlayıcıdadır.
+Recovery code: Cüzdan anahtarlarını kurtarmaya yarar.
