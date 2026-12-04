@@ -1,6 +1,6 @@
 # Günlük timestamp: zamanlama ve işletim kılavuzu
 
-Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: incelemede (2 gece kendiliğinden çalıştı, 1 gece Mac uykusu yüzünden kaçtı; bölüm 5)
+Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: kabul sürüyor (2 gece kendiliğinden çalıştı, 2 gece Mac uykusu yüzünden kaçtı; 4 Ara'da cron'dan launchd'ye geçildi; bölüm 5)
 
 Bu belge, her gün 23:00'te kuyruktaki notları signet'e yazan günlük işin nasıl zamanlandığını ve bir şey ters
 gittiğinde ne yapılacağını anlatır. Node kurulumu ve cüzdan: `docs/ops/signet.md`. Signet kullanılamazsa yedek
@@ -10,7 +10,8 @@ demo: `docs/ops/demo-regtest.md`.
 
 ## 1. Her gece ne olur
 
-cron her gün 23:00'te (bilgisayarın yerel saati, Türkiye: UTC+3) `docs/ops/noteproof-daily.sh` betiğini çalıştırır:
+Zamanlayıcı her gün 23:00'te (bilgisayarın yerel saati, Türkiye: UTC+3) `docs/ops/noteproof-daily.sh` betiğini
+çalıştırır. macOS'te zamanlayıcı launchd'dir: Mac 23:00'te uykudaysa iş, Mac uyandığında bir kez çalışır. Linux'ta cron'dur.
 
 1. RPC bilgilerini yükler: repo kökünde `.env` varsa oradan (02 bölüm 8), yoksa `bitcoin.conf`'un `[signet]`
    bölümünden. Şifre ekrana ve günlüğe yazılmaz.
@@ -42,23 +43,38 @@ Proof dosyaları önce geçici adla yazılıp tek adımda yerine konur; kayıt s
    tail -20 ~/Library/Logs/noteproof/daily.log
    ```
 
-3. cron'a ekle: `crontab -e`, açılan dosyaya şu satır (repo yolu kendi bilgisayarındaki):
+3. **macOS:** zamanlayıcıyı kur (şifre istemez):
 
    ```
-   0 23 * * * /bin/bash /Users/<kullanıcı>/code/noteproof/docs/ops/noteproof-daily.sh
+   bash docs/ops/install-daily-macos.sh
    ```
 
-   Kontrol: `crontab -l` bu satırı gösterir.
-4. **Bilgisayar 23:00'te uyanık olmalı.** cron uyuyan bilgisayarda çalışmaz ve kaçan işi sonradan da çalıştırmaz.
-   macOS'te her gün 22:55'te uyanma (şifre ister, bir kez yapılır):
+   Betik `~/Library/LaunchAgents/noteproof.daily.plist` dosyasını yazar, launchd'ye yükler ve varsa eski cron
+   satırını kaldırır. Kontrol: `launchctl print gui/$(id -u)/noteproof.daily | grep -E 'state|runs|last exit'`.
+   İşi hemen bir kez çalıştırmak için: `launchctl kickstart gui/$(id -u)/noteproof.daily`.
+   Kaldırmak için: `bash docs/ops/install-daily-macos.sh --uninstall`.
+
+   **Neden cron değil:** cron, bilgisayar 23:00'te uykudaysa o geceki işi hiç çalıştırmaz ve sonradan da çalıştırmaz.
+   2 ve 3 Aralık gecelerinde Mac pilde ve uykudaydı, iki gece de iş kaçtı ve not kuyrukta bekledi. launchd'nin takvimli
+   işi ise uyku yüzünden kaçırılırsa Mac uyandığında çalışır. İş `caffeinate -i` ile başlar: sürerken Mac boşta
+   kaldığı için uyumaz.
+
+   **Linux:** `crontab -e`, açılan dosyaya şu satır (repo yolu kendi bilgisayarındaki); kontrol: `crontab -l`.
+
+   ```
+   0 23 * * * /bin/bash /home/<kullanıcı>/code/noteproof/docs/ops/noteproof-daily.sh
+   ```
+
+4. **Bilgisayar 23:00'te uyanık olsun.** launchd kaçan işi sonradan çalıştırır, ama o zaman notlar sabaha kalır ve
+   O1'in 24 saat sınırına yaklaşır. macOS'te her gün 22:55'te uyanma (şifre ister, bir kez yapılır):
 
    ```
    sudo pmset repeat wakeorpoweron MTWRFSU 22:55:00
    ```
 
    Kontrol: `pmset -g sched`. Dizüstü bilgisayar **fişe takılı ve kapağı açık** kalmalı: pilde ve kapak kapalıyken
-   macOS 22:55'te yalnızca birkaç saniye uyanıp yeniden uyur ve 23:00'teki iş kaçar (2 Aralık gecesi böyle oldu).
-   Linux'ta bilgisayar açık kalır.
+   macOS 22:55'te yalnızca birkaç saniye uyanıp yeniden uyur (2 ve 3 Aralık gecelerinde böyle oldu). Pilot boyunca
+   (5–9 Ara) Mac akşamları fişte ve kapağı açık kalır. Linux'ta bilgisayar açık kalır.
 
 Günlük dosyası: macOS'te `~/Library/Logs/noteproof/daily.log`, Linux'ta `~/.local/state/noteproof/daily.log`.
 Günlüğe not içeriği değil yalnızca hash ve txid yazılır (03 bölüm 9).
@@ -95,7 +111,7 @@ Her durum bir kez denendi; "Denendi" sütunu nerede ve nasıl olduğunu söyler.
 | Node açılmıyor ya da yetişmiyor | `HATA: bitcoind başlatılamadı` ya da `node 1200 saniyede güncellenmedi` | Elle: `bitcoind -signet -daemon`, sonra `bitcoin-cli -signet getblockchaininfo` ile `blocks` = `headers` olana kadar bekle, sonra betiği elle çalıştır (aşağıda) | Kısmen: güncellik denetimi 30 Kas'ta signet'te çalıştı; 20 dakikalık zaman aşımı denenmedi |
 | Bakiye bitti | `Bitcoin node hatası: RPC hata -4: The total exceeds your balance …` ve `Cüzdanda yeterli signet coin yok` | Faucet'ten coin al (`docs/ops/signet.md` bölüm 4, cüzdan adresi orada). Coin onaylanınca betiği elle çalıştır: yarıda kalan batch kaldığı yerden devam eder, notlar kaybolmaz | 30 Kas, regtest: boş cüzdanla iş durdu, batch `built` kaldı; coin gelince yeniden çalıştırma aynı batch'i bitirdi |
 | İşlem takıldı (6 blok onay yok) | İş bekler; 6 blok sonra kendiliğinden `bumpfee` yapar ve yeni txid'yi bekler | Hiçbir şey. İş bu sırada kesildiyse (bilgisayar kapandı) bir sonraki çalışma eski ve yeni txid'lerin ikisini de izleyerek devam eder | 30 Kas, regtest: ilk işlem madencide bekletildi, 6 blok sonra ücret artırıldı, yeni işlem onaylandı (batch'te 2 txid) |
-| Bilgisayar 23:00'te kapalı ya da uykudaydı | O gece için hiç satır yok | Ertesi sabah betiği elle çalıştır ya da ertesi geceyi bekle; kuyruk durur, hiçbir not kaybolmaz | 30 Kas, signet: betik elle çalıştırıldı. 2 Ara, signet: gerçekten oldu (Mac pilde, kapak kapalı, 22:55'te 8 sn uyandı); not kuyrukta kaldı |
+| Bilgisayar 23:00'te kapalı ya da uykudaydı | macOS (launchd): o gece satır yok, Mac uyandığında `=== Günlük iş başladı` satırı gelir. Linux (cron): o gece için hiç satır yok | macOS: hiçbir şey, iş uyanınca çalışır; sabah günlükte o satırı kontrol et. Linux: betiği elle çalıştır. Kuyruk durur, hiçbir not kaybolmaz | 2 ve 3 Ara, signet: cron ile gerçekten oldu (Mac pilde, kapak kapalı, 22:55'te birkaç saniye uyandı), iki gece de iş kaçtı. launchd'nin uyanınca çalıştırması henüz gerçek bir uykuda denenmedi |
 | İki çalışma üst üste | `Başka bir günlük iş hâlâ çalışıyor … atlandı` (çıkış 3) | Hiçbir şey: ilk çalışma işi bitirir | 30 Kas: canlı bir kilitle ikinci çalışma 3 ile çıktı; ölü süreçten kalan kilit kendiliğinden temizlendi |
 | Ücret tahmini yok | `Fee estimation failed. Fallbackfee is disabled.` | `bitcoin.conf` `[signet]` bölümüne `fallbackfee=0.00002`, node'u yeniden başlat (`docs/ops/signet.md` bölüm 6) | 29 Kas, signet (BRK-5) |
 
@@ -119,16 +135,21 @@ Bir proof'un sonradan doğrulanması: `docs/ops/signet.md` bölüm 6, adım 4.
 
 Her gün 23:00'ten önce kuyrukta en az bir not olmalı. Pilot başlayana kadar not, kayıt sunucusundan
 (`python -m uvicorn register.app:app --port 8000`, yükleme sayfası) sentetik bir test notu yüklenerek eklenir.
-Gece cron'un çalıştırdığı işin txid'si sabah günlükten bu tabloya yazılır.
+Gece zamanlayıcının çalıştırdığı işin txid'si sabah günlükten bu tabloya yazılır.
 
 | Gece | Not sayısı | txid | Blok | Elle müdahale |
 | --- | --- | --- | --- | --- |
 | 30 Kas | 1 | `c769854c84390a5b165fc5fb88cf06a3cdde5be53f7b35d7dc21951f5bf0e440` | 333167 | yok |
 | 1 Ara | 1 | `51bd9c28ac199294264a7d415b85961681ef79ef8ac2ec58a2399d02bf445c03` | 333308 | yok |
 | 2 Ara | 1 (kuyrukta kaldı) | — | — | çalışmadı: Mac pilde ve kapağı kapalıydı; 22:55'teki uyanma 8 saniye sürdü, 23:00'te Mac uykudaydı (`pmset -g log`). Kod çalışmadı, hata vermedi |
+| 3 Ara | 1 (kuyrukta kaldı) | — | — | çalışmadı: aynı neden (Mac pilde, %66, uykuda; cron kaçan işi çalıştırmadı) |
 
 Kabul ölçütü: üç gece de "Elle müdahale" sütunu "yok" ve her txid onaylı.
 
-Sonuç (3 Ara): iki gece (30 Kas, 1 Ara) elle müdahale olmadan geçti, ikisinin işlemi de onaylı ve proof'ları
-internetsiz doğrulandı. Üçüncü gece kodla ilgisi olmayan bir nedenle (bilgisayar uykudaydı) kaçtı; ölçüt tam olarak
-tutmuyor. Kabul kararı inceleyicide (#83). Kaçan not ertesi gece kuyruktan işlenir.
+Sonuç (4 Ara): iki gece (30 Kas, 1 Ara) elle müdahale olmadan geçti, ikisinin işlemi de onaylı ve proof'ları
+internetsiz doğrulandı. Sonraki iki gece (2 ve 3 Ara) bilgisayar uykudaydı ve cron işi çalıştırmadı; ölçüt tutmuyor.
+4 Ara'da zamanlayıcı launchd'ye taşındı (bölüm 2) ve kuyrukta bekleyen not launchd'nin elle tetiklenmesiyle zincire
+yazıldı. Kabul, launchd ile art arda 3 gecenin yeniden geçmesiyle verilir; geceler aşağıya eklenir.
+
+| Gece (launchd) | Not sayısı | txid | Blok | Elle müdahale |
+| --- | --- | --- | --- | --- |
