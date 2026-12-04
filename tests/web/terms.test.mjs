@@ -54,3 +54,9 @@ test("kanıtın sınırı sonucun hemen altında yazar (issue #90)", () => {
   assert.ok(verdict < limit && limit < facts);
   assert.match(html, /Notu ilk kimin yazdığını göstermez/);
 });
+
+test("kanıt sayfasında başlık düzeyleri birer birer artar (erişilebilirlik)", () => {
+  const html = page("proof.html");
+  const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+  for (let i = 1; i < levels.length; i++) assert.ok(levels[i] - levels[i - 1] <= 1, `h${levels[i - 1]} → h${levels[i]}`);
+});
