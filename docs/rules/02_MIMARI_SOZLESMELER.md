@@ -1,6 +1,6 @@
 # 02 — Mimari ve sabit sözleşmeler
 
-Kural seti sürüm 3.3 · 2026-12-02
+Kural seti sürüm 3.4 · 2026-12-04
 
 Bu dosyanın tek amacı: **hangi kodun nerede duracağını, kimin olduğunu ve modüllerin birbirine hangi
 sabit arayüzlerle bağlandığını** tanımlamak. Yedi ayrı araçla yazılan kodun birleşince çalışması bu
@@ -275,8 +275,19 @@ class NoteCard:
 def search_notes(store, course: str | None = None, topic: str | None = None, q: str | None = None) -> list[NoteCard]
 # topic verilirse o konu ve bütün alt konuları aranır (SPARQL: skos:narrower*).
 
+# search/answer.py (ERD-8, K-011)
+@dataclass(frozen=True)
+class AnswerSentence:
+    text: str
+    notes: list[str]             # atıf yapılan notların hash'leri
+
+def answer_from_cards(cards: list[NoteCard], llm: LLMClient | None, vocabulary: Vocabulary, *,
+                      course: str | None = None, topic: str | None = None, q: str | None = None) -> list[AnswerSentence]
+# Yalnızca verilen notlardan; atıfsız ya da aramada olmayan nota atıflı cümle atılır. Yanıt yoksa []; istisna fırlatmaz.
+def answers_enabled() -> bool  # NOTEPROOF_SEARCH_ANSWERS
+
 # search/router.py
-router: fastapi.APIRouter      # GET /api/search; register/app.py bunu bağlar
+router: fastapi.APIRouter      # GET /api/search ve GET /api/search/answer; register/app.py bunu bağlar
 ```
 
 ## 6. Proof dosyası (JSON-LD)
@@ -320,6 +331,7 @@ Sunan: `register/app.py` (arda). Kullanan: `web/` (erdener). Taban yol `/api`. �
 | `GET /api/notes/{hash}` | — | `200` not kartı (`/api/search` sonucundaki öğeyle aynı biçim) |
 | `GET /api/notes/{hash}/proof` | — | `200` proof dosyası (bölüm 6) ya da `404` hata kodu `proof_pending` |
 | `GET /api/search?course=&topic=&q=` | — | `200 {"results": [not kartı, ...]}` |
+| `GET /api/search/answer?course=&topic=&q=` | — | `200 {"answer": null}` ya da `200 {"answer": {"sentences": [{"text": "...", "notes": ["<hash>", ...]}]}}`. Süzgeçler aramayla aynı; özellik kapalıysa, model yoksa ya da hata verirse `answer` `null` (K-011) |
 
 Takma ad sunucuda boşluklardan arındırılıp küçük harfe çevrilir; 3–32 karakterdir ve yalnızca `a-z`, `0-9`,
 `_` ve `-` içerir (K-007). Kurala uymayan takma ad `422 invalid_request`, başka bir hesapta kullanılan
@@ -388,7 +400,8 @@ Arayüz kullanıcıya `code` değerine göre kendi Türkçe metnini gösterir.
 | --- | --- | --- |
 | `NOTEPROOF_DATA_DIR` | hepsi | Çalışma verisi klasörü; varsayılan `./data` |
 | `NOTEPROOF_RPC_URL`, `NOTEPROOF_RPC_USER`, `NOTEPROOF_RPC_PASSWORD`, `NOTEPROOF_RPC_WALLET` | `anchor/` | Bitcoin Core bağlantısı |
-| `NOTEPROOF_LLM_PROVIDER`, `NOTEPROOF_LLM_MODEL`, `NOTEPROOF_LLM_API_KEY` | `tagger/` | Dil modeli bağlantısı |
+| `NOTEPROOF_LLM_PROVIDER`, `NOTEPROOF_LLM_MODEL`, `NOTEPROOF_LLM_API_KEY` | `tagger/`, `search/` | Dil modeli bağlantısı |
+| `NOTEPROOF_SEARCH_ANSWERS` | `search/` | Arama yanıtı: `1`, `true`, `on` ya da `yes` ise açık; yoksa ya da başka bir değerse kapalı (K-011) |
 
 Değerler yerelde `.env` dosyasında durur. `.env`, cüzdan dosyaları ve API anahtarları repoya girmez.
 Yeni bir değişken eklemek sözleşme değişikliğidir (bölüm 9).

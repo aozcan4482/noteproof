@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.3 · 2026-12-02
+Kural seti sürüm 3.4 · 2026-12-04
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -20,6 +20,7 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 | K-008 | Proof sayfasının zincir kontrolü | Verildi | burak, erdener | — |
 | K-009 | Kişisel ilerleme dosyaları | Verildi | burak | — |
 | K-010 | Kural setinin yeri | Verildi | erdener | — |
+| K-011 | Arama yanıtı | Verildi | erdener, arda | — |
 
 ## K-001 — Namespace IRI'si
 
@@ -98,3 +99,13 @@ dağıtım kalktı. Gerekçe: proje zaten açıkça yapay zekâ destekli yürüy
 aynı sürümle çalışmasını `git` ile sağlıyor, değişiklikleri PR review'una bağlıyor ve repo klasöründe çalışan
 araçların kökteki `AGENTS.md`'yi kendiliğinden okumasını sağlıyor. Kural setinin sorumlusu Erdener'dir;
 değişiklikleri yalnızca o yapar (`04` bölüm 6).
+
+## K-011 — Arama yanıtı
+
+Verildi (4 Aralık; Erdener önerdi, Arda onayladı). D7'nin ikinci yarısı ("answers that cite the notes", ERD-8)
+ayrı bir uç noktadır: `GET /api/search/answer`. Arama yanıtı beklemez; yanıt gelmezse arama sayfası bugünküyle
+aynıdır. Model yalnızca aramanın bulduğu notların başlığını, konularını ve özetini görür; her cümle not
+numaralarıyla döner. Kod atıfsız cümleyi, aramada olmayan nota atıf yapan cümleyi ve atıf yaptığı notlarla
+ortak anlamlı sözcüğü olmayan cümleyi atar. Model K-005'teki istemcidir (`tagger.llm.client_from_env`).
+Özellik `NOTEPROOF_SEARCH_ANSWERS` ile açılır, varsayılan kapalı: pilotta (5–9 Aralık) Groq kotası etiket
+önerilerine kalsın diye. Açmak ekibin kararıdır. Aynı arama aynı notlarla tekrarlanırsa yanıt bellekten verilir.
