@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-03T20:48:30.525Z",
+ "saved": "2026-12-04T07:20:32.408Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2767,6 +2767,34 @@
     "ref": "",
     "prev": "9568f98bf3df6fb03912320e0e56dc77ea840d93704861ef6b86c5849b31b5f5",
     "hash": "08b0080f137c76807e52aec1faf46072d8c49e939085e0fb70e4578ebfe3c89e"
+   },
+   {
+    "seq": 147,
+    "ts": "2026-12-04T07:16:44.088Z",
+    "member": "Aleyna Cebeci",
+    "process": "P07",
+    "story": "S3",
+    "hours": 1,
+    "description": "Split the tag suggestion into a course step and a topic step, added one retry on empty answers and measured the 27 evaluation notes twice",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/126",
+    "kind": "work",
+    "ref": "",
+    "prev": "08b0080f137c76807e52aec1faf46072d8c49e939085e0fb70e4578ebfe3c89e",
+    "hash": "ed880e1d4413da98e2706c66c795873a6e4db568afc2c31c462d102125e0f7e7"
+   },
+   {
+    "seq": 148,
+    "ts": "2026-12-04T07:20:18.608Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Reviewed three pull requests on the copy warning by rerunning the planted copies, the method comparison and the 500-note timing locally",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/115",
+    "kind": "work",
+    "ref": "",
+    "prev": "ed880e1d4413da98e2706c66c795873a6e4db568afc2c31c462d102125e0f7e7",
+    "hash": "a9a6e1dddb54822717758a31dd6883527e512ba06d30c23e18cb837dc9ee3036"
    }
   ],
   "repoCheck": {
