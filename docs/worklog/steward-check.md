@@ -18,7 +18,7 @@ Eksiği olana aynı gün ekip grubundan haber verilir.
 | 2026-11-27 | eylem | ″ | Emine | 0 | 6 satır (`docs/worklog/emine.md`, 28 Kas akşamı) | evet (grup, genel mesaj, 27 Kas) |
 | 2026-12-04 | aleyna | Sağlam: 148 kayıt, hash'ler yeniden hesaplandı; son kayıt 2026-12-04 | Eylem | 4 (84, 85, 99, 112) | 0 | evet (grup, 4 Ara) |
 | 2026-12-04 | aleyna | ″ | Burak | 26 (68–75, 89–95, 126–136) | 0 | evet (grup, 4 Ara) |
-| 2026-12-04 | aleyna | ″ | Erdener | 22 (78–83, 86–88, 115–125, 145–146) | 8 satır, 3 saat (29 Kas – 3 Ara; `docs/worklog/erdener.md`) | evet (grup, 4 Ara) |
+| 2026-12-04 | aleyna | ″ | Erdener | 22 (78–83, 86–88, 115–125, 145–146) | 8 satır, 3 saat (29 Kas – 3 Ara; `docs/worklog/erdener.md`); hepsi girilmiş (115–122, 125) | evet (grup, 4 Ara) |
 
 Notlar (2026-11-27):
 
@@ -42,5 +42,7 @@ Notlar (2026-12-04, aleyna):
   (9 kayıttan 7'si) ve süreç sayısı (4) yeterli.
 - Burak: 28–35 numaralı 8 kayıt 27 Kasım'da 21:21–21:26 arasında, 6 dakikada girilmiş ("aynı üyenin 10 dakika içinde
   5 kaydı"). 28 Kasım'dan sonraki girişler en çok dörderli ve aralıklı.
-- Erdener: taslaktaki 8 "hayır" satırının açıklamalarıyla eşleşen kayıt `main`'de bulunamadı; girilip girilmediği
-  Erdener'e soruldu.
+- Erdener: taslaktaki 8 "hayır" satırı girilmiş: 115–122 ve 125 numaralı kayıtlar (kanıt PR'ları örtüşüyor; açıklamalar
+  "On 29 Nov ..." gibi tarihle başlıyor, bir satır 116 ve 117 olarak iki kayda bölünmüş). Eksik kayıt yok; taslak #117'de
+  güncelleniyor. İlk kontrolde açıklamalar birebir eşleşmediği için "bulunamadı" yazılmıştı; Emine'nin incelemesiyle
+  düzeltildi (#131).
