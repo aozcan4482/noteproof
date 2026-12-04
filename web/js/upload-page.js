@@ -142,6 +142,9 @@ function renderReview(fileName) {
   const already = preview.alreadyRegistered;
   $("already").hidden = !already;
   $("confirm-form").hidden = Boolean(already);
+  // Öneri yoksa sunucu boş bir öneri döndürür (ders yok, konu yok); o zaman neden boş olduğunu söyleriz.
+  const suggested = Boolean(preview.suggestion?.course || preview.suggestion?.topics?.length);
+  $("no-suggestion").hidden = Boolean(already) || suggested;
   if (already) {
     $("already").replaceChildren(
       `Bu dosya ${formatDate(already.registeredAt)} tarihinde @${already.author} tarafından kaydedildi. `,

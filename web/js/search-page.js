@@ -153,7 +153,7 @@ async function showDetail(noteHash) {
   $("d-title").textContent = card.title;
   $("d-course").textContent = labelFor(vocabulary, card.course);
   $("d-topics").replaceChildren(...card.topics.map((t) => el("li", { class: "chip static" }, labelFor(vocabulary, t))));
-  $("d-summary").textContent = card.summary;
+  $("d-summary").textContent = card.summary || "Özet girilmemiş.";
   $("d-author").textContent = `@${card.author}`;
   $("d-registered").textContent = formatDateTime(card.registeredAt);
 

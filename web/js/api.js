@@ -80,6 +80,8 @@ function checkFile(file) {
   const allowed = ALLOWED_TYPES.includes(file.type) || /\.(md|txt)$/i.test(file.name);
   if (!allowed) throw new ApiError(400, "unsupported_type");
   if (file.size > MAX_UPLOAD_BYTES) throw new ApiError(400, "too_large");
+  // Boş dosya: sunucu da reddeder, ama genel "bilgiler eksik" metniyle; sorunu burada adıyla söyleriz.
+  if (file.size === 0) throw new ApiError(400, "empty_file");
 }
 
 // ---------------------------------------------------------------------------
