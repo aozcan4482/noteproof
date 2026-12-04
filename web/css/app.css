@@ -260,3 +260,9 @@ legend { font-weight: 600; padding: 0; }
 }
 .merkle-tree .node.own { background: var(--proven-bg); border-color: var(--proven-text); font-weight: 600; }
 .merkle-tree .node small { font-weight: 400; color: var(--muted); }
+
+/* Arama yanıtı (ERD-8): sonuçların üstünde, kaynak numaraları not ayrıntısına bağlanır. */
+.answer { border-left: 4px solid var(--accent); margin-bottom: 12px; }
+.answer-title { font-size: 1.1rem; margin: 0 0 8px; }
+.answer p { margin: 0 0 8px; }
+.cite { display: inline-block; padding: 0 4px; font-weight: 600; color: var(--accent); }
