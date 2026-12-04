@@ -24,5 +24,7 @@ Cevaplanan: Eski kayıt #7 ve #8 → Correction'larda "was not done" (27 Kas) ·
 | 2026-11-27 | P05 | S3 | 6 | Tested the vocabulary-limited tagging prompt on three notes with two Groq models and wrote the comparison for the K-005 model decision | https://github.com/aozcan4482/noteproof/pull/27 | evet (kayıt 65, Correction 66; #54) |
 | 2026-11-28 | P07 | S3 | 2 | Wrote the Groq client with retries on rate limits, moved the tagger tests to the real vocabulary and wrote the O3 tagger measurement with offline tests | https://github.com/aozcan4482/noteproof/pull/45 | evet (kayıt 67, #54) |
 | 2026-12-01 | P07 | S3 | 1 | Changed the tagging prompt to pick the main topic with at most two topics, added the two O3 measure rules and measured the 27 evaluation notes | https://github.com/aozcan4482/noteproof/pull/99 | evet (kayıt 111, #100) |
+| 2026-12-03 | P07 | S3 | 1 | Split the tag suggestion into a course step and a topic step, added one retry on empty answers and measured the 27 evaluation notes twice | https://github.com/aozcan4482/noteproof/pull/126 | evet (kayıt 147, #128) |
+| 2026-12-03 | P09 | S6 | 0.5 | Reviewed three pull requests on the copy warning by rerunning the planted copies, the method comparison and the 500-note timing locally | https://github.com/aozcan4482/noteproof/pull/115 | evet (kayıt 148, #128) |
 
 ALY-R1 ve ALY-R2'nin Work + Correction çiftleri 28 Kasım'da 63–66 olarak girildi (#54).
