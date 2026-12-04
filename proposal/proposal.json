@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T11:40:41.347Z",
+ "saved": "2026-12-04T12:13:59.551Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2809,6 +2809,62 @@
     "ref": "",
     "prev": "a9a6e1dddb54822717758a31dd6883527e512ba06d30c23e18cb837dc9ee3036",
     "hash": "461d86a51a24cca8c25e534e2c3e9942e35f278f8db54822a1c02ba77b1611d4"
+   },
+   {
+    "seq": 150,
+    "ts": "2026-12-04T12:11:46.663Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed pull requests 117, 123 and 124 (phone speed, accessibility audit, Windows setup steps) and checked their results against the README and the test report",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/123",
+    "kind": "work",
+    "ref": "",
+    "prev": "461d86a51a24cca8c25e534e2c3e9942e35f278f8db54822a1c02ba77b1611d4",
+    "hash": "2fddce327a39beaa27e828a262e88b417dec163f962c90a8c7a421929a4c5c0e"
+   },
+   {
+    "seq": 151,
+    "ts": "2026-12-04T12:12:11.558Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.75,
+    "description": "Reviewed work-log pull requests 122 and 132 and the steward check 131: recomputed the hash chain and the weekly entry counts",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/131",
+    "kind": "work",
+    "ref": "",
+    "prev": "2fddce327a39beaa27e828a262e88b417dec163f962c90a8c7a421929a4c5c0e",
+    "hash": "8021f2e4fef0dc61f924ca476f068d260f833d486b32932d3ab7cc5a0e47b058"
+   },
+   {
+    "seq": 152,
+    "ts": "2026-12-04T12:12:51.174Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "Added the phone speed and accessibility results to the test report and updated the evaluation set count to 45 of 60",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/120",
+    "kind": "work",
+    "ref": "",
+    "prev": "8021f2e4fef0dc61f924ca476f068d260f833d486b32932d3ab7cc5a0e47b058",
+    "hash": "737101f686d71d0dc505f3b887998174e5acb4ef8e259cdc71561c3362711379"
+   },
+   {
+    "seq": 153,
+    "ts": "2026-12-04T12:13:16.734Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.5,
+    "description": "Let the end-to-end preview test accept the two-step tagger and ran it with the tagger of pull request 126",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/133",
+    "kind": "work",
+    "ref": "",
+    "prev": "737101f686d71d0dc505f3b887998174e5acb4ef8e259cdc71561c3362711379",
+    "hash": "c0d355763a7b721206ecab8a76fad047fa0a81830bdfc68f8fcc7cf87458724e"
    }
   ],
   "repoCheck": {
