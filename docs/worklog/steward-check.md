@@ -16,6 +16,9 @@ Eksiği olana aynı gün ekip grubundan haber verilir.
 | 2026-11-27 | eylem | ″ | Aysu | 0 | Taslak dosyası yok | evet (grup, genel mesaj, 27 Kas) |
 | 2026-11-27 | eylem | ″ | Aleyna | 3 (15, 16, 17) | 0 | — |
 | 2026-11-27 | eylem | ″ | Emine | 0 | 6 satır (`docs/worklog/emine.md`, 28 Kas akşamı) | evet (grup, genel mesaj, 27 Kas) |
+| 2026-12-04 | aleyna | Sağlam: 148 kayıt, hash'ler yeniden hesaplandı; son kayıt 2026-12-04 | Eylem | 4 (84, 85, 99, 112) | 0 | evet (grup, 4 Ara) |
+| 2026-12-04 | aleyna | ″ | Burak | 26 (68–75, 89–95, 126–136) | 0 | evet (grup, 4 Ara) |
+| 2026-12-04 | aleyna | ″ | Erdener | 22 (78–83, 86–88, 115–125, 145–146) | 8 satır, 3 saat (29 Kas – 3 Ara; `docs/worklog/erdener.md`) | evet (grup, 4 Ara) |
 
 Notlar (2026-11-27):
 
@@ -30,3 +33,14 @@ Notlar (2026-11-27, eylem):
   kaydı girildi: Arda 47–55, Aysu 36–38 ve 56–62, Aleyna 63–67, Emine 39–46.
 - "Taslakta bekleyen" sütunu 28 Kasım akşamki `main`'den sayıldı; kayıtları girilmiş satırların "evet" yapılmamış olması da
   olabilir. Arda ve Emine taslaklarını güncelleyebilir.
+
+Notlar (2026-12-04, aleyna):
+
+- Zincir, Workbench'in formülüyle yeniden hesaplandı; 148 kaydın hepsi tutuyor. "Bu hafta" 28 Kasım – 4 Aralık arasında
+  girilen kayıtlardır (kaydın giriş zamanına göre).
+- Eylem: 9 Work kaydı, 10,5 saat; saat payı %6,5, planlanan %14'ün yarısı olan %7'nin altında. Kayıt sayısı, kanıt oranı
+  (9 kayıttan 7'si) ve süreç sayısı (4) yeterli.
+- Burak: 28–35 numaralı 8 kayıt 27 Kasım'da 21:21–21:26 arasında, 6 dakikada girilmiş ("aynı üyenin 10 dakika içinde
+  5 kaydı"). 28 Kasım'dan sonraki girişler en çok dörderli ve aralıklı.
+- Erdener: taslaktaki 8 "hayır" satırının açıklamalarıyla eşleşen kayıt `main`'de bulunamadı; girilip girilmediği
+  Erdener'e soruldu.
