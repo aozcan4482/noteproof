@@ -148,8 +148,9 @@ Kabul ölçütü: üç gece de "Elle müdahale" sütunu "yok" ve her txid onayl�
 
 Sonuç (4 Ara): iki gece (30 Kas, 1 Ara) elle müdahale olmadan geçti, ikisinin işlemi de onaylı ve proof'ları
 internetsiz doğrulandı. Sonraki iki gece (2 ve 3 Ara) bilgisayar uykudaydı ve cron işi çalıştırmadı; ölçüt tutmuyor.
-4 Ara'da zamanlayıcı launchd'ye taşındı (bölüm 2) ve kuyrukta bekleyen not launchd'nin elle tetiklenmesiyle zincire
-yazıldı. Kabul, launchd ile art arda 3 gecenin yeniden geçmesiyle verilir; geceler aşağıya eklenir.
+4 Ara'da zamanlayıcı launchd'ye taşındı (bölüm 2) ve kuyrukta bekleyen not launchd'nin elle tetiklenmesiyle
+(`launchctl kickstart`) zincire yazıldı: node kapalıydı, betik açtı; batch 4, txid
+`2b7d0f5c007a2c6d585c8f33015ca6f56616761f216d8dd0597c111eaa24278e`, blok 333681, çıkış 0. Bu bir kabul gecesi değildir. Kabul, launchd ile art arda 3 gecenin yeniden geçmesiyle verilir; geceler aşağıya eklenir.
 
 | Gece (launchd) | Not sayısı | txid | Blok | Elle müdahale |
 | --- | --- | --- | --- | --- |
