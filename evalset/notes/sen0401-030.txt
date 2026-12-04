@@ -1,0 +1,19 @@
+Data directory: Bitcoin core verilerinin tutulduğu klasör.
+Configuration: Node'un çalışma ayarları.
+Debug log: Çalışma sırasında oluşan olayları ve hataları kaydeder.
+Descriptor wallet: Hangi anahtarların ve output scriptlerin takip edileceğini açıklar.
+Checksum: Descriptor metnindeki hataları tespit etmeye yardımcı olur.
+
+Chapter 3: Bitcoin Core, Bitcoin protokolünün kurallarını uygulayan açık kaynaklı yazılımdır.
+
+Full archival node: Tüm geçmiş blokları saklar. İşlemleri ve blokları kendisi doğrular. More storage
+
+Pruned node: Blok geçmişini doğrular ancak eski blok verilerinin bir kısmını silerek disk alanından tasarruf eder.
+
+Git repository -> git tag -> CMake -> Compile+Link -> tests -> bitcoind
+
+bitcoin-cli -> JSON-RPC -> bitcoind
+
+bitcoind: Bitcoin Core'un node olarak çalışan daemon programı
+bitcoin-cli: Bitcoin Core'un node'una komut gönderen command-line uygulaması
+JSON-RPC: İstekler ve yanıtlar aracılığıyla iletişim sağlar.

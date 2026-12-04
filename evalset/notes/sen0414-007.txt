@@ -1,0 +1,8 @@
+1. Fonksiyon Tanımlama, Çağrı ve return Mantığı
+print(), input(), len() gibi Python'ın hazır fonksiyonlarının yanında kendi fonksiyonlarımızı def anahtar kelimesiyle tanımlarız.
+
+Tanımlama ve parametreler: def hello(name): şeklinde yazarız; name burada fonksiyona dışarıdan gelecek değeri karşılayan parametredir. Fonksiyonu çağırırken parantez içine verdiğimiz gerçek değere (örneğin 'Adele' veya name değişkenine) argüman denir.
+
+Çalışma akışı: Fonksiyon çağrıldığında program o satırdan atlar, fonksiyonun içindeki kodları çalıştırır, sonuna gelince çağrıldığı yerin hemen sonrasından devam eder.
+
+return ile değer döndürme: Bazı fonksiyonlar sadece ekrana bir şey yazar, bazıları ise bir sonuç üretip dışarıya geri verir (return ile). Dönen değer bir değişkene atanabilir veya başka bir ifadenin içinde kullanılabilir (magic8Ball.py örneğinde sayıya göre fal cevabı döndürülmesi gibi).

@@ -1,0 +1,18 @@
+3. Kapsam (Scope) ve global Kuralları
+Kafamda en çok dikkat etmem gereken konu değişkenlerin nerede "yaşadığı"dır (scope).
+
+Local (Yerel) kapsam: Bir fonksiyon içinde oluşturulan değişkenler o fonksiyonun yerel kapsamındadır. Fonksiyon çağrılınca oluşur, fonksiyon bitip geri dönünce yok olurlar; bir sonraki çağrıda eski değerlerini hatırlamazlar. Başka fonksiyonların yerel değişkenlerine doğrudan erişilemez ve global kod da fonksiyon içindeki yerel değişkeni göremez.
+
+Global kapsam: Fonksiyonların dışında tanımlanan değişkenlerdir; program başladığında oluşur ve bittiğinde yok olurlar. Bir fonksiyon içinde aynı isimde bir atama yapılmadığı sürece, fonksiyon dışarıdaki global değişkeni okuyabilir.
+
+4 temel kapsam kuralı:
+
+Fonksiyonların dışında kullanılan değişken globaldir.
+
+Fonksiyon içinde atama (=) yapılıyorsa ve global bildirilmemişse o değişken local kabul edilir.
+
+Fonksiyon içinde global degisken yazıldıysa, dışarıdaki global değişkene işaret eder ve onu değiştirmemizi sağlar.
+
+Fonksiyon içinde hiç atama yapılmıyorsa global değişkene bakar.
+
+Kritik tuzak (UnboundLocalError): Bir fonksiyonun içinde bir değişkene atama yapıyorsan Python o ismi o fonksiyon için local sayar. Atama yapılmadan önce o değişkeni okumaya kalkarsan (örneğin print(eggs) yazıp altta eggs = 'spam local' dersen), dışarıda global eggs olsa bile UnboundLocalError hatası alırsın.

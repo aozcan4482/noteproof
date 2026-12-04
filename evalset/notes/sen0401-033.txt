@@ -1,0 +1,35 @@
+Proof-of-Work: Miners geçerli bir blok üretmek için hash hesaplaması yapar ve hedefin altında bir hash bulmaya çalışır.
+
+Bir bitcoin iki kısımdan oluşur block header ve block body
+
+Block header field / Size
+Version 4 bytes
+Previous block hash 32 bytes
+Merkle root 32 bytes
+Timestamp 4 bytes
+Difficulty target 4 bytes
+Nonce 4 bytes
+Total 80 bytes
+
+Merkle tree, işlemlerin hashlerini birleştirerek tek bir 32 byte'lık merkle root üretir.
+
+Coinbase transaction, miner'ın block subsidy ve işlem ücreti tahsil edebildiği özel işlemdir.
+
+Bir transaction 1 bloğa eklendiğinde 1 confirmation alır.
+
+1 BTC 100 000 000 satoshi
+Maximum supply yaklaşık 21 million BTC
+Initial block subsidy 50 BTC
+Halving interval 210 000 blocks
+Target block interval 10 minutes.
+
+Halving: Madencilerin yeni blok için alabileceği yeni bitcoin miktarının her 210.000 blokta yarıya düşmesidir.
+Örneğin: 840.000 blokta
+Halving count = 840000/210000 = 4
+Subsidy = 50/2^4 = 3.125 BTC
+
+Miner reward = Block subsidy + Transaction fees.
+
+Mining yeni blokların oluşması için Proof-of-Work (PoW) hesaplamalarının yapılmasıdır.
+
+Madenciler geçerli bir block hashi bulmaya çalışır. Bulmak hesaplama gerektirir, fakat diğer düğümlerin sonucu doğrulaması kolaydır.

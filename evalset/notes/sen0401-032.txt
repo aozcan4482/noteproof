@@ -1,0 +1,26 @@
+HD wallet Hierarchical Deterministic
+Seed -> Master key (m) -> m/0, m/1, m/2
+
+BIP39 Mnemonic Code for generating Deterministic keys
+
+Why 11 bits per word? 2^11 = 2048
+Çünkü BIP39 English word list tam 2048 kelimeden oluşur.
+
+256 bit entropy için: Checksum = 256/32 = 8 bits
+words = (256+8)/11 = 24
+
+Mnemonic to Seed PBKDF2
+
+HD Wallets - BIP32
+-> Tek bir seed'den hiyerarşik anahtar ağacı oluşturulmasını tanımlar.
+
+Seed -> master key
+
+Seed bilgisi HMAC-SHA512 -> 64 bytes => 2'ye bölünür
+32 bytes Master private key, 32 bytes Master chain code
+
+Chapter 5: Wallet Recovery
+
+Independent keys: Her anahtar ayrı üretilir. Anahtarlar ayrı yedeklenir.
+Deterministic wallet: Tüm anahtarlar tek seed'den gelir. Seed backup
+HD wallet: Seed'den hiyerarşik key tree oluşturulur. Seed + wallet bilgileri

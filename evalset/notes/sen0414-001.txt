@@ -1,0 +1,31 @@
+Creating a simple spreadsheet from openpyx l import    Bu kod, Python kullanarak sıfırdan bir Excel dosyası oluşturur, içine ağaçlarla ilgili bir tablo yazar ve ilk satırındaki (başlık satırı) yazıları kalın (bold) yapar.    Python
+
+from openpyxl import Workbook: Python'a, Excel dosyalarıyla çalışmak için openpyxl kütüphanesinden Workbook aracını getirmesini söyler.
+wb = Workbook(): Bellekte boş bir çalışma kitabı (yani yeni bir Excel dosyası gibi düşünebilirsin) oluşturur. wb, Workbook kısaltmasıdır
+ws = wb.active: Yeni oluşturulan çalışma kitabındaki şu an aktif olan sayfayı seçer. Excel'i ilk açtığında önünde duran o ilk sayfaya (Sheet) ulaşmamızı sağlar. ws, Worksheet kısaltmasıdır
+
+Veriyi Python Listesi Olarak Hazırlama
+Burada treeData, iç içe geçmiş bir liste (list of lists).
+  Dıştaki liste tüm tabloyu, içteki her bir liste ise Excel'deki bir satırı temsil eder:
+
+iç liste → Sütun başlıkları (A1, B1, C1)
+
+iç liste → Akçaağaç (Maple) satırı
+
+3iç liste → Meşe (Oak) satırı
+
+iç liste → Çam (Pine) satırı
+  Sayıların (549, 783, 1204) tırnak içinde yazılmadığına dikkat çek: Bu sayede Excel bunları metin değil, sayı olarak algılar.
+
+Adım 3 Satırları Sayfaya Ekleme
+for row in treeData: döngüsü, treeData içindeki her alt listeyi sırayla alır ve row değişkenine atar.
+  ws.append(row) metodu, bu listeyi sayfanın sonuna yeni bir satır olarak ekler.
+  İlk turda ["Type", "Leaf Color", "Height"] 1. satıra yerleşir; sonraki turlarda diğer satırlar alt alta dizilir.:)
+
+Adım 4: Başlık Satırını Kalınlaştırma (Biçimlendirme)
+from openpyxl.styles import Font: Hücrelerin yazı tipini, boyutunu, rengini veya kalınlığını değiştirmek için Font sınıfını çağırır.
+ft = Font(bold=True): "Yazısı kalın (bold=True) oln bir yazı tipi stili" tanımlar ve bunu ft değişkeninde saklar.
+ws["A1:C1"]: Excel'deki A1 ile C1 arasındaki hücre aralığını seçer (yani tablonun başlık satırı
+İç içe for döngüleri neden var
+ws["A1:C1"] bize doğrudan tek tek hcreleri değil, satır tuple'larını verir.
+Dıştaki for row in ws["A1:C1"]: satırı alır, içteki for cell in row: ise o

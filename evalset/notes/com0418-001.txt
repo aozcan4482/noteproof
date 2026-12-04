@@ -1,0 +1,38 @@
+Point Processing and Histogram
+
+Point operation: Her pikselin yeni değeri sadece kendi intensity değerine bağlıdır. Komşu pikseller işleme dahil edilmez.
+Input x -> T(x) -> Output y
+
+Grayscale 8 bit -> 2^8 = 256 intensity levels (0-255)
+4 bit image -> 0-15
+
+Brightness increase: y = x + C
+Brightness decrease: y = x - C
+Clipping: Sonuç 255'in üzerindeyse 255, 0'ın altındaysa 0 alınır.
+Ör/ x = 240, C = 30 -> 270 fakat output = 255
+
+Negative image: y = 255 - x (8 bit)
+Gamma correction: y = 255*(x/255)^gamma
+gamma < 1 image brighter, gamma > 1 image darker.
+
+Histogram: Her intensity değerinin görüntüde kaç kez geçtiğini gösterir. Piksellerin konumu hakkında bilgi vermez.
+
+Histogram solda yoğunlaşmışsa görüntü genellikle karanlık, sağda ise aydınlık. Dar bir aralıkta yoğunlaşmışsa low contrast.
+
+Contrast stretching: Kullanılan intensity aralığını genişletmek.
+y = (x-min)/(max-min)*255
+
+Histogram equalization
+1) Her intensity değerini say
+2) Cumulative histogram oluştur
+3) Target cumulative histogram ile eşleştir
+4) LUT oluştur ve tüm piksellere uygula.
+
+Ör/ 8x8 image, 4 bit
+64 pixels / 16 levels = 4 pixels per level (target)
+
+LUT (Lookup Table): Her input değerinin hangi output değerine dönüşeceğini tutan tablo. 8 bit için 256 değer.
+
+cv2.calcHist -> Histogram
+cv2.equalizeHist -> Equalization
+cv2.LUT(img, lut) -> Transfer function uygulama.

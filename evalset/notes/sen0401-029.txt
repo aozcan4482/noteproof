@@ -1,0 +1,31 @@
+Chapter 2
+
+Bitcoin transaction Lifecycle
+1) Alice creates and signs a transaction
+2) Transaction propagates
+3) Miner creates a block
+4) Block joins the blockchain
+5) Transaction receives confirmations.
+
+UTXO = Unspent Transaction Output henüz harcanmamış işlem çıktıları
+
+Bitcoin bankalar gibi bakiye üzerinden çalışmaz. Harcanabilir transaction outputları takip eder.
+Ör/ Alice'in elinde 100000 satoshi değerinde UTXO olsun. Alice Bob'a 75000 göndermek istiyor.
+
+Input 100 000 (Bu tamamen harcanır) -> Bob 75000, Alice 20 000, Miner 5000 fee
+İki yeni UTXO oluşur.
+
+Fee = Σ inputs - Σ outputs    100000 - (75000 + 20000) = 5000
+
+Transaction fee: para miktarından ziyade transaction'ın blockchainde kapladığı alana bağlı olarak değerlendirilir.
+
+Fee rate genellikle sat/vB (satoshis per virtual byte)
+Ör/ Transaction weight: 569 weight unit
+Virtual size: 143 vbytes
+Total fee: 5000 satoshi
+
+vbytes = [569/4] = 143    Fee rate = 5000/143 = 34.97 sat/vB
+
+Alice transaction'ı imzaladıktan sonra bir Bitcoin node'una gönderir. Node bu işlemi diğer nodelarla paylaşabilir. Bu mekanizmaya gossip protocol denir.
+
+İşlemler bloklara ayrılmayı beklerken mempool denilen geçici işlem havuzlarında bulunur.

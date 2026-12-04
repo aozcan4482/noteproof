@@ -1,0 +1,38 @@
+Image Segmentation
+
+Segmentation: Image'in anlamlı bölgelere ayrılması. Object ve background birbirinden ayrılabilir. Sonuç binary mask veya label map olabilir.
+
+Single thresholding
+T = threshold value
+f(x,y) > T -> 255
+f(x,y) <= T -> 0
+
+Ör/ T = 120
+Input: 80, 120, 150, 200
+Output: 0, 0, 255, 255
+
+Bright object dark background için THRESH_BINARY, ters durumda THRESH_BINARY_INV kullanılabilir.
+
+Double thresholding: İki threshold kullanarak belli bir intensity aralığını seçmek.
+T1 < pixel < T2 -> 255, diğerleri 0.
+cv2.inRange kullanılırsa sınır değerleri de dahil edilir.
+
+Global threshold: T bütün image için aynı. Işık her bölgede farklıysa bazı objeler kaybolabilir.
+
+Adaptive thresholding: Her pixel için çevresindeki değerlere bağlı bir threshold hesaplanır.
+T(x,y) = local mean - C
+blockSize: Local window size, tek sayı olmalı (3, 11, 21 vb).
+Küçük window noise'a daha duyarlı olabilir.
+
+Otsu method: Histogram üzerinden iki sınıf arasındaki variance'ı maksimize eden T değerini otomatik bulur. Histogram iki ayrı tepeye sahipse daha iyi sonuç verebilir. Otsu global, adaptive ise local threshold kullanır.
+
+Edge based segmentation
+Sobel: X ve Y yönündeki intensity değişimlerini hesaplar.
+Canny: Noise reduction -> gradient -> non maximum suppression -> double threshold -> hysteresis.
+
+Opening = Erosion + Dilation (küçük beyaz noktaları temizler)
+Closing = Dilation + Erosion (küçük boşlukları kapatır)
+
+cv2.threshold -> Global
+cv2.adaptiveThreshold -> Local
+cv2.Canny -> Edge detection

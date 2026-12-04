@@ -1,0 +1,29 @@
+Bu kodun mantığı önceki örneğe çok benzer ama bir üst adıma geçer: sayfaya veri yazmakla kalmayıp o veriden otomatik olarak bir grafik üretir ve Excel sayfasının belirli bir yerine yerleştirir.
+1 Büyük Resim: Bu Kod Ne Yapıyor
+Bu kod:
+Yeni bir Excel çalışma kitabı ve aktif sayfa açar.
+A1:A10 hücrelerine 1'den 10'a kadar sayılar yazar.
+Bir sütun grafiği (column chart) oluşturur, başlığını ve eksen adlarını ayarlar.
+Bu sayıları hem veri hem kategori olarak grafiğe verir, grafiği E1 hücresi hizasına yerleştirir ve sampleChart.xlsx adıyla kaydeder.
+      range(1, 11) Python'da 1'den 10'a kadar (11 hariç) sayılar üretir.
+  Döngünün her adımında sheet['A' + str(i)] ile hücre adresini dinamik olarak oluşturuyoruz:
+i = 1 → sheet['A1'] = 1
+i = 2 → sheet['A2'] = 2
+...
+i = 10 → sheet['A10'] = 10
+  str(i) kullanılmasının sebebi: 'A' bir metindir (string), i ise sayıdır (int). Python'da ikisini yan yana yapıştırmak için i'yi metne çeviririz.
+
+Burada henüz veri bağlamadan boş bir grafik şablonu hazırlıyoruz:
+BarChart(): Grafik nesnesi oluşturur.
+chart.type = "col": Yatay çubuk yerine dikey sütun grafiği (column) olmasını sağlar. (Excel'de ikisi ayrı türler gibi düşünülür.)
+chart.title, y_axis.title, x_axis.title: Grafiğin ana başlığını, dikey (Y) ve yatay (X) eksen etiketlerini yazar.
+chart.legend = None: Sağda/altta çıkan gösterge kutusunu (legend) gizler. Tek veri serisi olduğu için grafiği daha sade gösterir.
+
+Reference(...) nedir? Hücreleri tek tek yazmak yerine "şu sayfadaki şu dikdörtgen bölgeyi seç" demenin bir yoludur.
+min_col=1, max_col=1 → 1. sütun (A sütunu).
+min_row=1, max_row=10 → 1. satırdan 10. satıra kadar.
+Yani ikisi de sheet["A1:A10"] aralığını işaret eder.
+chart.add_data(data): Sütunların boyunu belirleyecek sayısal değerleri (1 ile 10 arası) grafiğe verir.
+chart.set_categories(categories): Yatay (X) eksende her sütunun altında görünecek etiketleri/kategorileri belirler. Bu kodda ayrı bir metin sütunu olmadığı için aynı 1–10 aralığı kategori olarak da verilmiş.  Grafiği Sayfaya Yerleştirme ve Kaydetme
+sheet.add_chart(chart, "E1"): Hazırlanan grafiği sayfaya ekler; sol üst köşesini E1 hücresine hizalar. Böylece A sütunundaki verilerle üst üste binmez.
+wb.save('sampleChart.xlsx'): Tüm veriyi ve grafiği içeren dosyayı diske kaydeder.
