@@ -71,6 +71,7 @@ test("s5 konu araması alt konuları da kapsar (skos:narrower*)", () => {
 
 test("hata metinleri koda göre Türkçe; bilinmeyen kod için genel metin", () => {
   assert.equal(errorText("too_large"), "Dosya 10 MB'tan büyük.");
+  assert.match(errorText("empty_file"), /^Dosya boş/);
   assert.match(errorText("başka_bir_kod"), /Beklenmeyen bir hata/);
 });
 

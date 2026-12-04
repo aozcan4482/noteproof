@@ -115,12 +115,14 @@ test("test_s3_acceptance: kayıt isteği yalnızca onayla ve onay gövdesiyle gi
   assert.deepEqual(JSON.parse(apiCalls()[0].body), body);
 });
 
-test("izin verilmeyen tür ve 10 MB'tan büyük dosya sunucuya hiç gönderilmez", async () => {
+test("izin verilmeyen tür, 10 MB'tan büyük ve boş dosya sunucuya hiç gönderilmez", async () => {
   await signIn();
   const exe = new File(["x"], "virus.exe", { type: "application/x-msdownload" });
   await assert.rejects(previewNote(exe), (err) => err.code === "unsupported_type");
   const big = new File([new Uint8Array(MAX_UPLOAD_BYTES + 1)], "buyuk.pdf", { type: "application/pdf" });
   await assert.rejects(previewNote(big), (err) => err.code === "too_large");
+  const empty = new File([], "bos.txt", { type: "text/plain" });
+  await assert.rejects(previewNote(empty), (err) => err.code === "empty_file");
   assert.deepEqual(apiCalls(), []);
 });
 
