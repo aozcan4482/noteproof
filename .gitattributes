@@ -13,3 +13,5 @@ tests/vectors/* -text
 # BRK-5: signet'e yazılan ilk test notları. Proof'ları bu dosyaların byte'larına bağlı; satır sonu değişirse
 # hash'ler, dolayısıyla zincirdeki kök artık bu dosyalarla eşleşmez.
 docs/ops/brk5/notes/* -text
+# BRK-7: 3 gecelik kabulde sunucudan yüklenen test notları; hash'leri proof'larla aynı kalmalı.
+docs/ops/brk7/notes/* -text

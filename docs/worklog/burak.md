@@ -4,15 +4,15 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-29)
+## Durum (2026-12-03)
 
-Kural seti: 3.2
-Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-2 (#18) · BRK-4 (#35) · BRK-1 (#14; "Require status checks" ile `test` zorunlu, 29 Kas) · BRK-3 (#20; tarayıcı tarafı Erdener'in #59'u)
-PR'da: BRK-5 — signet'te ilk gerçek timestamp (branch: `feature/S2-first-signet-anchor`)
+Kural seti: 3.3
+Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · `v0.3.0` (BRK-9 part)
+PR'da: BRK-7 (#83, incelemede: 30 Kas ve 1 Ara kendiliğinden geçti, 2 Ara Mac uykusu yüzünden kaçtı; 2 geceyle kabul kararı Arda'da) · CI: tagger ölçümü yalnızca tagger/evalset/ontology değişince (#101)
 Sürüyor: —
-Beklediklerim: Arda — `v0.3.0` kararı (BRK-9) · Aleyna — tagger-eval'de 429 için bekleme (#60 ile aynı anda tek ölçüm çalışıyor)
-Sıradaki adım: BRK-6 — K-008: public signet API adaylarının (mempool.space, blockstream.info) CORS'unu ve bu PR'daki gerçek proof'la `web/js/chain.js`'i doğrula, adresleri Erdener'e bildir
-Açık sorular: `v0.3.0` ertelensin mi? · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
+Beklediklerim: Arda — #83 ve #101 incelemesi
+Sıradaki adım: BRK-8 (`anchor.report`, 4 Ara) · `v0.9.0` (4 Ara) · Pilot boyunca (5–9 Ara) Mac akşamları fişte ve kapağı açık
+Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
 
@@ -41,12 +41,44 @@ Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaral�
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-28 | P10 | - | 1 | Added httpx to the dev dependencies, scoped the regtest check to its file and added the rule set paths to CODEOWNERS | https://github.com/aozcan4482/noteproof/pull/43 | hayır |
-| 2026-11-28 | P10 | S1 | 1.5 | Reviewed the register pull requests 41, 44, 48 and 49 by running their tests and API checks with main and merged them | https://github.com/aozcan4482/noteproof/pull/49 | hayır |
-| 2026-11-28 | P10 | S3 | 0.5 | Added the tagger measurement job to CI and the register package to the package list | https://github.com/aozcan4482/noteproof/pull/50 | hayır |
-| 2026-11-28 | P10 | S3 | 0.5 | Limited the tagger measurement in CI to one run at a time after two parallel runs hit the Groq rate limit | https://github.com/aozcan4482/noteproof/pull/60 | hayır |
-| 2026-11-29 | P10 | S5 | 1.5 | Reviewed the search, upload and proof-page pull requests with the open pull requests merged together and merged five of them in order | https://github.com/aozcan4482/noteproof/pull/66 | hayır |
-| 2026-11-29 | P12 | S2 | 2 | Anchored the first real daily Merkle root of three test notes on signet and verified their proofs offline and on chain | https://github.com/aozcan4482/noteproof/pull/67 | hayır |
+| 2026-11-28 | P10 | - | 1 | Added httpx to the dev dependencies, scoped the regtest check to its file and added the rule set paths to CODEOWNERS | https://github.com/aozcan4482/noteproof/pull/43 | evet (89) |
+| 2026-11-28 | P10 | S1 | 1.5 | Reviewed the register pull requests 41, 44, 48 and 49 by running their tests and API checks with main and merged them | https://github.com/aozcan4482/noteproof/pull/49 | evet (90) |
+| 2026-11-28 | P10 | S3 | 0.5 | Added the tagger measurement job to CI and the register package to the package list | https://github.com/aozcan4482/noteproof/pull/50 | evet (91) |
+| 2026-11-28 | P10 | S3 | 0.5 | Limited the tagger measurement in CI to one run at a time after two parallel runs hit the Groq rate limit | https://github.com/aozcan4482/noteproof/pull/60 | evet (92) |
+| 2026-11-29 | P10 | S5 | 1.5 | Reviewed the search, upload and proof-page pull requests with the open pull requests merged together and merged five of them in order | https://github.com/aozcan4482/noteproof/pull/66 | evet (93) |
+| 2026-11-29 | P12 | S2 | 2 | Anchored the first real daily Merkle root of three test notes on signet and verified their proofs offline and on chain | https://github.com/aozcan4482/noteproof/pull/67 | evet (94) |
+| 2026-11-29 | P09 | S7 | 0.5 | Checked the mempool.space and blockstream.info signet APIs with the first real transaction and browser CORS for decision K-008 | https://github.com/aozcan4482/noteproof/pull/67 | evet (95) |
+
+### 30 Kasım
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-30 | P10 | - | 0.5 | Merged the pilot, handover and accessibility pull requests after the up-to-date branch rule was turned off | https://github.com/aozcan4482/noteproof/pull/70 | evet (126) |
+| 2026-11-30 | P10 | S5 | 1 | Reviewed the note endpoints, found the note card and search disagreeing on proof status and merged them after the fix | https://github.com/aozcan4482/noteproof/pull/80 | evet (127) |
+| 2026-11-30 | P10 | S7 | 1 | Reviewed the proof sync with the real signet proofs of the first anchor and merged it | https://github.com/aozcan4482/noteproof/pull/81 | evet (128) |
+| 2026-11-30 | P12 | S2 | 2.5 | Scheduled the daily timestamp job and tried the node down, empty wallet and stuck transaction cases on signet and regtest | https://github.com/aozcan4482/noteproof/pull/83 | evet (129) |
+| 2026-11-30 | P10 | - | 0.5 | Tagged release v0.3.0 for the integration phase and wrote its short release note | https://github.com/aozcan4482/noteproof/releases/tag/v0.3.0 | evet (130) |
+
+### 1 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-01 | P10 | - | 1 | Reviewed and merged five pull requests: the evaluation notes, the README and user guide, the K-008 rule update and the register API pages | https://github.com/aozcan4482/noteproof/pull/104 | evet (131) |
+| 2026-12-01 | P10 | S3 | 0.5 | Limited the tagger measurement job in CI to changes in tagger, evalset or ontology | https://github.com/aozcan4482/noteproof/pull/101 | evet (132) |
+| 2026-12-01 | P12 | S2 | 0.5 | Checked the first two acceptance nights of the daily job and recorded their signet transactions | https://github.com/aozcan4482/noteproof/pull/83 | evet (133) |
+
+### 2 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | P10 | S7 | 1 | Reviewed the signet chain check and the dry-run fixes on the search, upload and proof pages and merged them | https://github.com/aozcan4482/noteproof/pull/108 | evet (134) |
+
+### 3 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | P12 | S2 | 1 | Found from the power log why the third night did not run and added the lid and power rule to the operations guide | https://github.com/aozcan4482/noteproof/pull/83 | evet (135) |
+| 2026-12-03 | P10 | - | 0.5 | Checked the open pull request queue and deleted eighteen merged branches without touching open pull requests | - | evet (136) |
 
 ## `anchor/` dosya rehberi
 

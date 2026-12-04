@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 from datetime import date
 from pathlib import Path
@@ -40,6 +41,13 @@ from .rpc import BitcoinRPC, RpcError
 from .store import Batch, Store, default_db_path
 
 PROOFS_DIR_NAME = "proofs"  # data/proofs/<hash>.json (02 bölüm 2)
+
+
+def is_out_of_funds(error: RpcError) -> bool:
+    """Cüzdanda coin bitti mi? Bitcoin Core bunu iki biçimde bildirir: -6 "Insufficient funds" ve
+    fundrawtransaction'da -4 "The total exceeds your balance when the ... fee is included" (regtest'te denendi)."""
+    message = error.message.lower()
+    return error.code == -6 or (error.code == -4 and ("balance" in message or "insufficient" in message))
 
 # NP-CONTRACT(02#5.5): mainnet reddedilir; bu kontrol kaldırılmaz (03 bölüm 9).
 ALLOWED_CHAINS = {"signet", "regtest", "test", "testnet4"}
@@ -105,6 +113,18 @@ def wait_for_confirmation(
         sleep(poll_seconds)
 
 
+def _write_atomic(path: Path, text: str) -> None:
+    """Dosyayı önce geçici adla yazar, sonra tek adımda yerine koyar.
+
+    Kayıt servisi (Arda, register.sync_proofs) data/proofs/ klasörünü 5 dakikada bir okur. Doğrudan yazsaydık
+    okuma yazmanın ortasına denk geldiğinde yarım bir JSON görürdü. os.replace aynı klasörde atomiktir:
+    okuyan ya eski hâli (dosya yok) ya da tam dosyayı görür. Geçici dosya .json ile bitmez, okunmaz.
+    """
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def write_proofs(store: Store, batch: Batch, network: str, out_dir: Path) -> list[Path]:
     """Onaylanmış batch'teki her not için <noteHash>.json proof dosyası yazar."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -115,7 +135,7 @@ def write_proofs(store: Store, batch: Batch, network: str, out_dir: Path) -> lis
             batch.block_height, batch.block_hash, batch.block_time, network,
         )
         path = out_dir / f"{note.note_hash}.json"
-        path.write_text(json.dumps(proof, indent=2))
+        _write_atomic(path, json.dumps(proof, indent=2))
         written.append(path)
     return written
 
@@ -163,14 +183,28 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--poll", type=float, default=30, help="onay kontrolleri arası saniye")
     args = parser.parse_args(argv)
 
+    try:
+        rpc = BitcoinRPC.from_env()
+    except KeyError as e:
+        print(f"Ayar eksik: {e.args[0]} ortam değişkeni tanımlı değil (02 bölüm 8). İşletim kılavuzu: docs/ops/daily.md")
+        return 2
+
+    # Hata çıkış kodları zamanlayıcı betiği (docs/ops/noteproof-daily.sh) ve işletim kılavuzu içindir:
+    # 0 tamam, 1 node ya da cüzdan sorunu (batch yarıda kaldıysa bir sonraki çalışmada devam eder), 2 ayar eksik.
     store = Store(args.db)
     try:
         batches = run_daily(
-            store, BitcoinRPC.from_env(), Path(args.out),
+            store, rpc, Path(args.out),
             max_blocks=args.max_blocks, poll_seconds=args.poll,
         )
     except RpcError as e:
         print(f"Bitcoin node hatası: {e}")
+        if is_out_of_funds(e):
+            print("Cüzdanda yeterli signet coin yok: faucet'ten coin al (docs/ops/daily.md, 'Bakiye bitti').")
+        return 1
+    except OSError as e:
+        # urllib bağlantı hataları OSError'dır: node kapalı ya da RPC adresi yanlış.
+        print(f"Bitcoin node'una bağlanılamadı ({e}). Node açık mı? (docs/ops/daily.md, 'Node kapalı')")
         return 1
     finally:
         store.close()
