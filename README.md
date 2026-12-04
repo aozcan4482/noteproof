@@ -71,9 +71,16 @@ python -m pip install -e ".[dev,all]"
 ```
 
 Windows'ta 3. adımda "running scripts is disabled" hatası gelirse bir kez
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırılır. Satırın başında `(.venv)` görünmelidir.
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` çalıştırılır. Okul ya da iş bilgisayarında bu reddedilirse
+yalnızca o pencere için `Set-ExecutionPolicy -Scope Process Bypass` yazılır. Satırın başında `(.venv)` görünmelidir.
 
-Repo kökünde bir `.env` dosyası oluştur (repoya girmez). Herkes için tek satır yeterlidir:
+Windows'ta 2. adımda `py` bulunamazsa Python kurulu değildir (`python --version` Microsoft Store'u açar ya da hata
+verir). `winget install -e --id Python.Python.3.12` ile kurulur; ardından **PowerShell penceresi kapatılıp yeniden
+açılır**, yoksa açık pencere yeni kurulan `py`'yi görmez. Yeni pencerede de bulunamazsa:
+`& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv`.
+
+Repo kökünde bir `.env` dosyası oluştur (repoya girmez). Herkes için tek satır yeterlidir
+(PowerShell'de: `Set-Content .env "NOTEPROOF_DATA_DIR=./data"`):
 
 ```
 NOTEPROOF_DATA_DIR=./data
