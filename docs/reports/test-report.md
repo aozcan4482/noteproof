@@ -50,7 +50,7 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | 1. Bütün testler CI'da geçer | Her push'ta GitHub Actions, timestamp testleri için regtest node'u | `ci.yml` her push ve PR'da Python + tarayıcı testlerini çalıştırıyor; regtest testi gerçek `bitcoind` ile, atlanırsa CI kırmızı | **Tamam** |
 | 2. Notlar shape'lere uyar | Kayıt servisinin testlerinde pySHACL | `register/test_register.py::test_registered_note_conforms_to_the_shapes`; her kayıtta SHACL denetimi, ihlalde 422 ve kayıt yok | **Tamam** |
 | 3. Zincire yalnızca 32 byte'lık kök gider | Test çalışmasındaki bütün OP_RETURN çıktılarını çözen test | `anchor/test_daily.py::test_only_32_byte_roots_reach_the_chain`, `anchor/test_opreturn.py`; signet'te gerçek işlem (#67): tek OP_RETURN, 32 byte | **Tamam** |
-| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Kopya uyarısı: 20/20 (hedef ≥ %90), 0 yanlış alarm (`docs/reports/copywarn.md`). Tagger: 27 notta O3 %79,3 (hedef %80; `docs/analysis/aleyna-prompt-v1.md`). Set 36/60 (#119) | **Kısmen**: set 60 nota çıkmadı; O3 bir konu farkla altında |
+| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Kopya uyarısı: 20/20 (hedef ≥ %90), 0 yanlış alarm (`docs/reports/copywarn.md`). Tagger: 27 notta O3 %79,3 (hedef %80; `docs/analysis/aleyna-prompt-v1.md`). Set 45/60 (#119) | **Kısmen**: set 60 nota çıkmadı; O3 bir konu farkla altında |
 
 ## 5. Ek ölçümler
 
@@ -58,14 +58,16 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | --- | --- | --- |
 | Performans, 500 notluk arşiv | Önizleme 0,05 s, en yavaş arama 0,11 s (sınır 3 s); dil modeli hariç | `docs/reports/performance.md` (EMN-5) |
 | Benzerlik yöntemleri | Mevcut yöntem iki sette de 20/20, en geniş ayrım payı; K-002 değişmedi | `docs/analysis/emine-similarity-methods.md` (EMN-R1) |
+| Telefonda hız (Chrome telefon taklidi: 360 px, Slow 4G, 4x yavaş işlemci; 27 not) | Arama ortanca 0,67 s, en kötü 0,69 s. Kanıt kontrolü ilk denemede 0,56 s, signet zincir kontrolü dahil 1,54 s (sınır 3 s) | `docs/analysis/erdener-hiz-olcumu.md` (ERD-6, #117) |
+| Erişilebilirlik (axe-core, WCAG 2.1 A ve AA; 7 ekran, 360 px) | Tek ihlal (kanıt sayfasında başlık sırası) düzeltildi, kalan 0. Klavyeyle odak sırası doğru. Ekran okuyucuyla denenmedi | `docs/analysis/erdener-erisilebilirlik.md` (ERD-6, #123) |
 
 ## 6. Açık işler (10 Aralık güncellemesine kadar)
 
 | İş | Sahip | Neden |
 | --- | --- | --- |
-| Değerlendirme setini 60 nota çıkarmak (şu an 36; #119 incelemede) | emine (EMN-2), ekipten notlar | DoD 4 |
+| Değerlendirme setini 60 nota çıkarmak (şu an 45, #119) | emine (EMN-2), ekipten notlar | DoD 4 |
 | Set tamamlanınca planted copy'leri yeniden üretip O5'i yeniden ölçmek | emine (EMN-3) | DoD 4 |
-| O3'ü 60 notta ölçmek; iki adımlı istem ve boş yanıt sorunu | aleyna (ALY-6) | DoD 4, O3 %79,3 |
+| O3'ü 60 notta ölçmek. İki adımlı istem (#126, incelemede) 27 notta %89 ve %93 verdi | aleyna (ALY-6) | DoD 4, O3 %79,3 (`main`) |
 | Pilotta önizleme süresini Groq ile ölçmek | aysu, aleyna | `performance.md` bölüm 4 |
 | S7'nin elle kabulü (sunucu kapalıyken proof sayfası) | aysu (AYS-1), pilot | Story kabul senaryosu |
 | xfail testi (`405` yerine `404`) | arda | Bilinen FastAPI davranışı |
