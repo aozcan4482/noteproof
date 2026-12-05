@@ -137,7 +137,9 @@ def test_s3_suggestion_contains_only_vocabulary_ids(client, llm):
     suggestion = preview.json()["suggestion"]
     assert suggestion["course"] == SUGGESTION["course"]
     assert suggestion["topics"] == ["Topic_TransactionFees"]  # "Topic_Uydurma" süzüldü
-    assert llm.calls == 1
+    # ALY-6 istem v2 (#126): dil modeli iki adımda (ders, sonra konular) ve boş yanıtta bir kez daha çağrılır;
+    # çağrı sayısı değil, çağrıldığı denetlenir.
+    assert llm.calls >= 1
 
 
 def test_s4_topic_not_in_vocabulary_is_rejected_and_never_anchored(client, data_dir, rpc):
