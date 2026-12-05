@@ -33,11 +33,14 @@ birlikte güncellenir.
 ## 3. Yükleyince ne olur
 
 - Sistem notun dijital parmak izini (SHA-256 hash) hesaplar ve kaydı takma adınla tutar.
-- **Notun metni yurt dışına gider.** Ders ve konu önerisi için notun metni, yapay zekâ servisi
-  ABD merkezli **Groq** şirketinin **yurt dışındaki** sunucularına gönderilir (K-005). Bu, notta kişisel veri varsa o verinin yurt
-  dışına aktarılması demektir. Bu yüzden notuna adını, öğrenci numaranı, telefonunu ya da başka birinin
-  kişisel bilgisini yazma. Yalnızca takma adın ve dosyanın kendisi arşivde kalır; Groq'a ad ya da hesap
-  bilgisi gönderilmez.
+- **Notun ABD merkezli iki şirketin sunucularından geçer.**
+  - Pilotta uygulamaya ABD merkezli **Cloudflare** şirketinin sunucuları üzerinden ulaşırsın: yüklediğin
+    dosya, takma adın ve aramaların bu sunuculardan geçer (#143).
+  - Ders ve konu önerisi için notun metni ayrıca ABD merkezli **Groq** şirketinin **yurt dışındaki** yapay
+    zekâ sunucularına gönderilir (K-005). Groq'a takma adın ya da hesap bilgin gönderilmez.
+  - Bu, notta kişisel veri varsa o verinin yurt dışına aktarılması demektir. Bu yüzden notuna adını, öğrenci
+    numaranı, telefonunu ya da başka birinin kişisel bilgisini yazma.
+  - Takma adın ve dosyanın kendisi arşivde kalır.
 - Her gece 23:00'te o günün notlarının ortak parmak izi Bitcoin signet ağına yazılır. **Zincire notun
   içeriği, adın ya da numaran gitmez;** yalnızca 32 byte'lık bir değer gider.
 - Kanıt, notun o tarihte var olduğunu ve kimin kaydettiğini gösterir. **Notu ilk kimin yazdığını göstermez.**
