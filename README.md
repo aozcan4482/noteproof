@@ -92,7 +92,12 @@ NOTEPROOF_DATA_DIR=./data
 | --- | --- | --- |
 | Yapay zekâ etiket önerisi (K-005: Groq) | `NOTEPROOF_LLM_PROVIDER=groq`, `NOTEPROOF_LLM_MODEL=openai/gpt-oss-20b`, `NOTEPROOF_LLM_API_KEY` | Yükleme çalışır, öneri gelmez; ders ve konu listeden seçilir |
 | Günlük Bitcoin timestamp (signet) | `NOTEPROOF_RPC_URL`, `NOTEPROOF_RPC_USER`, `NOTEPROOF_RPC_PASSWORD`, `NOTEPROOF_RPC_WALLET` | Notlar kaydedilir, proof "Beklemede" kalır |
+| Arama sonucunun üstünde notlardan kısa yanıt (K-011) | Yapay zekâ satırındaki üç değişken ve `NOTEPROOF_SEARCH_ANSWERS=1` | Arama çalışır, yanıt kutusu görünmez |
 | Fotoğraftan metin (OCR) | Bilgisayara Tesseract kurulur (`tur` ve `eng` dil paketleriyle) | Fotoğraf kaydedilir ama metni çıkmaz; o not için öneri ve kopya uyarısı çalışmaz |
+
+Uygulama `.env` dosyasını kendisi okumaz. Bu değişkenleri, uygulamayı başlatacağın PowerShell penceresinde
+tanımla (örnek: `$env:NOTEPROOF_SEARCH_ANSWERS = "1"`); API anahtarını `$env:NOTEPROOF_LLM_API_KEY = Read-Host`
+ile yapıştır ve ardından `cls` ile ekranı temizle. Değişkenler o pencere kapanınca silinir.
 
 Bitcoin Core'un kurulumu ve signet node'u `docs/ops/signet.md`'dedir. API anahtarı, RPC şifresi ve cüzdan
 dosyası hiçbir zaman repoya girmez.
