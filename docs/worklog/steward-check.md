@@ -19,6 +19,10 @@ Eksiği olana aynı gün ekip grubundan haber verilir.
 | 2026-12-04 | aleyna | Sağlam: 148 kayıt, hash'ler yeniden hesaplandı; son kayıt 2026-12-04 | Eylem | 4 (84, 85, 99, 112) | 0 | evet (grup, 4 Ara) |
 | 2026-12-04 | aleyna | ″ | Burak | 26 (68–75, 89–95, 126–136) | 0 | evet (grup, 4 Ara) |
 | 2026-12-04 | aleyna | ″ | Erdener | 22 (78–83, 86–88, 115–125, 145–146) | 8 satır, 3 saat (29 Kas – 3 Ara; `docs/worklog/erdener.md`); hepsi girilmiş (115–122, 125) | evet (grup, 4 Ara) |
+| 2026-12-05 | eylem | Sağlam: 153 kayıt, hash'ler yeniden hesaplandı; son kayıt 2026-12-04 | Arda | 12 (47–55, 104–106) | 0 | — |
+| 2026-12-05 | eylem | ″ | Aysu | 17 (56–62, 100–103, 107–110, 113–114) | 0 | — |
+| 2026-12-05 | eylem | ″ | Aleyna | 9 (63–67, 111, 147–149) | 1 satır (1 Ara); kayıt 111 olarak girilmiş, taslak #126'da güncellendi | evet (grup, 5 Ara) |
+| 2026-12-05 | eylem | ″ | Emine | 25 (39–46, 76–77, 96–98, 137–144, 150–153) | 5 satır (3 Ara, saatler "?"); 137–139, 141, 142 olarak girilmiş, taslak #141'de güncellendi | evet (grup, 5 Ara) |
 
 Notlar (2026-11-27):
 
@@ -46,3 +50,11 @@ Notlar (2026-12-04, aleyna):
   "On 29 Nov ..." gibi tarihle başlıyor, bir satır 116 ve 117 olarak iki kayda bölünmüş). Eksik kayıt yok; taslak #117'de
   güncelleniyor. İlk kontrolde açıklamalar birebir eşleşmediği için "bulunamadı" yazılmıştı; Emine'nin incelemesiyle
   düzeltildi (#131).
+
+Notlar (2026-12-05, eylem):
+
+- Cuma kontrolü bir gün gecikti; 5 Aralık cumartesi 11:50'de, o anki `main` üzerinde yapıldı.
+- Zincir, Workbench'in formülüyle (`SHA-256(prev + U+001E + alanlar)`) yeniden hesaplandı; 153 kaydın hepsi tutuyor.
+  "Bu hafta", Aleyna'nın kontrolündeki gibi 28 Kasım – 4 Aralık arasında girilen kayıtlardır (kaydın giriş zamanına göre).
+- Dört üyenin de bu hafta kaydı var. Aleyna ve Emine'nin taslaklarındaki "hayır" satırlarının hepsi Workbench'e girilmişti;
+  yalnızca taslaklar güncellenmemişti. İkisine de 5 Aralık'ta gruptan haber verildi, aynı gün düzeltildi (#126, #141).
