@@ -114,6 +114,6 @@ ortak anlamlı sözcüğü olmayan cümleyi atar. Model K-005'teki istemcidir (`
 
 Verildi (5 Aralık; Erdener ekibe duyurdu). Final teslim 11 Aralık Cuma'dan 9 Aralık Çarşamba'ya çekildi.
 `05` bölüm 3'teki final kapıları aynen geçerli; hiçbiri kaldırılmadı. Faz 4 sıkıştırıldı: pilotun arama
-aşaması 7–8 Aralık, geri bildirim formu 8 Aralık 22:00'de kapanır, raporlar 9 Aralık 12:00'ye, proposal ve
+aşaması 6–8 Aralık, geri bildirim formu 8 Aralık 22:00'de kapanır, raporlar 9 Aralık 12:00'ye, proposal ve
 `v1.0.0` 9 Aralık 18:00'e kadar. 7 Aralık Pazartesi toplantısı yapılmaz; yerine herkes takvimdeki işinin
 durumunu grupta yazar. Ayrıntılı takvim `05` bölüm 2, Faz 4'tedir.

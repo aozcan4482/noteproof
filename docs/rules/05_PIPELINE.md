@@ -186,8 +186,8 @@ hiçbiri kalkmadı; işler üst üste bindirildi. Her satırın saatine kadar i�
 
 | Ne zaman | İş | Kim |
 | --- | --- | --- |
-| 5–6 Aralık | Yükleme (pilot görev G1) | aysu, emine |
-| 7 Aralık Pazartesi | Arama ve kanıt kontrolü başlar (G2, G3); 6 Aralık notlarının kanıtı 23:00 damgasından sonra hazır. Toplantı yok; herkes takvimdeki işinin durumunu grupta bir satırla yazar | aysu, emine; durum turu erdener |
+| 5–6 Aralık | Yükleme (pilot görev G1); 6 Aralık'ta arama da başlar (G2) | aysu, emine |
+| 7 Aralık Pazartesi | Arama sürer; kanıt kontrolü (G3) başlar: 6 Aralık notlarının kanıtı 23:00 damgasından sonra hazır. Toplantı yok; herkes takvimdeki işinin durumunu grupta bir satırla yazar | aysu, emine; durum turu erdener |
 | 8 Aralık Salı | Arama ve O4 ölçümleri biter; geri bildirim formu 22:00'de kapanır. Pilot sayıları (yüklenen not, ders, takma ad sayısı) Aysu'ya. O1, O2, O3, O6 değerleri Emine'ye. Test raporunun son hâli | aysu, burak, eylem, aleyna, emine |
 | 9 Aralık Çarşamba 12:00 | `docs/pilot/results.md`; kabul sonuçları, doğrulama yazısı ve lessons learned; değerlendirme raporu; son work log kayıtları ve zincir kontrolü | aysu, emine, eylem, aleyna, herkes |
 | 9 Aralık Çarşamba 18:00 | Arda proposal dosyasını final aşamasına günceller; Burak `v1.0.0` etiketini atar | arda, burak |
