@@ -2,7 +2,7 @@
 NOTEPROOF-FILE
 module:   tests/web
 owner:    erdener         second: burak
-story:    S1, S3, S4
+story:    S1, S3, S4, S5
 contract: 02#7 HTTP API (istemci tarafı)
 depends:  web/js/api.js, web/js/config.js
 status:   wip
@@ -24,6 +24,7 @@ import {
   getSession,
   getVocabulary,
   previewNote,
+  searchAnswer,
   searchNotes,
 } from "../../web/js/api.js";
 import { MAX_UPLOAD_BYTES, MOCK_ENDPOINTS, USE_MOCK } from "../../web/js/config.js";
@@ -179,6 +180,27 @@ test("arama gerçek API'ye parametrelerle gider", async () => {
   assert.equal(url.pathname, "/api/search");
   assert.equal(url.searchParams.get("topic"), "Topic_Transactions");
   assert.equal(url.searchParams.get("q"), "ücret");
+});
+
+test("s5 arama yanıtı ayrı uç noktaya aramayla aynı parametrelerle gider (ERD-8)", async () => {
+  replies["GET /api/search/answer"] = { status: 200, body: { answer: null } };
+  const { answer } = await searchAnswer({ topic: "Topic_Transactions", q: "ücret" });
+  assert.equal(answer, null);
+  const url = new URL(calls[0].url, "http://x");
+  assert.equal(url.pathname, "/api/search/answer");
+  assert.equal(url.searchParams.get("topic"), "Topic_Transactions");
+  assert.equal(url.searchParams.get("q"), "ücret");
+  assert.equal(url.searchParams.has("course"), false);
+});
+
+test("sahte arama yanıtı yalnızca sahte arama sonucundaki notlara atıf yapar", () => {
+  const results = JSON.parse(readFileSync(new URL("search.json", mockDir))).results.map((c) => c.noteHash);
+  const { answer } = JSON.parse(readFileSync(new URL("search-answer.json", mockDir)));
+  assert.ok(answer.sentences.length > 0);
+  for (const s of answer.sentences) {
+    assert.ok(s.text.length > 0 && s.notes.length > 0);
+    for (const h of s.notes) assert.ok(results.includes(h), h);
+  }
 });
 
 test("sunucuya ulaşılamazsa network hatası döner", async () => {

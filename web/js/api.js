@@ -185,6 +185,19 @@ export async function searchNotes({ course = "", topic = "", q = "" } = {}) {
   return request(`/search?${params}`);
 }
 
+/**
+ * GET /api/search/answer?course=&topic=&q= → {"answer": null | {"sentences": [{"text", "notes": [hash]}]}} (ERD-8).
+ * Yanıt arama sonucunu beklemeden ayrı istenir; gelmezse ya da hata verirse arama bundan etkilenmez.
+ */
+export async function searchAnswer({ course = "", topic = "", q = "" } = {}) {
+  if (mocked("answer")) return mockFile("search-answer.json");
+  const params = new URLSearchParams();
+  if (course) params.set("course", course);
+  if (topic) params.set("topic", topic);
+  if (q) params.set("q", q);
+  return request(`/search/answer?${params}`);
+}
+
 /** GET /api/notes/{hash} → not kartı */
 export async function getNote(noteHash) {
   if (!mocked("note")) return request(`/notes/${encodeURIComponent(noteHash)}`);
