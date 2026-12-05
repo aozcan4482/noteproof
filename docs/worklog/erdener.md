@@ -61,7 +61,7 @@ ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyor · FastAPI 0.1
 | 2026-12-04 | P13 | - | 0.25 | On 4 Dec recorded decision K-011 on search answers with the answer API and bumped the rule set to version 3.4 | https://github.com/aozcan4482/noteproof/pull/129 | hayır |
 | 2026-12-04 | P07 | S5 | 1.5 | On 4 Dec built search answers that cite the found notes with the K-005 model, off by default, with 18 tests | https://github.com/aozcan4482/noteproof/pull/130 | hayır |
 | 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed work-log PR 128: recomputed the hash chain and checked that entries 147-148 were only appended | https://github.com/aozcan4482/noteproof/pull/128 | hayır |
-| 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | <bu PR'ın linki> | hayır |
+| 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | https://github.com/aozcan4482/noteproof/pull/139 | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
