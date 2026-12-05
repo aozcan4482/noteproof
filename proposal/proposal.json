@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T16:19:48.396Z",
+ "saved": "2026-12-05T16:34:23.091Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3061,6 +3061,48 @@
     "ref": "",
     "prev": "3bc08c0832a54abfb2c7c68bc1fe7379620e337fed7996737c6357e59e8c8221",
     "hash": "4df27974f193a040ab5fa68f66c2261458a69d1b3de9c91d2880dab909cb0f8a"
+   },
+   {
+    "seq": 168,
+    "ts": "2026-12-05T16:33:38.135Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Raised that pilot traffic passes through the Cloudflare tunnel and reviewed the consent text, upload rules and upload notice updates (pull requests 143, 145, 147 and 148)",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/145",
+    "kind": "work",
+    "ref": "",
+    "prev": "4df27974f193a040ab5fa68f66c2261458a69d1b3de9c91d2880dab909cb0f8a",
+    "hash": "46875cdaabd30a739a836912413d4e7914a655e35e44b9d2c9c053b79e211114"
+   },
+   {
+    "seq": 169,
+    "ts": "2026-12-05T16:34:03.754Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S5",
+    "hours": 1,
+    "description": "Reviewed the search answer test with the real model and work-log pull request 144, and checked that search queries would reach Groq if answers were turned on",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/139",
+    "kind": "work",
+    "ref": "",
+    "prev": "46875cdaabd30a739a836912413d4e7914a655e35e44b9d2c9c053b79e211114",
+    "hash": "678b2a04bca187347a6a58b421b6a5c39387abcd2eb6ca4c2f606ae57d3789f7"
+   },
+   {
+    "seq": 170,
+    "ts": "2026-12-05T16:34:21.034Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.25,
+    "description": "Reviewed the two-step tagging prompt after the main merge, ran the full test suite on it, and checked the chain of work-log pull request 149",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/126",
+    "kind": "work",
+    "ref": "",
+    "prev": "678b2a04bca187347a6a58b421b6a5c39387abcd2eb6ca4c2f606ae57d3789f7",
+    "hash": "500dcd91289c9d67eb805cbf476787795adeab94cc3c2c9d7fce2418d07dbcdd"
    }
   ],
   "repoCheck": {
