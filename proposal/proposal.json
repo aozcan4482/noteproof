@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T12:13:59.551Z",
+ "saved": "2026-12-05T13:07:26.577Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -2865,6 +2865,34 @@
     "ref": "",
     "prev": "737101f686d71d0dc505f3b887998174e5acb4ef8e259cdc71561c3362711379",
     "hash": "c0d355763a7b721206ecab8a76fad047fa0a81830bdfc68f8fcc7cf87458724e"
+   },
+   {
+    "seq": 154,
+    "ts": "2026-12-05T13:06:57.456Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.25,
+    "description": "Updated the work-log draft after the Friday steward check: marked entries 137-153 with their hours and the correction of entry 13",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/141",
+    "kind": "work",
+    "ref": "",
+    "prev": "c0d355763a7b721206ecab8a76fad047fa0a81830bdfc68f8fcc7cf87458724e",
+    "hash": "d1735446f08bf993edd7727d22400f8e5dfd11259d99de737d3e49e41dcc76a9"
+   },
+   {
+    "seq": 155,
+    "ts": "2026-12-05T13:07:22.510Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.25,
+    "description": "Reviewed handover note pull request 136 and compared entries 113 and 114 with the work log",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/136",
+    "kind": "work",
+    "ref": "",
+    "prev": "d1735446f08bf993edd7727d22400f8e5dfd11259d99de737d3e49e41dcc76a9",
+    "hash": "b80ad67889e2518c6ab7c39bb59e5ac0013bd3246e4c8382a666f2f66809db78"
    }
   ],
   "repoCheck": {
