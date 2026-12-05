@@ -110,11 +110,45 @@ jobs:
   # AI tagger ölçümü (O3, Aleyna'nın talebi, #47): değerlendirme setindeki notlar için gerçek dil modeliyle öneri alır
   # ve bilinen konularla karşılaştırır. Ayrı iş olmasının nedeni: Groq anahtarı (K-005) yalnızca burada görünür,
   # test adımları onu hiç görmez (testler FakeLLM ile çalışır, 03 bölüm 8).
-  # Yalnızca main'e push'ta ve elle başlatıldığında çalışır: her PR'da gerçek API çağrısı yapıp ücretsiz kotayı
-  # harcamamak için. Anahtar yoksa betik "atlandı" deyip 0 ile çıkar; hedefin (%80) altındaysa 1 ile çıkar.
+  # Yalnızca elle başlatıldığında ve main'e gelen push tagger/, evalset/ ya da ontology/ altında bir dosyayı
+  # değiştirdiğinde çalışır (tagger-paths işi bakar). Her PR'da ya da ilgisiz her merge'de gerçek API çağrısı Groq'un
+  # günlük token sınırını dolduruyordu (Aleyna'nın talebi, #99). Anahtar yoksa betik "atlandı" deyip 0 ile çıkar;
+  # hedefin (%80) altındaysa 1 ile çıkar.
+  tagger-paths:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tagger'ı etkileyen dosya değişti mi?
+        id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        # BEFORE, push'tan önceki main'dir; merge commit'inde PR'ın getirdiği bütün dosyalar bu farkta görünür.
+        # Önceki commit bilinmiyorsa (ilk push, force push) güvenli taraf: ölç.
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            echo "Önceki commit bilinmiyor; ölçüm çalışacak."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE '^(tagger|evalset|ontology)/'; then
+            echo "tagger/, evalset/ ya da ontology/ değişti; ölçüm çalışacak."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Tagger'ı etkileyen dosya değişmedi; ölçüm atlanacak."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
   tagger-eval:
-    needs: test
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    needs: [test, tagger-paths]
+    # always(): elle başlatınca tagger-paths atlanır; yine de test yeşilse ölçüm çalışmalı.
+    if: >-
+      always() && needs.test.result == 'success' &&
+      (github.event_name == 'workflow_dispatch' || needs.tagger-paths.outputs.run == 'true')
     # Aynı anda tek ölçüm: iki merge aynı dakikada olunca iki ölçüm Groq'un istek sınırını birlikte aşıyordu
     # (HTTP 429). Çalışan ölçüm iptal edilmez; yenisi onun bitmesini bekler. Sırada en çok bir ölçüm bekler:
     # bir üçüncüsü gelirse bekleyeni GitHub iptal eder ve en son commit ölçülür.
