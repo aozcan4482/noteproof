@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T16:46:12.557Z",
+ "saved": "2026-12-05T18:36:44.410Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3117,6 +3117,48 @@
     "ref": "",
     "prev": "500dcd91289c9d67eb805cbf476787795adeab94cc3c2c9d7fce2418d07dbcdd",
     "hash": "57eb597c7ac9da01e6179fe37705c61b90ed8744536cb53e32ee62e4d34cafe0"
+   },
+   {
+    "seq": 172,
+    "ts": "2026-12-05T18:35:00.753Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "On 2 Dec restored entry 111 (aleyna) that log pull request 102 had overwritten and re-entered the EYL-8 entry as 112",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/107",
+    "kind": "work",
+    "ref": "",
+    "prev": "57eb597c7ac9da01e6179fe37705c61b90ed8744536cb53e32ee62e4d34cafe0",
+    "hash": "ac65ddd1aae7987dc3e5c5fbd4e54acb521c5a22d98b3f5e55c75279a3648bf2"
+   },
+   {
+    "seq": 173,
+    "ts": "2026-12-05T18:35:44.277Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "On 3 Dec reviewed evaluation set pull request 119: matched the 45 manifest rows to the note files and checked every course and topic ID against the vocabulary",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/119",
+    "kind": "work",
+    "ref": "",
+    "prev": "ac65ddd1aae7987dc3e5c5fbd4e54acb521c5a22d98b3f5e55c75279a3648bf2",
+    "hash": "ac8f57ee71147d4e00dfc0d6de3cd52c484d14fc3320f6195098f0b9e5bd1b0b"
+   },
+   {
+    "seq": 174,
+    "ts": "2026-12-05T18:36:35.810Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "Checked the work log of four members for the steward check of 5 Dec: recomputed the hash chain (153 entries) and the weekly entries and drafts",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/154",
+    "kind": "work",
+    "ref": "",
+    "prev": "ac8f57ee71147d4e00dfc0d6de3cd52c484d14fc3320f6195098f0b9e5bd1b0b",
+    "hash": "71d0e7f2362d7022ef157232462e2ea01bc420181f99f1abe561f88b50505a4a"
    }
   ],
   "repoCheck": {
