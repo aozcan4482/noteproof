@@ -46,12 +46,15 @@ status:   wip
         <button id="change-account" class="link-button" type="button">Değiştir</button>
       </div>
       <!-- Yurt dışı aktarım bilgisi dosya seçilmeden önce görünür: metin önizlemede gönderilir
-           (docs/pilot/upload-rules.md bölüm 3, K-005) -->
+           (docs/pilot/upload-rules.md bölüm 3, K-005). Pilotta uygulama Cloudflare tüneliyle açık olduğu
+           için bütün trafik Cloudflare'den geçer (5 Aralık, grup notu). -->
       <div class="notice info">
-        <strong>Notunun metni yurt dışına gider.</strong>
-        Ders ve konu önerisi için notun metni, ABD merkezli Groq şirketinin yurt dışındaki yapay zekâ
-        sunucularına gönderilir. Notuna adını, öğrenci numaranı, telefonunu ya da başka birinin kişisel bilgisini
-        yazma. Groq'a takma adın ya da hesap bilgin gönderilmez.
+        <strong>Notun ABD merkezli iki şirketin sunucularından geçer.</strong>
+        Uygulamaya ABD merkezli Cloudflare şirketinin sunucuları üzerinden ulaşıyorsun: yüklediğin dosya, takma
+        adın ve aramaların bu sunuculardan geçer. Ders ve konu önerisi için notun metni ayrıca ABD merkezli Groq
+        şirketinin yurt dışındaki yapay zekâ sunucularına gönderilir. Notuna adını, öğrenci numaranı,
+        telefonunu ya da başka birinin kişisel bilgisini yazma. Groq'a takma adın ya da hesap bilgin
+        gönderilmez.
       </div>
       <div id="dropzone" class="dropzone card">
         <p>Dosyayı buraya bırak</p>
@@ -66,7 +69,7 @@ status:   wip
     <!-- 3b. Öneriler ve onay -->
     <section id="review-view" hidden>
       <p><strong id="file-name"></strong></p>
-      <div class="row">
+      <div class="row nowrap">
         <span class="meta">Dijital parmak izi (hash): <span id="note-hash" class="mono"></span></span>
         <button type="button" class="term-help" data-term="hash" data-target="help-hash"></button>
       </div>
@@ -74,6 +77,11 @@ status:   wip
 
       <div id="already" class="notice info" hidden></div>
       <div id="copy-warnings"></div>
+      <!-- Dil modeli yanıt vermezse ya da dosyadan metin çıkmazsa öneri gelmez; alanlar boş kalır. -->
+      <div id="no-suggestion" class="notice info" hidden>
+        Bu not için ders ve konu önerisi gelmedi: dosyadan metin okunamamış ya da öneri servisi yanıt vermemiş olabilir.
+        Dersi ve konuları listeden seç; özet isteğe bağlı.
+      </div>
 
       <form id="confirm-form">
         <div id="violations" class="notice error" role="alert" hidden></div>

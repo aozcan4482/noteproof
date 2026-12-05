@@ -80,6 +80,8 @@ function checkFile(file) {
   const allowed = ALLOWED_TYPES.includes(file.type) || /\.(md|txt)$/i.test(file.name);
   if (!allowed) throw new ApiError(400, "unsupported_type");
   if (file.size > MAX_UPLOAD_BYTES) throw new ApiError(400, "too_large");
+  // Boş dosya: sunucu da reddeder, ama genel "bilgiler eksik" metniyle; sorunu burada adıyla söyleriz.
+  if (file.size === 0) throw new ApiError(400, "empty_file");
 }
 
 // ---------------------------------------------------------------------------
@@ -181,6 +183,19 @@ export async function searchNotes({ course = "", topic = "", q = "" } = {}) {
   if (topic) params.set("topic", topic);
   if (q) params.set("q", q);
   return request(`/search?${params}`);
+}
+
+/**
+ * GET /api/search/answer?course=&topic=&q= → {"answer": null | {"sentences": [{"text", "notes": [hash]}]}} (ERD-8).
+ * Yanıt arama sonucunu beklemeden ayrı istenir; gelmezse ya da hata verirse arama bundan etkilenmez.
+ */
+export async function searchAnswer({ course = "", topic = "", q = "" } = {}) {
+  if (mocked("answer")) return mockFile("search-answer.json");
+  const params = new URLSearchParams();
+  if (course) params.set("course", course);
+  if (topic) params.set("topic", topic);
+  if (q) params.set("q", q);
+  return request(`/search/answer?${params}`);
 }
 
 /** GET /api/notes/{hash} → not kartı */

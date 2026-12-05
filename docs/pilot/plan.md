@@ -97,11 +97,17 @@ yazısında belirtilir.
 
 Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sorusu olarak onaylanır.
 
+5 Aralık'ta Cloudflare bilgisi eklendi (uygulama pilotta Cloudflare tüneliyle açık, #143). Bu tarihten önce
+kaydolan 12 gönüllüye güncel metin gönderilir ve onayları yeniden alınır; yeniden onay vermeyen gönüllü
+pilota katılmaz. Kayıt formunun açıklaması ve onay kutusu da güncel metne göre değiştirilir.
+
 > **NoteProof pilotuna katılım hakkında**
 >
 > **Kısaca, imzalamadan önce bil:**
-> - **Yurt dışına giden:** Yalnızca notunun metni, ders ve konu önerisi için yurt dışındaki bir yapay zekâ
->   servisine (Groq) gider. Adın, takma adın ve dosyanın kendisi gitmez. Servis metni saklamaz.
+> - **Yurt dışından geçen:** Uygulamaya ABD merkezli Cloudflare şirketinin sunucuları üzerinden ulaşıyorsun:
+>   yüklediğin dosya, takma adın ve aramaların bu sunuculardan geçer. Ayrıca ders ve konu önerisi için
+>   notunun metni ABD merkezli Groq'un yurt dışındaki yapay zekâ sunucularına gider; Groq'a takma adın ve
+>   dosyanın kendisi gitmez, Groq metni saklamaz.
 > - **Kim görür:** Yüklediğin notu arşivi kullanan herkes görebilir; yanında takma adın ve tarih yazar.
 >   Şu an "yalnızca ben" ya da "yalnızca sınıf" seçeneği yok.
 > - **Zincire giden:** Yalnızca 32 byte'lık bir parmak izi. Notun içeriği, adın ya da numaran gitmez.
@@ -117,9 +123,14 @@ Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sor
 >
 > **Ne toplamıyoruz:** adın, öğrenci numaran ya da e-posta adresin. Sistem bunları sormaz ve saklamaz.
 >
+> **Uygulamaya Cloudflare üzerinden ulaşırsın.** Pilot süresince uygulama bir ekip üyesinin bilgisayarında
+> çalışır ve ABD merkezli Cloudflare şirketinin tüneliyle internete açılır. Yüklediğin dosya, takma adın ve
+> yaptığın aramalar Cloudflare'in yurt dışındaki sunucularından geçer. Bu yüzden notlarına kişisel bilgi
+> yazma; bu, yalnızca arama yapacaksan da geçerlidir, çünkü aramaların da bu sunuculardan geçer.
+>
 > **Notunun metni yurt dışına gider.** Yüklediğin notun dersini ve konularını önermek için notun metni,
 > yapay zekâ servisi Groq'un (ABD merkezli bir şirket) yurt dışındaki sunucularına gönderilir. Servis bu
-> metni saklamaz. Adın ya da takma adın gönderilmez. Notunda
+> metni saklamaz. Groq'a adın ya da takma adın gönderilmez. Notunda
 > senin ya da başkasının kişisel bilgisi (ad, numara, telefon) varsa o bilgi de yurt dışına gitmiş olur;
 > bu yüzden notlarına bu tür bilgileri yazma ya da yüklemeden önce çıkar.
 >
@@ -137,7 +148,8 @@ Gönüllüye katılmadan önce okunur ya da gönderilir. Kayıt formunun ilk sor
 >
 > **Sonuçlar** yalnızca toplu sayılar ve isimsiz alıntılar olarak proje raporunda kullanılır.
 >
-> ☐ Okudum, pilota gönüllü olarak katılmayı kabul ediyorum.
+> ☐ Okudum, pilota gönüllü olarak katılmayı ve uygulamayı kullanırken dosyalarımın, takma adımın ve
+> aramalarımın Cloudflare'in yurt dışındaki sunucularından geçmesini kabul ediyorum.
 >
 > ☐ Notlarımın metninin etiket önerisi için Groq'un yurt dışındaki sunucularına gönderilmesini kabul ediyorum.
 >
@@ -166,6 +178,11 @@ Google Forms, pilotun sonunda. İsim ve numara sorulmaz. Gönüllü kodunu (`gö
 
 - Not metinleri etiket önerisi için Groq'a (ABD merkezli, yurt dışı) gider (K-005). Gönüllülere bu, rıza metninde ayrı bir
   kutuyla sorulur (bölüm 7). Ekip, pilot notlarında kişisel bilgi olmadığını yüklemeden önce hatırlatır.
+- Pilotta uygulama Burak'ın bilgisayarında çalışır ve Cloudflare tüneliyle internete açılır; yüklenen dosyalar,
+  takma adlar ve aramalar Cloudflare'in (ABD merkezli) sunucularından geçer. Bu, rıza metninin ilk kutusunda
+  sorulur (bölüm 7) ve yükleme sayfasındaki bilgi kutusunda da yazar (#143).
+- Arama yanıtı (K-011) pilotta kapalıdır. Açılırsa arayanın yazdığı sorgu ve not özetleri de Groq'a gider; bu
+  durumda önce rıza metni güncellenir ve gönüllülerden yeniden onay alınır.
 - Ham veri (kronometre kayıtları, form yanıtları, takma ad eşleşmeleri) repoya girmez. Ekibin kapalı
   klasöründe tutulur; bu klasöre yalnızca Aysu ve Emine erişir. Ham veri dönem sonunda (22 Aralık 2026)
   silinir.

@@ -13,7 +13,7 @@ status:   wip
  * Yazar olarak yalnızca takma ad gösterilir; kopya için metin her zaman "Olası kopya"dır.
  */
 
-import { getVocabulary, searchNotes, getNote } from "./api.js";
+import { getNote, getVocabulary, searchAnswer, searchNotes } from "./api.js";
 import {
   COPY_NOTE_TEXT,
   PENDING_TEXT,
@@ -109,6 +109,39 @@ function renderResults(results) {
   }
 }
 
+/**
+ * Arama yanıtı (ERD-8). Cümlelerdeki numara, notun listedeki sırasıdır ve not ayrıntısına bağlanır.
+ * Yanıt gelmezse, hata verirse ya da bu arama artık güncel değilse kutu gizli kalır.
+ */
+let answerRequest = 0;
+async function loadAnswer(params, results) {
+  const box = $("answer");
+  box.hidden = true;
+  const mine = ++answerRequest;
+  if (!results.length) return;
+  let answer = null;
+  try {
+    ({ answer } = await searchAnswer(params));
+  } catch {
+    return;
+  }
+  if (mine !== answerRequest || !answer?.sentences?.length) return;
+  const order = new Map(results.map((card, i) => [card.noteHash, { n: i + 1, title: card.title }]));
+  const body = $("answer-sentences");
+  body.replaceChildren();
+  for (const sentence of answer.sentences) {
+    const cited = sentence.notes.filter((h) => order.has(h));
+    if (!cited.length) continue; // listede olmayan nota atıf gösterilmez
+    const p = el("p", {}, `${sentence.text} `);
+    for (const h of cited) {
+      const { n, title } = order.get(h);
+      p.append(el("a", { class: "cite", href: `#not/${h}`, "aria-label": `Kaynak ${n}: ${title}` }, `[${n}]`), " ");
+    }
+    body.append(p);
+  }
+  box.hidden = body.childElementCount === 0;
+}
+
 async function runSearch() {
   const submit = $("search-form").querySelector('button[type="submit"]');
   $("search-error").hidden = true;
@@ -116,9 +149,13 @@ async function runSearch() {
   submit.disabled = true;
   $("results").setAttribute("aria-busy", "true");
   $("result-count").textContent = "Aranıyor...";
+  $("answer").hidden = true;
+  answerRequest++; // önceki aramanın geç gelen yanıtı gösterilmez
   try {
-    const { results } = await searchNotes({ course: $("course").value, topic: $("topic").value, q: $("q").value.trim() });
+    const params = { course: $("course").value, topic: $("topic").value, q: $("q").value.trim() };
+    const { results } = await searchNotes(params);
     renderResults(results);
+    loadAnswer(params, results); // beklenmez: sonuçlar yanıtı beklemeden görünür
   } catch (err) {
     renderResults([]);
     $("empty").hidden = true;
@@ -153,7 +190,7 @@ async function showDetail(noteHash) {
   $("d-title").textContent = card.title;
   $("d-course").textContent = labelFor(vocabulary, card.course);
   $("d-topics").replaceChildren(...card.topics.map((t) => el("li", { class: "chip static" }, labelFor(vocabulary, t))));
-  $("d-summary").textContent = card.summary;
+  $("d-summary").textContent = card.summary || "Özet girilmemiş.";
   $("d-author").textContent = `@${card.author}`;
   $("d-registered").textContent = formatDateTime(card.registeredAt);
 

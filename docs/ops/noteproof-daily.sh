@@ -7,8 +7,9 @@
 # depends:  anchor.daily, register.sync_proofs
 # status:   wip
 #
-# Günlük timestamp işinin zamanlayıcı betiği (BRK-7). cron her gün 23:00'te bunu çalıştırır:
-#   0 23 * * * /bin/bash <repo>/docs/ops/noteproof-daily.sh
+# Günlük timestamp işinin zamanlayıcı betiği (BRK-7). Her gün 23:00'te çalışır:
+#   macOS: launchd (bash docs/ops/install-daily-macos.sh ile kurulur; uykuda kaçan işi uyanınca çalıştırır)
+#   Linux: cron   0 23 * * * /bin/bash <repo>/docs/ops/noteproof-daily.sh
 # Kurulum, günlükler ve hata durumları: docs/ops/daily.md
 #
 # Sırasıyla:

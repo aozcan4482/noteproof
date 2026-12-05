@@ -50,6 +50,15 @@ status:   wip
 
       <div id="search-error" class="notice error" role="alert" hidden></div>
       <p id="result-count" class="result-count" aria-live="polite"></p>
+      <!-- Arama yanıtı (ERD-8): yalnızca bulunan notlardan, her cümle nota atıflı; yanıt yoksa görünmez. -->
+      <section id="answer" class="card answer" aria-labelledby="answer-title" hidden>
+        <h2 id="answer-title" class="answer-title">Notlardan kısa yanıt</h2>
+        <div id="answer-sentences"></div>
+        <p class="hint">
+          Yapay zekâ bu yanıtı yalnızca aşağıdaki notlardan yazdı; köşeli parantezdeki numara cümlenin dayandığı
+          not. Yanlış olabilir: emin olmak için notun kendisine bak.
+        </p>
+      </section>
       <ul id="results" class="card-list"></ul>
       <div id="empty" class="card" hidden>
         <p id="empty-text">Bu ders ve konuda kayıtlı not yok.</p>

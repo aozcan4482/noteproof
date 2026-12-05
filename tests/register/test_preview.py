@@ -91,7 +91,9 @@ def test_s3_acceptance_transaction_fee_note_gets_course_and_topic(client, token,
     assert body["suggestion"]["topics"] == ["Topic_TransactionFees"]  # sözlükte olmayan konu süzüldü
     assert body["suggestion"]["summary"]
     assert body["copyWarnings"] == []
-    assert llm.calls == 1
+    # Model çağrıldı; kaç kez çağrıldığı tagger'ın (Aleyna) iç işidir: iki aşamalı istem (ALY-6, #126) önce dersi,
+    # sonra yalnızca o dersin konularını sorar.
+    assert llm.calls >= 1
 
 
 def test_s3_acceptance_preview_saves_nothing(client, token, llm, data_dir):

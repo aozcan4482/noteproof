@@ -1,6 +1,6 @@
 # 06 — Ortak kurulum (sıfırdan)
 
-Kural seti sürüm 3.3 · 2026-12-02
+Kural seti sürüm 3.4 · 2026-12-04
 
 Bu dosyanın tek amacı: **her üyenin bilgisayarını projede çalışacak hâle getirmek**. Burada herkes için
 ortak olan adımlar vardır; modüle özel ek kurulumlar üyenin kendi dosyasındadır.

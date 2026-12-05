@@ -118,6 +118,7 @@ export function topicWithNarrower(course, topicId) {
 const ERROR_TEXTS = {
   unsupported_type: "Bu dosya türü desteklenmiyor. PDF, JPEG, PNG ya da metin dosyası yükle.",
   too_large: "Dosya 10 MB'tan büyük.",
+  empty_file: "Dosya boş. İçinde notun olan bir dosya seç.",
   not_confirmed: "Kaydetmeden önce etiketleri kontrol ettiğini işaretle.",
   unauthorized: "Oturumun bulunamadı. Takma adınla yeniden hesap oluştur.",
   not_found: "Bu not bulunamadı.",
