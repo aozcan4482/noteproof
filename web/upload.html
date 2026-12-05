@@ -46,12 +46,15 @@ status:   wip
         <button id="change-account" class="link-button" type="button">Değiştir</button>
       </div>
       <!-- Yurt dışı aktarım bilgisi dosya seçilmeden önce görünür: metin önizlemede gönderilir
-           (docs/pilot/upload-rules.md bölüm 3, K-005) -->
+           (docs/pilot/upload-rules.md bölüm 3, K-005). Pilotta uygulama Cloudflare tüneliyle açık olduğu
+           için bütün trafik Cloudflare'den geçer (5 Aralık, grup notu). -->
       <div class="notice info">
-        <strong>Notunun metni yurt dışına gider.</strong>
-        Ders ve konu önerisi için notun metni, ABD merkezli Groq şirketinin yurt dışındaki yapay zekâ
-        sunucularına gönderilir. Notuna adını, öğrenci numaranı, telefonunu ya da başka birinin kişisel bilgisini
-        yazma. Groq'a takma adın ya da hesap bilgin gönderilmez.
+        <strong>Notun ABD merkezli iki şirketin sunucularından geçer.</strong>
+        Uygulamaya ABD merkezli Cloudflare şirketinin sunucuları üzerinden ulaşıyorsun: yüklediğin dosya, takma
+        adın ve aramaların bu sunuculardan geçer. Ders ve konu önerisi için notun metni ayrıca ABD merkezli Groq
+        şirketinin yurt dışındaki yapay zekâ sunucularına gönderilir. Notuna adını, öğrenci numaranı,
+        telefonunu ya da başka birinin kişisel bilgisini yazma. Groq'a takma adın ya da hesap bilgin
+        gönderilmez.
       </div>
       <div id="dropzone" class="dropzone card">
         <p>Dosyayı buraya bırak</p>
