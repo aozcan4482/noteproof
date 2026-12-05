@@ -1,6 +1,6 @@
 # Üye dosyası — Aysu Akdüzen (`aysu`)
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **Aysu'nun** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Aysu ile çalışan araç bu dosyayı uygular.
@@ -71,8 +71,8 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | AYS-3 | Pilot planı: `docs/pilot/plan.md` — hedef gönüllü sayısı ve nasıl bulunacakları, tarihler (5–9 Aralık), hangi dersler (Eylem'e liste), görevler (not yükle, not ara, proof kontrol et), ölçüm protokolü, bilgilendirme ve açık rıza metni, geri bildirim formu soruları | Plan Arda ve Emine tarafından incelendi; dersler listesi Eylem'e iletildi | AYS-1 | 27 Kas |
 | AYS-4 | Erdener'in PR'larını incele: metinler anlaşılır mı, akış kabul senaryosuna uyuyor mu, telefonda kullanılıyor mu, "olası kopya" dili hüküm içeriyor mu | Her `web/` PR'ına 24 saat içinde yorum | ERD-1 … | sürekli |
 | AYS-5 | Deneme oturumu: `v0.3.0` ile 2–3 öğrenci, her biri üç görevi yapar; takıldıkları yerler not edilir | Her bulgu bir GitHub issue (`feedback` + story etiketi); özet `docs/pilot/dry-run.md`'de | Faz 2 | 1 Ara |
-| AYS-6 | Pilot: gönüllüler kendi notlarını yükler; quiz haftasında not ararlar. Ölçümler: **O4** — 20 arama süresi (kronometreyle, konu verildiği andan doğru notun açıldığı ana kadar), medyan; geri bildirim formu | `docs/pilot/results.md`: katılımcı sayısı, yüklenen not sayısı, 20 süre ve medyan (hedef ≤ 2 dk; başlangıç 15 dk), form özetleri, anonim alıntılar. Ham veri repoda yok | AYS-3, BRK-7, `v0.9.0` | 9 Ara |
-| AYS-7 | Kabul ve doğrulama: `v0.9.0` ya da sonrası üzerinde yedi kabul senaryosunu çalıştır, sonuç tablolarını doldur; her story için "teslim edildi / edilmedi" ve kanıt linki; doğrulama yazısı ve **lessons learned** (İngilizce, en az 80 kelime; proposal'a girecek) | `docs/acceptance/` sonuçları dolu; `docs/pilot/validation.md` hazır ve Arda'ya iletildi | AYS-6 | 10 Ara |
+| AYS-6 | Pilot: gönüllüler kendi notlarını yükler; quiz haftasında not ararlar. Ölçümler: **O4** — 20 arama süresi (kronometreyle, konu verildiği andan doğru notun açıldığı ana kadar), medyan; geri bildirim formu | `docs/pilot/results.md`: katılımcı sayısı, yüklenen not sayısı, 20 süre ve medyan (hedef ≤ 2 dk; başlangıç 15 dk), form özetleri, anonim alıntılar. Ham veri repoda yok | AYS-3, BRK-7, `v0.9.0` | 9 Ara 12:00 |
+| AYS-7 | Kabul ve doğrulama: `v0.9.0` ya da sonrası üzerinde yedi kabul senaryosunu çalıştır, sonuç tablolarını doldur; her story için "teslim edildi / edilmedi" ve kanıt linki; doğrulama yazısı ve **lessons learned** (İngilizce, en az 80 kelime; proposal'a girecek) | `docs/acceptance/` sonuçları dolu; `docs/pilot/validation.md` hazır ve Arda'ya iletildi | AYS-6 | 9 Ara 12:00 |
 
 **Araç için notlar:**
 
@@ -94,8 +94,8 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | Emine, Erdener, Arda | Kabul senaryoları (test ve arayüz bunlara göre yapılır) | 23 Kas |
 | Eylem | Pilot dersleri listesi | 27 Kas |
 | Erdener | Arayüz geri bildirimi (PR yorumu ve issue) | sürekli |
-| Emine | O4 ölçümü (değerlendirme raporu için) | 9 Ara |
-| Arda | Story teslim durumları, doğrulama yazısı, lessons learned | 10 Ara |
+| Emine | O4 ölçümü (değerlendirme raporu için) | 8 Ara |
+| Arda | Story teslim durumları, doğrulama yazısı, lessons learned | 9 Ara 12:00 |
 
 ## 6. Başkalarından beklediklerin
 

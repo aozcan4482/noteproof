@@ -1,6 +1,6 @@
 # Üye dosyası — Eylem Sarıbal (`eylem`)
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **Eylem'in** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Eylem ile çalışan araç bu dosyayı uygular.
@@ -67,7 +67,7 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | EYL-6 | Kimlik listesini duyur: Aleyna (tagger istemi), Emine (`manifest.csv`), Erdener (arama) için `python -m ontology.list` çıktısını PR açıklamasına koy | Üçü de kimlikleri bu listeden alıyor | EYL-3 | 24 Kas |
 | EYL-7 | Entegrasyon desteği: Arda'nın ürettiği gerçek not grafiğini shape'lerden geçir; Erdener'in arama sorgusunu incele | Kayıt servisinin testlerinde pySHACL gerçek shape'lerle çalışıyor (DoD 2) | ARD-4, ERD-5 | 27 Kas |
 | EYL-8 | Sözlük genişletme: pilot gönüllülerinin not paylaşacağı dersler (Aysu'dan liste) için ders ve konu kavramları | Yeni dersler aynı kalıpta; mevcut kimlikler değişmemiş | AYS-3 | 2 Ara |
-| EYL-9 | O2 ölçümü: pilot notlarından onaylı etiketleri shape'lerden geçenlerin oranı | Sayı ve nasıl ölçüldüğü Emine'nin raporunda | pilot | 10 Ara |
+| EYL-9 | O2 ölçümü: pilot notlarından onaylı etiketleri shape'lerden geçenlerin oranı | Sayı ve nasıl ölçüldüğü Emine'nin raporunda | pilot | 8 Ara |
 
 **Tasarım notları (aracın uyacağı):**
 

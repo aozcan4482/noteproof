@@ -1,6 +1,6 @@
 # NoteProof — Yapay zekâ araçları için giriş dosyası
 
-Sürüm: 3.4 · 2026-12-04 · Sorumlu: Erdener Çimen
+Sürüm: 3.5 · 2026-12-05 · Sorumlu: Erdener Çimen
 
 **Kural seti repodadır** (`aozcan4482/noteproof`): bu dosya repo kökünde, diğer kural dosyaları
 `docs/rules/` altında. Geçerli kurallar her zaman `main`'deki hâlidir.
@@ -110,6 +110,7 @@ Sürüm notları:
 
 | Sürüm | Tarih | Değişiklik |
 | --- | --- | --- |
+| 3.5 | 2026-12-05 | Final teslim 9 Aralık Çarşamba'ya çekildi (K-012). Faz 4 takvimi sıkıştırıldı: arama ve ölçümler 7–8 Aralık, geri bildirim formu 8 Aralık'ta kapanır, raporlar 9 Aralık öğlene, proposal ve `v1.0.0` 9 Aralık akşamına; 7 Aralık toplantısı yapılmaz: `05` bölüm 2 ve 4, `04` bölüm 10, `07` K-012, `arda.md` ARD-9, `aysu.md` AYS-6 ve AYS-7, `burak.md` BRK-9, `emine.md` EMN-7, `eylem.md` EYL-9, `erdener.md` bölüm 7 |
 | 3.4 | 2026-12-04 | Arama yanıtı (ERD-8, D7'nin ikinci yarısı) sözleşmeye işlendi: `GET /api/search/answer`, `search/answer.py` imzası, `NOTEPROOF_SEARCH_ANSWERS` (varsayılan kapalı): `02` bölüm 5.6, 7, 8; `07` K-011 |
 | 3.3 | 2026-12-02 | K-008 verildi: proof sayfasının zincir kontrolü mempool.space signet API'si (yedek blockstream.info), Burak doğruladı: `07` K-008 |
 | 3.2 | 2026-11-29 | K-001 verildi: namespace `https://github.com/aozcan4482/noteproof/ns#` kalıcı (Eylem önerdi, Arda onayladı): `07` K-001 |
@@ -124,7 +125,7 @@ Sürüm notları:
 Kural seti repoda olduğu için güncelliği `git` ile izlenir: oturum başındaki senkron (`04` bölüm 2) ile
 `main` çekildiğinde kurallar da günceldir.
 
-- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 3.4 ile çalışıyorum."
+- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 3.5 ile çalışıyorum."
 - Dosyaların başındaki sürüm satırları birbirinden farklıysa dur ve söyle; bir kural değişikliği yarım kalmıştır.
 - Üyenin branch'i `main`'den geride kaldıysa kuralları `main`'deki hâliyle oku (`git show origin/main:AGENTS.md`)
   ya da önce branch'i güncelle (`04` bölüm 2).

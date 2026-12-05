@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -109,3 +109,11 @@ numaralarıyla döner. Kod atıfsız cümleyi, aramada olmayan nota atıf yapan 
 ortak anlamlı sözcüğü olmayan cümleyi atar. Model K-005'teki istemcidir (`tagger.llm.client_from_env`).
 Özellik `NOTEPROOF_SEARCH_ANSWERS` ile açılır, varsayılan kapalı: pilotta (5–9 Aralık) Groq kotası etiket
 önerilerine kalsın diye. Açmak ekibin kararıdır. Aynı arama aynı notlarla tekrarlanırsa yanıt bellekten verilir.
+
+## K-012 — Final teslim tarihi
+
+Verildi (5 Aralık; Erdener ekibe duyurdu). Final teslim 11 Aralık Cuma'dan 9 Aralık Çarşamba'ya çekildi.
+`05` bölüm 3'teki final kapıları aynen geçerli; hiçbiri kaldırılmadı. Faz 4 sıkıştırıldı: pilotun arama
+aşaması 7–8 Aralık, geri bildirim formu 8 Aralık 22:00'de kapanır, raporlar 9 Aralık 12:00'ye, proposal ve
+`v1.0.0` 9 Aralık 18:00'e kadar. 7 Aralık Pazartesi toplantısı yapılmaz; yerine herkes takvimdeki işinin
+durumunu grupta yazar. Ayrıntılı takvim `05` bölüm 2, Faz 4'tedir.
