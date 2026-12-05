@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T13:59:35.243Z",
+ "saved": "2026-12-05T15:27:33.542Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3005,6 +3005,48 @@
     "ref": "",
     "prev": "118334099dda8d31f4e49cb6b947790db1e56cff586681d6dff90c7c857b293b",
     "hash": "c5d4fe50a03579c83af34f86d3f681a9f5cf36362707aefba6098f7834fc98a4"
+   },
+   {
+    "seq": 164,
+    "ts": "2026-12-05T15:26:35.172Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "On 4 Dec reviewed and approved Erdener's pull requests for the search answer contract, search answers, phone speed measurement and accessibility audit",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/130",
+    "kind": "work",
+    "ref": "",
+    "prev": "c5d4fe50a03579c83af34f86d3f681a9f5cf36362707aefba6098f7834fc98a4",
+    "hash": "5fa612821e07e0a5535a993a47aab64b6bb94f6e23d7b26d6ea1689dfc3ad727"
+   },
+   {
+    "seq": 165,
+    "ts": "2026-12-05T15:27:01.960Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 3,
+    "description": "Prepared the pilot: checked the pilot setup, built the feedback form and the stopwatch sheet, and added the results and validation skeletons",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/138",
+    "kind": "work",
+    "ref": "",
+    "prev": "5fa612821e07e0a5535a993a47aab64b6bb94f6e23d7b26d6ea1689dfc3ad727",
+    "hash": "cb608d73270239ac1b71831e349eefb5d82c3f5f33a73eb2f0b994fc48a348b1"
+   },
+   {
+    "seq": 166,
+    "ts": "2026-12-05T15:27:26.325Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 2,
+    "description": "Added the Cloudflare tunnel to the consent text, upload rules and sign-up form, got renewed consent from all twelve volunteers, sent the pilot address and reviewed the search answer test",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/145",
+    "kind": "work",
+    "ref": "",
+    "prev": "cb608d73270239ac1b71831e349eefb5d82c3f5f33a73eb2f0b994fc48a348b1",
+    "hash": "3bc08c0832a54abfb2c7c68bc1fe7379620e337fed7996737c6357e59e8c8221"
    }
   ],
   "repoCheck": {
