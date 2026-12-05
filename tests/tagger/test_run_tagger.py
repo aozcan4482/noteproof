@@ -33,6 +33,11 @@ def answer(*topics: str, course: str = "Course_SEN0401") -> str:
     return json.dumps({"course": course, "topics": list(topics), "summary": "Bir. İki."})
 
 
+def per_note(*answers: str) -> FakeLLM:
+    """Not başına bir yanıt: suggest iki adımda sorar (ders, sonra konu); aynı yanıt ikisine de verilir."""
+    return FakeLLM(*[a for a in answers for _ in range(2)])
+
+
 @pytest.fixture(scope="module")
 def vocab() -> Vocabulary:
     return Vocabulary.load()
@@ -40,7 +45,7 @@ def vocab() -> Vocabulary:
 
 def test_precision_is_correct_suggested_topics_over_all_suggested_topics(vocab):
     notes = [note("n1", "Topic_TransactionFees"), note("n2", "Topic_FeeRate"), note("n3", "Topic_Blockchain")]
-    llm = FakeLLM(
+    llm = per_note(
         answer("Topic_TransactionFees", "Topic_FeeRate"),  # 1 doğru, 1 yanlış
         answer("Topic_FeeRate"),  # doğru
         answer("Topic_Blockchain"),  # doğru
@@ -54,7 +59,7 @@ def test_precision_is_correct_suggested_topics_over_all_suggested_topics(vocab):
 
 def test_reaching_the_target_passes(vocab):
     notes = [note(f"n{i}", "Topic_FeeRate") for i in range(5)]
-    r = run_tagger.evaluate(notes, vocab, FakeLLM(*[answer("Topic_FeeRate")] * 4, answer("Topic_Blockchain")))
+    r = run_tagger.evaluate(notes, vocab, per_note(*[answer("Topic_FeeRate")] * 4, answer("Topic_Blockchain")))
     assert r.precision == 0.8 and r.passed
 
 
@@ -77,7 +82,7 @@ def test_a_narrower_or_sibling_topic_is_still_wrong(vocab):
 def test_a_note_without_any_topic_counts_as_one_wrong(vocab):
     # Emine'nin kararı (#47, ALY-6): konusuz not paydaya girer; yazar konuyu kendisi eklemek zorunda kalır.
     notes = [note(f"n{i}", "Topic_FeeRate") for i in range(5)]
-    llm = FakeLLM(*[answer("Topic_FeeRate")] * 4, answer())
+    llm = per_note(*[answer("Topic_FeeRate")] * 4, answer())
     r = run_tagger.evaluate(notes, vocab, llm)
     assert (r.suggested, r.correct, r.no_topic, r.precision) == (4, 4, ["n4"], 0.8)
 
