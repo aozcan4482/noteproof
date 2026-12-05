@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T16:34:23.091Z",
+ "saved": "2026-12-05T16:46:12.557Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3103,6 +3103,20 @@
     "ref": "",
     "prev": "678b2a04bca187347a6a58b421b6a5c39387abcd2eb6ca4c2f606ae57d3789f7",
     "hash": "500dcd91289c9d67eb805cbf476787795adeab94cc3c2c9d7fce2418d07dbcdd"
+   },
+   {
+    "seq": 171,
+    "ts": "2026-12-05T16:46:10.526Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P07",
+    "story": "S6",
+    "hours": 1,
+    "description": "Added nine evaluation notes from a sixth author (COM5031, SEN0414, SEN0415 and COM0418) with vocabulary topic IDs and checked their similarity to the other authors' notes",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/151",
+    "kind": "work",
+    "ref": "",
+    "prev": "500dcd91289c9d67eb805cbf476787795adeab94cc3c2c9d7fce2418d07dbcdd",
+    "hash": "57eb597c7ac9da01e6179fe37705c61b90ed8744536cb53e32ee62e4d34cafe0"
    }
   ],
   "repoCheck": {
