@@ -62,7 +62,7 @@ ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyor · FastAPI 0.1
 | 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed work-log PR 128: recomputed the hash chain and checked that entries 147-148 were only appended | https://github.com/aozcan4482/noteproof/pull/128 | evet (#162) |
 | 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | https://github.com/aozcan4482/noteproof/pull/139 | evet (#163) |
 | 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added Cloudflare to the foreign-transfer notice on the upload page after the KVKK note | https://github.com/aozcan4482/noteproof/pull/143 | hayır |
-| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text | <bu PR'ın linki> | hayır |
+| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text | https://github.com/aozcan4482/noteproof/pull/148 | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
