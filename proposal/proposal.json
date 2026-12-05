@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T15:27:33.542Z",
+ "saved": "2026-12-05T16:19:48.396Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3047,6 +3047,20 @@
     "ref": "",
     "prev": "cb608d73270239ac1b71831e349eefb5d82c3f5f33a73eb2f0b994fc48a348b1",
     "hash": "3bc08c0832a54abfb2c7c68bc1fe7379620e337fed7996737c6357e59e8c8221"
+   },
+   {
+    "seq": 167,
+    "ts": "2026-12-05T16:19:44.431Z",
+    "member": "Aleyna Cebeci",
+    "process": "P05",
+    "story": "",
+    "hours": 1,
+    "description": "Compared the design models of the proposal with the code in main and reported ten differences to the architect",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/140",
+    "kind": "work",
+    "ref": "",
+    "prev": "3bc08c0832a54abfb2c7c68bc1fe7379620e337fed7996737c6357e59e8c8221",
+    "hash": "4df27974f193a040ab5fa68f66c2261458a69d1b3de9c91d2880dab909cb0f8a"
    }
   ],
   "repoCheck": {
