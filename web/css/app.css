@@ -123,6 +123,11 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .row { display: flex; gap: var(--gap); align-items: center; flex-wrap: wrap; }
 .row.split { justify-content: space-between; }
+/* Metin ve yanındaki "?" düğmesi aynı satırda kalsın; dar ekranda metin kendi içinde kırılır. */
+.row.nowrap { flex-wrap: nowrap; }
+.row.nowrap > .meta { min-width: 0; }
+/* Kanıt sonucundaki alt başlık: düzeyi h2 (başlık sırası), boyutu önceki h3 kadar. */
+#tree-section h2 { font-size: 1.17em; margin: 0; }
 
 /* Kartlar */
 .card {
