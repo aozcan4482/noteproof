@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T18:35:01.368Z",
+ "saved": "2026-12-06T20:43:47.393Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3327,6 +3327,62 @@
     "ref": "",
     "prev": "2b03a88fdee63c0be6af1432e1ebe333eae074c10355d54345920a3e509af23c",
     "hash": "a5c50750fb3c9e53dc63ea4d5c98224a86f0bb03b9e3d8857f9678cee6d04825"
+   },
+   {
+    "seq": 187,
+    "ts": "2026-12-06T20:41:35.403Z",
+    "member": "Arda Özcan",
+    "process": "P07",
+    "story": "S3",
+    "hours": 2,
+    "description": "On 4 Dec reviewed the open pull request queue, found that the two-step tagger prompt in PR 126 would break the preview test, and fixed the test to accept more than one model call",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/135",
+    "kind": "work",
+    "ref": "",
+    "prev": "a5c50750fb3c9e53dc63ea4d5c98224a86f0bb03b9e3d8857f9678cee6d04825",
+    "hash": "2c661a680789395f3bb79bf9da6a31732f3e333d8bdce58d856b798607a446a7"
+   },
+   {
+    "seq": 188,
+    "ts": "2026-12-06T20:42:08.297Z",
+    "member": "Arda Özcan",
+    "process": "P10",
+    "story": "S2",
+    "hours": 1,
+    "description": "On 5 Dec reviewed and approved pull requests 101, 113, 120 and 125, then merged 101, 113 and 125; no code was written that day",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/125",
+    "kind": "work",
+    "ref": "",
+    "prev": "2c661a680789395f3bb79bf9da6a31732f3e333d8bdce58d856b798607a446a7",
+    "hash": "e66949cf9ea52242d6b64102fa7455285d5668b91feffcb9ecd492f86a6baa9a"
+   },
+   {
+    "seq": 189,
+    "ts": "2026-12-06T20:42:40.190Z",
+    "member": "Arda Özcan",
+    "process": "P08",
+    "story": "S2",
+    "hours": 2,
+    "description": "Added an end-to-end test against a real Bitcoin Core regtest node: three accounts register notes, the daily job anchors them, and the proof page checks pass",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/156",
+    "kind": "work",
+    "ref": "",
+    "prev": "e66949cf9ea52242d6b64102fa7455285d5668b91feffcb9ecd492f86a6baa9a",
+    "hash": "ea5364cbd86e98b9c370d7b97957aab6a78638ff9c0bfc292e5c9438365a0dc4"
+   },
+   {
+    "seq": 190,
+    "ts": "2026-12-06T20:43:09.384Z",
+    "member": "Arda Özcan",
+    "process": "P07",
+    "story": "S1",
+    "hours": 3,
+    "description": "Added note revisions with prov:wasRevisionOf and a removal command (PR 157), the register report for O2 and O6 with the final delivery draft (PR 158), and a fix so wrong HTTP methods return 405 (PR 159)",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/159",
+    "kind": "work",
+    "ref": "",
+    "prev": "ea5364cbd86e98b9c370d7b97957aab6a78638ff9c0bfc292e5c9438365a0dc4",
+    "hash": "92f5d1d47deef6a61fd771a48efb0a2756ccefe84a8c980487b65e1f873dcd64"
    }
   ],
   "repoCheck": {
