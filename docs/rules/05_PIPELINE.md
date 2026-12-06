@@ -1,9 +1,9 @@
 # 05 — Pipeline: oturum akışı, fazlar, takvim
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **işin hangi sırayla yapılacağını** tanımlamak. İki düzeyi vardır: her çalışma
-oturumunda izlenen akış (bölüm 1) ve projenin 11 Aralık'a kadarki fazları (bölüm 2).
+oturumunda izlenen akış (bölüm 1) ve projenin 9 Aralık'a kadarki fazları (bölüm 2).
 
 ## 1. Oturum akışı
 
@@ -121,7 +121,7 @@ Açık sorular: NP-TODO(burak) web/js/config.js — public signet API adresi
 ## 2. Fazlar ve takvim
 
 Bugün 20 Kasım 2026. Proposal'daki 30 Ekim ve 13 Kasım ara teslimleri repoya göre gecikmiştir; kalan iş
-aşağıdaki dört faza sıkıştırılmıştır. Proposal'daki son iki tarih (27 Kasım ve 11 Aralık) korunur.
+aşağıdaki dört faza sıkıştırılmıştır. Proposal'daki son iki tarihten 27 Kasım korundu; 11 Aralık, 5 Aralık'ta 9 Aralık'a çekildi (K-012).
 
 | Faz | Bitiş | Amaç | Çıkış kapısı |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ aşağıdaki dört faza sıkıştırılmıştır. Proposal'daki son iki tarih (2
 | **1 — Sözleşmeye göre modüller** | 25 Kasım Çarşamba | Her modül kendi başına, sahtelerle çalışır | Her modülün sözleşme fonksiyonları `main`'de ve testli |
 | **2 — Entegrasyon** | 27 Kasım Cuma | Uçtan uca akış regtest'te çalışır | Yükle → öner → onayla → kuyruğa al → damgala → proof sayfasında doğrula; konu araması alt konuları bulur. Etiket `v0.3.0` |
 | **3 — Sağlamlaştırma** | 4 Aralık Cuma | Hedefler ölçülür, signet canlı | Signet'te günlük timestamp çalışıyor; 60 not + 20 kopya; O3 ≥ %80, O5 ≥ %90; uçtan uca testler; telefonda 3 saniye. Etiket `v0.9.0` |
-| **4 — Pilot ve teslim** | 11 Aralık Cuma | Kullanıcılarla doğrulama ve final | Pilot yapıldı, her story'nin kabul durumu ve kanıtı var, değerlendirme raporu, güncel proposal. Etiket `v1.0.0` |
+| **4 — Pilot ve teslim** | 9 Aralık Çarşamba | Kullanıcılarla doğrulama ve final | Pilot yapıldı, her story'nin kabul durumu ve kanıtı var, değerlendirme raporu, güncel proposal. Etiket `v1.0.0` |
 
 ### Faz 0 — İskelet (22 Kasım)
 
@@ -179,11 +179,21 @@ Entegrasyonun sahibi Arda'dır (P08). Sıra:
 - Aysu: 2–3 öğrenciyle deneme oturumu; geri bildirimler GitHub Issues'a.
 - Eylem: pilot gönüllülerinin dersleri için sözlük genişletmesi.
 
-### Faz 4 — Pilot ve teslim (11 Aralık)
+### Faz 4 — Pilot ve teslim (9 Aralık)
 
-- 5–9 Aralık: pilot (Aysu yürütür, Emine yardım eder).
-- 10 Aralık: her story için kabul durumu ve kanıt; değerlendirme raporu; lessons learned.
-- 11 Aralık: Arda proposal dosyasını final aşamasına günceller; Burak `v1.0.0` etiketini atar.
+Final teslim 5 Aralık'ta 11 Aralık Cuma'dan 9 Aralık Çarşamba'ya çekildi (K-012). Bölüm 3'teki kapıların
+hiçbiri kalkmadı; işler üst üste bindirildi. Her satırın saatine kadar iş PR olarak açılmış olmalı.
+
+| Ne zaman | İş | Kim |
+| --- | --- | --- |
+| 5–6 Aralık | Yükleme (pilot görev G1); 6 Aralık'ta arama da başlar (G2) | aysu, emine |
+| 7 Aralık Pazartesi | Arama sürer; kanıt kontrolü (G3) başlar: 6 Aralık notlarının kanıtı 23:00 damgasından sonra hazır. Toplantı yok; herkes takvimdeki işinin durumunu grupta bir satırla yazar | aysu, emine; durum turu erdener |
+| 8 Aralık Salı | Arama ve O4 ölçümleri biter; geri bildirim formu 22:00'de kapanır. Pilot sayıları (yüklenen not, ders, takma ad sayısı) Aysu'ya. O1, O2, O3, O6 değerleri Emine'ye. Test raporunun son hâli | aysu, burak, eylem, aleyna, emine |
+| 9 Aralık Çarşamba 12:00 | `docs/pilot/results.md`; kabul sonuçları, doğrulama yazısı ve lessons learned; değerlendirme raporu; son work log kayıtları ve zincir kontrolü | aysu, emine, eylem, aleyna, herkes |
+| 9 Aralık Çarşamba 18:00 | Arda proposal dosyasını final aşamasına günceller; Burak `v1.0.0` etiketini atar | arda, burak |
+
+Teslim saati 18:00'den erkense son iki satır o saate göre öne alınır. 9 Aralık 12:00'den sonra `main`'e yalnızca
+raporlar, proposal ve work log girer; kod değişikliği girmez (hata düzeltmesi Arda'nın onayıyla).
 
 ## 3. Final teslim kapıları
 
@@ -204,6 +214,6 @@ Final değerlendirmesi proposal dosyası üzerinden yapılır ve şunları arar.
 | Gün | Ne |
 | --- | --- |
 | Her gün | Oturum akışı; biten iş için push ve PR; work log kaydı |
-| Pazartesi | Haftalık toplantı (Erdener yürütür): geçen haftanın kapısı, engeller, bu haftanın görevleri. Not: `docs/minutes/YYYY-MM-DD.md` |
+| Pazartesi | Haftalık toplantı (Erdener yürütür): geçen haftanın kapısı, engeller, bu haftanın görevleri. Not: `docs/minutes/YYYY-MM-DD.md`. 7 Aralık'ta yapılmaz (K-012) |
 | Çarşamba | Ara kontrol: bağımlılık bekleyen var mı |
 | Cuma | Faz kapısı kontrolü (Arda); work log kontrolü (Eylem, Aleyna); PR kuyruğunun boşaltılması (Burak, Emine) |

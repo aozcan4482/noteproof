@@ -1,6 +1,6 @@
 # Üye dosyası — Erdener Çimen (`erdener`)
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **Erdener'in** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Erdener ile çalışan araç bu dosyayı uygular.
@@ -115,7 +115,8 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 - **Process facilitator.** Her pazartesi haftalık toplantı: gündem (geçen haftanın faz kapısı, engeller, bu
   haftanın görevleri) bir gün önce paylaşılır; notlar `docs/minutes/YYYY-MM-DD.md`'ye aynı gün yazılır
   (katılanlar, kararlar, kim neyi ne zamana kadar yapacak). Çarşamba: bağımlılık bekleyen var mı diye sor;
-  bekleyeni ve bekleteni buluştur.
+  bekleyeni ve bekleteni buluştur. 7 Aralık'ta toplantı yapılmaz (K-012): o gün herkesten takvimdeki işinin
+  durumunu grupta bir satırla iste; geciken iş varsa sahibiyle ve bekleyenle hemen konuş.
 - **Documentation lead.** Kural setinin bakımı sende: sözleşme ya da karar değişince ilgili dosyayı
   bir `docs/rules-...` PR'ıyla güncelle, `AGENTS.md`'deki sürümü ve her dosyanın başındaki sürüm satırını
   artır; merge edilince ekip grubuna duyur (`04` bölüm 6). Final için gereken belgelerin

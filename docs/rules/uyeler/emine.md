@@ -1,6 +1,6 @@
 # Üye dosyası — Emine Esra Çiçek (`emine`)
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **Emine'nin** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Emine ile çalışan araç bu dosyayı uygular.
@@ -73,7 +73,7 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | EMN-4 | Uçtan uca test (`tests/e2e/`), `FakeLLM` ve sahte node ile: yükle → önizle → onayla → günlük timestamp → proof'u doğrula. Ayrıca: tek karakteri değişen dosya reddi; sözlükte olmayan konu reddi; onaysız kayıt olmaması; aynı hesabın notunun kopya sayılmaması; olası kopyanın önceki proof'a bağlanması | Yedi story'nin her biri için en az bir test, adında story numarasıyla; CI'da yeşil | ARD-4, ARD-6 | 30 Kas |
 | EMN-5 | Performans: kopya denetimi arşivde 500 not varken tek not için ne kadar sürüyor; önizleme ve arama süreleri | Sayılar raporda; 3 saniye sınırını aşan varsa sahibine `NP-TODO` ve issue | ARD-7 | 2 Ara |
 | EMN-6 | Test raporu: `docs/reports/test-report.md` — story başına test listesi, CI çalışma linki, son sonuç | Final kapısı "test sonuçları rapor bağlantısıyla" karşılanıyor | EMN-4 | 4 Ara, 10 Ara güncelleme |
-| EMN-7 | Değerlendirme raporu: `docs/reports/evaluation.md` — O1…O6'nın her biri için ulaşılan değer, nasıl ölçüldüğü, ölçüm komutu ya da kaynağı | Altı objective'in hepsi dolu; sayılar ilgili üyelerden (Burak O1 ve O6, Eylem O2, Aleyna O3, Aysu O4) | pilot | 10 Ara |
+| EMN-7 | Değerlendirme raporu: `docs/reports/evaluation.md` — O1…O6'nın her biri için ulaşılan değer, nasıl ölçüldüğü, ölçüm komutu ya da kaynağı | Altı objective'in hepsi dolu; sayılar ilgili üyelerden (Burak O1 ve O6, Eylem O2, Aleyna O3, Aysu O4) | pilot | 9 Ara 12:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -90,7 +90,7 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | --- | --- | --- |
 | Arda | `CopyChecker` (hazır) | hazır |
 | Aleyna | 60 not ve `manifest.csv` (tagger ölçümü için) | 27 Kas |
-| Arda, Aysu | Test raporu ve değerlendirme raporu (final için) | 10 Ara |
+| Arda, Aysu | Test raporu ve değerlendirme raporu (final için) | 9 Ara 12:00 |
 | Herkes | PR incelemesi | 24 saat içinde |
 
 ## 6. Başkalarından beklediklerin
