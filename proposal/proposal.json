@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T18:23:08.125Z",
+ "saved": "2026-12-06T18:35:01.368Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3299,6 +3299,34 @@
     "ref": "",
     "prev": "00c94a4ffa0079dbc8651d5dc8f88c7172224a243f735856ded9407b4821a9ca",
     "hash": "215ee622509281ca63e19ba3efd2b52fc0cb91bde6a300b834dd579ae59f826e"
+   },
+   {
+    "seq": 185,
+    "ts": "2026-12-06T18:34:29.622Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 4,
+    "description": "Ran the acceptance scenarios S3 and S5 and the first parts of S1, S4 and S6 on the pilot server, sorted out the pilot address with Burak, re-sent it to the volunteers and recorded the results in the validation draft",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/137",
+    "kind": "work",
+    "ref": "",
+    "prev": "215ee622509281ca63e19ba3efd2b52fc0cb91bde6a300b834dd579ae59f826e",
+    "hash": "2b03a88fdee63c0be6af1432e1ebe333eae074c10355d54345920a3e509af23c"
+   },
+   {
+    "seq": 186,
+    "ts": "2026-12-06T18:34:57.838Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 3,
+    "description": "Ran the O4 search session with twelve volunteers (24 timed searches), summarised the feedback form, wrote the pilot results draft and opened the pilot findings as issues 160 to 166",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/138",
+    "kind": "work",
+    "ref": "",
+    "prev": "2b03a88fdee63c0be6af1432e1ebe333eae074c10355d54345920a3e509af23c",
+    "hash": "a5c50750fb3c9e53dc63ea4d5c98224a86f0bb03b9e3d8857f9678cee6d04825"
    }
   ],
   "repoCheck": {
