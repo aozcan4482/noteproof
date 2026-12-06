@@ -9,15 +9,14 @@ taslağıdır.
 Biten (main'de): ERD-R1 (#4) · ERD-R2 (#9) · ERD-1 (#13) · ERD-2 (#59) · ERD-3 (#106; K-008 adresleriyle zincir
 kontrolü) · ERD-4 ve ERD-5 (#104) · ERD-6 (#70, #108; telefonda hız ölçümü #117; erişilebilirlik #123) · pilot
 öncesi deneme ve düzeltmeler (#127) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62), 3.3 (#105), 3.4 (#129; K-011
-arama yanıtı) · work log 78–83 (#65), 86–88, 115–125 (#111), 145–146 (#122)
-`(part)` olarak main'de: ERD-7 (#68; kılavuz ve 360 piksel ekran görüntüleri #110; Windows kurulumu #124) · ERD-8
-(#130; kod, testler, arayüz)
-PR'da: ERD-8 `(done)` (bu PR: gerçek modelle deneme, `docs/analysis/erdener-arama-yaniti.md`; README'de arama
-yanıtı ayarı)
+arama yanıtı) · ERD-8 (#130 kod; #139 gerçek modelle deneme) · yükleme sayfasında Cloudflare bilgisi (#143) ·
+work log 78–83 (#65), 86–88, 115–125 (#111), 145–146 (#122), 156–163 (#144)
+`(part)` olarak main'de: ERD-7 (#68; kılavuz ve 360 piksel ekran görüntüleri #110; Windows kurulumu #124)
+PR'da: yükleme sayfasındaki Cloudflare kutusuna IP adresi (bu PR; rıza metnindeki #147 ile aynı)
 Sürüyor: pilot boyunca bakım (5–9 Aralık): pilotta bildirilen arayüz hataları
 Beklediklerim: bu PR'ın onayı · pilotta arama yanıtının açılıp açılmayacağı kararı (ekip; Groq kotası etiket
 önerileriyle ortak)
-Sıradaki adım: 4–5 Aralık work log kayıtları (aşağıda "hayır" olanlar) · 7 Aralık toplantı tutanağı ·
+Sıradaki adım: 5 Aralık bakım kayıtları (aşağıda "hayır" olanlar) · 7 Aralık toplantı tutanağı ·
 ERD-7'yi kapatmak için yeni bir kişinin yalnızca README ile uygulamayı yerelde açması
 Açık sorular: Uygulama `.env` dosyasını kendisi okumuyor (python-dotenv yok); `06_KURULUM.md` bölüm 5 ve README
 `.env`'yi tarif ediyor ama değişkenler ancak terminalde tanımlanınca uygulamaya ulaşıyor (Arda ile) · Yükleme
@@ -54,15 +53,17 @@ ile ortak); şimdilik bilgi dosya seçiminden önce gösteriliyor · FastAPI 0.1
 | 2026-12-03 | P13 | - | 0.5 | On 3 Dec updated the user guide to the new screens and added six 360 px screenshots taken with sample data | https://github.com/aozcan4482/noteproof/pull/110 | evet (#125) |
 | 2026-12-03 | P09 | - | 0.25 | On 3 Dec reviewed work-log PR 112: recomputed the hash chain and checked that entries 126-136 were only appended | https://github.com/aozcan4482/noteproof/pull/112 | evet (#145) |
 | 2026-12-03 | P09 | - | 0.75 | On 3 Dec measured search and proof check in phone emulation with 27 notes and the real signet proof: all under 3 seconds | https://github.com/aozcan4482/noteproof/pull/117 | evet (#146) |
-| 2026-12-04 | P09 | S7 | 0.25 | On 4 Dec ran an axe accessibility check on seven screens and fixed the heading order on the proof page | https://github.com/aozcan4482/noteproof/pull/123 | hayır |
-| 2026-12-04 | P13 | - | 0.25 | On 4 Dec added the Windows Python install, script policy and .env steps to the README setup | https://github.com/aozcan4482/noteproof/pull/124 | hayır |
-| 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed test report PR 120 and checked its speed figures and test commands against my runs | https://github.com/aozcan4482/noteproof/pull/120 | hayır |
-| 2026-12-04 | P09 | S1 | 0.5 | On 4 Dec ran the pilot smoke test and fixed the empty file error, the missing suggestion notice and empty summaries | https://github.com/aozcan4482/noteproof/pull/127 | hayır |
-| 2026-12-04 | P13 | - | 0.25 | On 4 Dec recorded decision K-011 on search answers with the answer API and bumped the rule set to version 3.4 | https://github.com/aozcan4482/noteproof/pull/129 | hayır |
-| 2026-12-04 | P07 | S5 | 1.5 | On 4 Dec built search answers that cite the found notes with the K-005 model, off by default, with 18 tests | https://github.com/aozcan4482/noteproof/pull/130 | hayır |
-| 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed work-log PR 128: recomputed the hash chain and checked that entries 147-148 were only appended | https://github.com/aozcan4482/noteproof/pull/128 | hayır |
-| 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | https://github.com/aozcan4482/noteproof/pull/139 | hayır |
+| 2026-12-04 | P09 | S7 | 0.25 | On 4 Dec ran an axe accessibility check on seven screens and fixed the heading order on the proof page | https://github.com/aozcan4482/noteproof/pull/123 | evet (#156) |
+| 2026-12-04 | P13 | - | 0.25 | On 4 Dec added the Windows Python install, script policy and .env steps to the README setup | https://github.com/aozcan4482/noteproof/pull/124 | evet (#157) |
+| 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed test report PR 120 and checked its speed figures and test commands against my runs | https://github.com/aozcan4482/noteproof/pull/120 | evet (#158) |
+| 2026-12-04 | P09 | S1 | 0.5 | On 4 Dec ran the pilot smoke test and fixed the empty file error, the missing suggestion notice and empty summaries | https://github.com/aozcan4482/noteproof/pull/127 | evet (#159) |
+| 2026-12-04 | P13 | - | 0.25 | On 4 Dec recorded decision K-011 on search answers with the answer API and bumped the rule set to version 3.4 | https://github.com/aozcan4482/noteproof/pull/129 | evet (#160) |
+| 2026-12-04 | P07 | S5 | 1.5 | On 4 Dec built search answers that cite the found notes with the K-005 model, off by default, with 18 tests | https://github.com/aozcan4482/noteproof/pull/130 | evet (#161) |
+| 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed work-log PR 128: recomputed the hash chain and checked that entries 147-148 were only appended | https://github.com/aozcan4482/noteproof/pull/128 | evet (#162) |
+| 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | https://github.com/aozcan4482/noteproof/pull/139 | evet (#163) |
+| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added Cloudflare to the foreign-transfer notice on the upload page after the KVKK note | https://github.com/aozcan4482/noteproof/pull/143 | hayır |
+| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text | https://github.com/aozcan4482/noteproof/pull/148 | hayır |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
-Chain head (#153, main): `c0d355763a7b721206ecab8a76fad047fa0a81830bdfc68f8fcc7cf87458724e`
+Chain head (#166, main): `3bc08c0832a54abfb2c7c68bc1fe7379620e337fed7996737c6357e59e8c8221`
