@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Eylem düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-11-30)
+## Durum (2026-12-05)
 
 Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6 · EYL-7 `(done)` (#71) · EYL-8 `(done)` (#84)
-PR'da: —
+PR'da: 5 Aralık steward kontrolü (#154)
 Sürüyor: —
 Beklediklerim: EYL-9 için pilot notları (yükleme 5–6 Aralık)
-Sıradaki adım: 4 Aralık steward kontrolü · pilot notları gelince EYL-9 (O2 ölçümü, 10 Aralık)
-Açık sorular: Yeni derslerle tagger ölçümü (run_tagger) yeniden çalışmalı: Aleyna
+Sıradaki adım: 7 Aralık grupta durum satırı · 8 Aralık EYL-9 (O2 ölçümü, değer Esra'ya) · 9 Aralık 12:00 son work log kayıtları
+Açık sorular: —
 
 ## Work log taslakları
 
@@ -26,3 +26,6 @@ Açık sorular: Yeni derslerle tagger ölçümü (run_tagger) yeniden çalışma
 | 2026-11-28 | P07 | S5 | 1 | Closed the ontology tasks: core.ns import, removed fallbacks and skips, marked the files stable | https://github.com/aozcan4482/noteproof/pull/61 | evet (kayıt 85, #69) |
 | 2026-11-29 | P08 | S5 | 1 | Reviewed the register and search integration with the ontology and added six end-to-end tests from registration to topic search | https://github.com/aozcan4482/noteproof/pull/71 | evet (kayıt 99, #77) |
 | 2026-11-30 | P07 | S4 | 1 | Added the four pilot courses (COM5031, SEN0414, SEN0415, COM0418) with 80 topics from Aysu's list to the course vocabulary, with tests and an ID document | https://github.com/aozcan4482/noteproof/pull/84 | evet (kayıt 112) |
+| 2026-12-02 | P09 | - | 0.5 | On 2 Dec restored entry 111 (aleyna) that log pull request 102 had overwritten and re-entered the EYL-8 entry as 112 | https://github.com/aozcan4482/noteproof/pull/107 | evet (kayıt 172) |
+| 2026-12-03 | P09 | - | 0.5 | On 3 Dec reviewed evaluation set pull request 119: matched the 45 manifest rows to the note files and checked every course and topic ID against the vocabulary | https://github.com/aozcan4482/noteproof/pull/119 | evet (kayıt 173) |
+| 2026-12-05 | P09 | - | 0.5 | Checked the work log of four members for the steward check of 5 Dec: recomputed the hash chain (153 entries) and the weekly entries and drafts | https://github.com/aozcan4482/noteproof/pull/154 | evet (kayıt 174) |
