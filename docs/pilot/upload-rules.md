@@ -35,7 +35,7 @@ birlikte güncellenir.
 - Sistem notun dijital parmak izini (SHA-256 hash) hesaplar ve kaydı takma adınla tutar.
 - **Notun ABD merkezli iki şirketin sunucularından geçer.**
   - Pilotta uygulamaya ABD merkezli **Cloudflare** şirketinin sunucuları üzerinden ulaşırsın: yüklediğin
-    dosya, takma adın ve aramaların bu sunuculardan geçer (#143).
+    dosya, takma adın, aramaların ve bağlandığın IP adresi bu sunuculardan geçer (#143).
   - Ders ve konu önerisi için notun metni ayrıca ABD merkezli **Groq** şirketinin **yurt dışındaki** yapay
     zekâ sunucularına gönderilir (K-005). Groq'a takma adın ya da hesap bilgin gönderilmez.
   - Bu, notta kişisel veri varsa o verinin yurt dışına aktarılması demektir. Bu yüzden notuna adını, öğrenci

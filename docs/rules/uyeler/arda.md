@@ -1,6 +1,6 @@
 # Üye dosyası — Arda Özcan (`arda`)
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **Arda'nın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Arda ile çalışan araç bu dosyayı uygular.
@@ -15,7 +15,7 @@ Yalnızca Arda ile çalışan araç bu dosyayı uygular.
 | Sahip olduğu modül | **Registration service** (E1; story S1, kısmen S3, S4, S6) |
 | İkincisi olduğu modül | Bitcoin timestamp service (`anchor/`) — Burak'ın PR'larını inceler ve merge eder |
 | Planlanan iş payı | %15 |
-| Sorumlu olduğu ara teslim | 11 Aralık: pilot, değerlendirme raporu, `v1.0.0` |
+| Sorumlu olduğu ara teslim | 9 Aralık (K-012): pilot, değerlendirme raporu, `v1.0.0` |
 
 ## 2. Kapsam
 
@@ -73,7 +73,7 @@ Sırayla yapılır. Her görev ayrı branch ve ayrı PR'dır.
 | ARD-6 | Açılışta kopya havuzunu grafikten yükleme; `python -m register.sync_proofs`: `data/proofs/` altındaki proof'ları okuyup notu `timestamped` yapar ve `np:hasProof` ekler | Sunucu yeniden başlayınca önceki notlar kopya denetiminde; `anchor.daily` + `sync_proofs` sonrası `proofStatus` `proven` | ARD-4 | 27 Kas |
 | ARD-7 | Entegrasyon (P08): sahteleri gerçek modüllerle değiştir; regtest'te uçtan uca akışı Emine ve Burak'la çalıştır | `05` Faz 2 çıkış kapısı; `register/_stubs.py` silinmiş | herkesin Faz 1 çıktısı | 27 Kas |
 | ARD-8 | Revizyon ve kaldırma: aynı hesabın yeni sürümü `prov:wasRevisionOf` ile bağlanır, eski not `superseded` olur; bildirilen notun arşivden kaldırılması | Revizyon testi; kaldırılan notun dosyası, metni ve üçlüleri silinir, zincirdeki kök etkilenmez | ARD-7 | 2 Ara |
-| ARD-9 | Final: proposal dosyasını Workbench'te final aşamasına güncelle (teslim durumları, ulaşılan değerler, test raporu linki, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | AYS-7, EMN-7, BRK-8 | 11 Ara |
+| ARD-9 | Final: proposal dosyasını Workbench'te final aşamasına güncelle (teslim durumları, ulaşılan değerler, test raporu linki, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | AYS-7, EMN-7, BRK-8 | 9 Ara 18:00 |
 
 **Tasarım notları (aracın uyacağı):**
 

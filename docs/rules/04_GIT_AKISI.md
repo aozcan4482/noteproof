@@ -1,6 +1,6 @@
 # 04 — Git akışı: branch, commit, push, PR, work log
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: **değişikliklerin repoya nasıl gireceğini** tanımlamak. Üyeler GitHub Desktop
 kullanır; aşağıdaki adımları üyeye GitHub Desktop'taki karşılığıyla, tek tek anlat.
@@ -310,7 +310,7 @@ kontrol eder.
 ## 10. Sürümler
 
 Etiketleri yalnızca Burak atar: `v0.3.0` (27 Kasım, entegrasyon), `v0.9.0` (4 Aralık, pilot adayı),
-`v1.0.0` (11 Aralık, final). Etiketlenmiş sürüm final notunun bir koşuludur.
+`v1.0.0` (9 Aralık, final; K-012). Etiketlenmiş sürüm final notunun bir koşuludur.
 
 ## 11. Yasaklar
 

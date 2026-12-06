@@ -57,16 +57,43 @@ def test_s3_acceptance_transaction_fee_note_suggests_sen0401_and_transaction_fee
     assert s.summary.startswith("İşlem ücreti")
 
 
-def test_s3_prompt_carries_vocabulary_ids_labels_and_the_note(vocab):
-    # İstem sözlükten üretilir (elle yazılmış liste yok): her kimlik ve iki dildeki etiketi istemde olmalı.
-    llm = FakeLLM(answer())
+def test_s3_prompts_are_built_from_the_vocabulary_in_two_steps(vocab):
+    # İstem sözlükten üretilir (elle yazılmış liste yok). 1. adım dersleri, 2. adım yalnızca seçilen dersin
+    # konularını taşır (ALY-6, istem v2).
+    llm = FakeLLM(answer("Course_SEN0401", ["Topic_TransactionFees"], "Özet."))
     suggest(FEE_NOTE, vocab, llm)
-    prompt, system = llm.calls[0]
+    (course_prompt, course_system), (topic_prompt, topic_system) = llm.calls
     for course in vocab.courses():
-        for c in [course, *vocab.topics(course.id)]:
-            assert c.id in prompt and c.label_tr in prompt and c.label_en in prompt
-    assert FEE_NOTE.strip() in prompt
-    assert system and "JSON" in system
+        assert course.id in course_prompt and course.label_tr in course_prompt and course.label_en in course_prompt
+    for topic in vocab.topics("Course_SEN0401"):
+        assert topic.id in topic_prompt and topic.label_tr in topic_prompt and topic.label_en in topic_prompt
+    other = {t.id for t in vocab.topics("Course_SEN0414")} - {t.id for t in vocab.topics("Course_SEN0401")}
+    assert other and not any(t in topic_prompt for t in other)  # başka dersin konusu 2. adıma girmez
+    assert FEE_NOTE.strip() in course_prompt and FEE_NOTE.strip() in topic_prompt
+    assert "JSON" in course_system and "JSON" in topic_system
+
+
+def test_no_course_means_the_topic_step_is_not_asked(vocab):
+    llm = FakeLLM(answer(None, [], "Özet."))
+    s = suggest(FEE_NOTE, vocab, llm)
+    assert (s.course, s.topics, s.summary) == (None, [], "Özet.")
+    assert len(llm.calls) == 1
+
+
+def test_an_empty_answer_is_asked_once_more(vocab):
+    # gpt-oss arada bir boş içerik döndürüyor; her adım bir kez yeniden sorulur.
+    good = answer("Course_SEN0401", ["Topic_TransactionFees"], "Özet.")
+    llm = FakeLLM("", good, "", good)
+    s = suggest(FEE_NOTE, vocab, llm)
+    assert (s.course, s.topics) == ("Course_SEN0401", ["Topic_TransactionFees"])
+    assert len(llm.calls) == 4
+
+
+def test_a_broken_topic_answer_keeps_the_course_and_the_summary(vocab):
+    llm = FakeLLM(answer("Course_SEN0401", [], "Özet."), "bozuk", "yine bozuk")
+    s = suggest(FEE_NOTE, vocab, llm)
+    assert s == TagSuggestion("Course_SEN0401", [], "Özet.")
+    assert len(llm.calls) == 3  # ders + konu + konu için bir yeniden deneme; daha fazlası yok
 
 
 def test_s3_ids_not_in_vocabulary_never_reach_the_output(vocab):
@@ -85,9 +112,9 @@ def test_at_most_two_topics_are_kept_in_the_model_order(vocab):
 
 
 def test_s3_prompt_asks_for_the_main_topic_only(vocab):
-    llm = FakeLLM(answer())
+    llm = FakeLLM(answer("Course_SEN0401"))
     suggest(FEE_NOTE, vocab, llm)
-    _, system = llm.calls[0]
+    _, system = llm.calls[1]  # 2. adım: konu istemi
     assert "ANA konu" in system and "En fazla iki konu" in system
 
 

@@ -1,6 +1,6 @@
 # 01 — Proje: amaç, kapsam, hedefler
 
-Kural seti sürüm 3.4 · 2026-12-04
+Kural seti sürüm 3.5 · 2026-12-05
 
 Bu dosyanın tek amacı: NoteProof'un **ne olduğunu, ne yaptığını ve ne yapmadığını** tanımlamak.
 Kaynak: `proposal/proposal.json` (SEN0401, 2026-2027 Güz, onaylı proposal). Bu dosya ile proposal
