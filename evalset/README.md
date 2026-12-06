@@ -12,7 +12,7 @@ Proposal'daki deliverable: **"Evaluation set of 60 notes with known topics and 2
 
 - [x] Klasör yapısı, okuma/yazma (`data.py`), kopya üretici (`plant.py`), kopya değerlendirmesi (`run_copywarn.py`)
 - [x] Hattın kendisi `tests/copywarn/` altında **sentetik** metinlerle test ediliyor
-- [ ] **60 gerçek not** — ekipten toplanıyor (aşağıdaki kurallar). 3 Aralık: 45/60 (`yazar-01` … `yazar-05`; SEN0401 33, SEN0414 9, COM0418 3)
+- [ ] **60 gerçek not** — ekipten toplanıyor (aşağıdaki kurallar). 5 Aralık: 54/60 (`yazar-01` … `yazar-06`; SEN0401 33, SEN0414 11, COM0418 5, COM5031 3, SEN0415 2)
 - [x] Manifest denetimi: `tests/copywarn/test_manifest.py` (konu kimlikleri sözlükte mi, yazar takma ad mı, kişisel veri var mı)
 - [x] 20 planted copy (`python -m evalset.plant`, 27 nottan): 20/20 yakalandı, 0/27 yanlış alarm, eşik 0,60 — `docs/reports/copywarn.md`. Set 60 nota çıkınca yeniden üretilecek
 - [ ] Tagger değerlendirmesi (Aleyna ile)
