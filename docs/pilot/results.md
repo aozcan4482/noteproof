@@ -143,13 +143,13 @@ Pilotta çıkan her bulgu bir GitHub issue'sudur (`feedback` ve story etiketiyle
 
 | # | Bulgu | Kaç yanıtta | Story | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Yükleme ekranı zaman zaman donuyor | 1 | S1 | açılacak |
-| 2 | Yükleme ekranı ve sonrasındaki yönlendirme karışık; bazı düğmelerin işlevi ilk bakışta belli değil | 2 | S1 | açılacak |
-| 3 | AI bazı notlarda yanlış ders ya da konu önerdi ("hiçbiri uymadı" 2, "bazıları uydu" 5); bir notta alt konu yeterince belirli değildi | 7 | S3 | açılacak |
-| 4 | "Olası kopya" uyarısının neden çıktığı net değil | 1 | S6 | açılacak |
-| 5 | Arama filtreleri az; notları ayırt etmek ve kategorize etmek geliştirilmeli | 2 | S5 | açılacak |
-| 6 | Not yükleme sınırı güncellenmeli (bkz. `upload-rules.md` bölüm 6) | 1 | S1 | açılacak |
-| 7 | Kanıt sayfası her gönüllü için anlaşılır değil ("kısmen" 4, "hayır" 1); oturumda kanıtlar henüz "Bekliyor" durumundaydı | 5 | S7 | açılacak |
+| 1 | Yükleme ekranı zaman zaman donuyor | 1 | S1 | #160 |
+| 2 | Yükleme ekranı ve sonrasındaki yönlendirme karışık; bazı düğmelerin işlevi ilk bakışta belli değil | 2 | S1 | #161 |
+| 3 | AI bazı notlarda yanlış ders ya da konu önerdi ("hiçbiri uymadı" 2, "bazıları uydu" 5); bir notta alt konu yeterince belirli değildi | 7 | S3 | #162 |
+| 4 | "Olası kopya" uyarısının neden çıktığı net değil | 1 | S6 | #163 |
+| 5 | Arama filtreleri az; notları ayırt etmek ve kategorize etmek geliştirilmeli | 2 | S5 | #164 |
+| 6 | Not yükleme sınırı güncellenmeli (bkz. `upload-rules.md` bölüm 6) | 1 | S1 | #165 |
+| 7 | Kanıt sayfası her gönüllü için anlaşılır değil ("kısmen" 4, "hayır" 1); oturumda kanıtlar henüz "Bekliyor" durumundaydı | 5 | S7 | #166 |
 
 ## 6. Sonuç
 
@@ -157,4 +157,4 @@ Pilotta çıkan her bulgu bir GitHub issue'sudur (`feedback` ve story etiketiyle
 47,5 saniye; hedef olan 2 dakikanın altında. 12 gönüllüden 6'sı notu alışılan yoldan daha hızlı bulduğunu,
 5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin ortalaması 5 üzerinden 4,0. Zayıf noktalar AI'ın
 ders ve konu önerileri (11 yanıttan 7'sinde en az bir öneri düzeltildi), yükleme ekranı ve kanıt sayfasının
-anlaşılması; bunlar issue olarak kaydedildi (bölüm 5). G3 (kanıt kontrolü) 7–8 Aralık'ta eklenecek.
+anlaşılması; bunlar #160–#166 numaralı issue'lar olarak kaydedildi (bölüm 5). G3 (kanıt kontrolü) 7–8 Aralık'ta eklenecek.
