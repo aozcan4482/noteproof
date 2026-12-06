@@ -4,7 +4,7 @@
 # story:    S1
 # contract: 02#3 np:status (superseded), 02#4 prov:wasRevisionOf; 02#7 POST /api/notes revisionOf (öneri, 02#9)
 # depends:  core.ns
-# status:   wip
+# status:   stable
 """Revizyon kuralları (ARD-8): zaman damgalanmış bir not düzenlenmez, yeni sürüm yeni bir nottur.
 
 01 bölüm 5: "Zaman damgalanmış bir not düzenlenmez; yeni sürüm yeni bir nottur (prov:wasRevisionOf)."

@@ -4,7 +4,7 @@
 # story:    S1, S6
 # contract: 02#2 data/ düzeni, 02#3 IRI şeması, 02#4 veri modeli
 # depends:  core.ns, core.config.data_dir, core.graph.open_store
-# status:   wip
+# status:   stable
 """Bildirilen bir notun arşivden kaldırılması (ARD-8), yönetici komutu:
 
     python -m register.remove <hash>          # neyin silineceğini gösterir, hiçbir şey silmez

@@ -4,7 +4,7 @@
 # story:    S1, S6
 # contract: 02#7 POST /api/notes revisionOf (öneri), 02#3 np:status superseded, 02#4 prov:wasRevisionOf
 # depends:  register.app.app, register.remove, shapes.validate.validate_note
-# status:   wip
+# status:   stable
 """Revizyon ve kaldırma testleri (ARD-8).
 
 Kabul ölçütü: revizyon testi (aynı hesabın yeni sürümü prov:wasRevisionOf ile bağlanır, eski not superseded olur);
