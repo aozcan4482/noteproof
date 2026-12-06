@@ -33,8 +33,10 @@ def test_nested_unknown_api_path_is_404(client):
     _assert_error(client.get("/api/notes/abc/yok"), 404, "not_found")
 
 
-def test_wrong_method_on_known_path_is_405(client):
-    response = client.post("/api/health")
+@pytest.mark.parametrize("path", ["/api/health", "/api/vocabulary", "/api/search"])
+def test_wrong_method_on_known_path_is_405(client, path):
+    # /api/search, search.router'dan (Erdener) dahil edilir; FastAPI 0.165'te _IncludedRouter içinde durur.
+    response = client.post(path)
     _assert_error(response, 405, "method_not_allowed")
     assert "GET" in response.headers["allow"]
 

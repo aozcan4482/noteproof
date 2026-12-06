@@ -26,10 +26,10 @@ from typing import Annotated, Any
 from fastapi import Depends, FastAPI, File, Header, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.routing import Match, Mount
 
 from copywarn import CopyChecker
 from ontology.vocab import Vocabulary
@@ -309,12 +309,23 @@ app.include_router(search_router)
 
 # --- /api altındaki bilinmeyen yollar -----------------------------------------------------------------
 
-def _methods_for(path: str) -> set[str]:
-    """Bu yolu karşılayan /api uç noktalarının metotları; yakalayıcının kendisi hariç."""
+_HTTP_METHODS = ("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+
+
+def _methods_for(scope: dict) -> set[str]:
+    """Bu yolu karşılayan /api uç noktalarının metotları; yakalayıcının kendisi hariç.
+
+    Route'ların iç yapısına bakılmaz, Starlette'in kendi eşleştirmesi sorulur: FastAPI 0.165'ten beri dahil edilen
+    router'lar (ör. search.router, Erdener) _IncludedRouter içinde durur ve düz APIRoute listesinde görünmez.
+    """
     methods: set[str] = set()
     for route in app.router.routes:
-        if isinstance(route, APIRoute) and route.endpoint is not _unknown_api_path and route.path_regex.match(path):
-            methods |= route.methods
+        if getattr(route, "endpoint", None) is _unknown_api_path or isinstance(route, Mount):
+            continue
+        for method in _HTTP_METHODS:
+            match, _ = route.matches({**scope, "method": method})
+            if match == Match.FULL:
+                methods.add(method)
     return methods
 
 
@@ -323,7 +334,7 @@ def _methods_for(path: str) -> set[str]:
 def _unknown_api_path(request: Request, rest: str) -> None:
     # Bu yakalayıcı olmasa /api/... istekleri statik sunuma düşer ve POST bilinmeyen yola 404 yerine 405 alır.
     # Starlette, yolu tutan ama metodu tutmayan bir uç nokta varken de buraya gelir; o durumda 405 döneriz.
-    allowed = _methods_for(request.url.path)
+    allowed = _methods_for(request.scope)
     if allowed:
         raise StarletteHTTPException(405, headers={"Allow": ", ".join(sorted(allowed))})
     raise StarletteHTTPException(404)
