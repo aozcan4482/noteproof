@@ -34,7 +34,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from copywarn import CopyChecker
 from ontology.vocab import Vocabulary
 
-from . import cards, preview, registration, state, sync_proofs
+from . import cards, preview, registration, revision, state, sync_proofs
 from .accounts import AccountStore, InvalidPseudonym, PseudonymTaken, pseudonym_of
 from .errors import (
     ALREADY_REGISTERED,
@@ -221,6 +221,9 @@ class ConfirmRequest(BaseModel):
     summary: str = ""
     # Dönüştürülmeden alınır: Pydantic "true" metnini ve 1'i de True yapardı. Yalnızca JSON true onaydır (G4).
     confirmed: Any = None
+    # İsteğe bağlı: bu not, aynı hesabın verilen hash'li notunun yeni sürümü (ARD-8, Arda kararı). Yoksa yeni not.
+    # NP-TODO(erdener): 02 bölüm 7 onay gövdesine isteğe bağlı "revisionOf" (02#9; mimar onaylı, 6 Aralık).
+    revisionOf: str | None = None
 
 
 # NP-CONTRACT(02#7): POST /api/notes onay gövdesi → 201 {"noteHash", "registeredAt", "status", "proofStatus"}.
@@ -245,12 +248,19 @@ def register_note(
     if entry.already_registered is not None or find_registered(graph, entry.note_hash) is not None:
         # Aynı dosya iki kez kaydedilmez (adım 3); önceki kayıt önizlemede gösterilmişti.
         raise ApiError(409, ALREADY_REGISTERED, "Bu dosya zaten kayıtlı.")
+    revision_of = (body.revisionOf or "").strip() or None
+    if revision_of is not None:
+        try:
+            revision.check_revision(graph, revision_of, account)
+        except revision.RevisionError as exc:
+            raise ApiError(422, INVALID_REQUEST, str(exc)) from exc
 
     confirmation = registration.Confirmation(
         title=title,
         course=body.course.strip(),
         topics=list(dict.fromkeys(t.strip() for t in body.topics)),  # sırayı koruyarak tekrarı at
         summary=body.summary.strip(),
+        revision_of=revision_of,
     )
     try:
         done = registration.register_note(

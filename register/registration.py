@@ -37,6 +37,7 @@ from core.config import data_dir
 from core.ns import NAMESPACE, concept_iri, note_iri, registration_iri
 from shapes.validate import Violation, validate_note
 
+from . import revision
 from .lookup import proof_url
 from .preview import PreviewEntry
 
@@ -73,6 +74,8 @@ class Confirmation:
     course: str          # "Course_SEN0401"
     topics: list[str]    # ["Topic_TransactionFees"]
     summary: str
+    # Aynı hesabın önceki notunun hash'i (ARD-8); app.py revision.check_revision ile önceden denetler.
+    revision_of: str | None = None
 
 
 @dataclass(frozen=True)
@@ -120,6 +123,9 @@ def build_note_graph(entry: PreviewEntry, confirmation: Confirmation, registered
     g.add((note, NP.status, rdflib.Literal(STATUS_REGISTERED)))
     g.add((note, PROV.wasGeneratedBy, reg))
     g.add((note, PROV.wasAttributedTo, account))
+    if confirmation.revision_of:
+        # 01 bölüm 5: yeni sürüm yeni bir nottur ve önceki sürüme bağlanır.
+        g.add((note, PROV.wasRevisionOf, rdflib.URIRef(note_iri(confirmation.revision_of))))
 
     g.add((reg, RDF.type, NP.Registration))
     g.add((reg, PROV.wasAssociatedWith, account))
@@ -191,6 +197,9 @@ def register_note(
             path.unlink(missing_ok=True)
         raise
 
+    if confirmation.revision_of:
+        # Kayıt tamamlandıktan sonra: yarıda kalan bir kayıt önceki sürümü "superseded" bırakmasın.
+        revision.mark_superseded(graph, confirmation.revision_of)
     checker.add(RegisteredNote(note_id=h, text=entry.text, author=author, registered_at=registered_at,
                                proof=proof_url(h)))
     log.info("Not kaydedildi: %s", h)
