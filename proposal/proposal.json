@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-07T19:24:29.790Z",
+ "saved": "2026-12-07T21:04:59.665Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3425,6 +3425,20 @@
     "ref": "",
     "prev": "be33bfd880f69d7c19dddf15334a9358389d346923e0cffd0c0a08427af27903",
     "hash": "955ec91f3c8d8facaf14b143ceb3cf6d65c2ad3c163bbe18571180c399f116a0"
+   },
+   {
+    "seq": 194,
+    "ts": "2026-12-07T21:04:56.644Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 4,
+    "description": "Ran the acceptance scenarios on the pilot server, matched the results with the server records, reran S4-B, S5 and the earlier S6 note with saved screenshots, and had the twelve volunteers check their own proofs",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/137",
+    "kind": "work",
+    "ref": "",
+    "prev": "955ec91f3c8d8facaf14b143ceb3cf6d65c2ad3c163bbe18571180c399f116a0",
+    "hash": "2f9fbbc16a906855f684d4a6657f057d4380b4f7e81e1f6fff55aa5772e2f0f4"
    }
   ],
   "repoCheck": {
