@@ -12,13 +12,13 @@ proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa
 
 | Story | Kısaca | Senaryo | Tarih | Sürüm | Geçti / kaldı | Karar | Kanıt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S1 | Notu yükle, kaydın kanıtını al | `docs/acceptance/S1.md` | 6 Ara (A) | `main` 6 Ara (pilot sunucusu) | A (yükleme) geçti; B (kanıt) 7 Ara | — | `kabul_s1`, hash `b00b052a…4783` |
-| S2 | Günün notları tek Bitcoin işleminde | `docs/acceptance/S2.md` | — | — | — | — | — |
+| S1 | Notu yükle, kaydın kanıtını al | `docs/acceptance/S1.md` | 6 Ara (A), 7 Ara (B) | `main` 6 Ara (pilot sunucusu) | Geçti (A yükleme, B kanıt) | Teslim edildi | `kabul_s1`, hash `b00b052a…4783`; txid `65b96779…f2e1`, blok 334056, blok zamanı 6 Ara 23:13 (kayıttan 4,4 saat sonra), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407). B için ekran görüntüsü yok |
+| S2 | Günün notları tek Bitcoin işleminde | `docs/acceptance/S2.md` | 6–7 Ara | `main` 6 Ara (pilot sunucusu) | Geçti: 6 Ara'nın 26 notu tek işlemde, tek OP_RETURN çıktısında ortak kök; 26 notun 26'sının kendi Merkle yolu doğrulandı | Teslim edildi | txid `65b96779…f2e1`, blok 334056, kök `ce1ed79c…1853`, `anchor.report` (26/26), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407) |
 | S3 | AI ders ve konu önerir, yazar onaylar | `docs/acceptance/S3.md` | 6 Ara | `main` 6 Ara (pilot sunucusu) | Geçti (11 adımın hepsi) | Teslim edildi | `kabul_s3`, hash `541f3043…43de` |
-| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 6 Ara | `main` 6 Ara (pilot sunucusu) | B (arayüz) geçti; A (sunucunun reddi) bekleniyor | — | `kabul_s4`; A için Arda |
-| S5 | Konu araması alt konuları da bulur | `docs/acceptance/S5.md` | 6 Ara | `main` 6 Ara (pilot sunucusu) | Geçti | Teslim edildi | Telefonda "İşlemler" araması (`kabul_s3`, `kabul_s5b`; `kabul_s5c` yok), ekran görüntüsü Emine'ye iletildi |
-| S6 | Olası kopya uyarısı | `docs/acceptance/S6.md` | — | — | Önceki not yüklendi (`kabul_s6a`, 6 Ara); kopya 7 Ara | — | — |
-| S7 | Kanıt sayfası arşivin sunucusu olmadan doğrular | `docs/acceptance/S7.md` | — | — | — | — | — |
+| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 7 Ara (B) | `main` (pilot sunucusu) | B (arayüz) geçti: konu yalnızca sözlük listesinden seçilebiliyor, serbest metin kutusu yok; geçerli konuyla kaydedildi. A (sunucunun reddi) Arda'dan bekleniyor. 6 Ara'daki ilk B denemesi sunucuda kayıt bırakmamıştı | — | `kabul_s4`, hash `1fde5e71…dbf5`, kayıt 7 Ara 22:05; ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
+| S5 | Konu araması alt konuları da bulur | `docs/acceptance/S5.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: "İşlemler" aramasında "İşlem ücretleri" (`kabul_s3`) ve "Ücret oranı" (`kabul_s5b`) notlarının ikisi de yazar ve tarihle listelendi; "Ücret oranı" aramasında yalnızca `kabul_s5b`. 6 Ara'daki ilk deneme geçersiz (`kabul_s5b`'nin notu o gün kayıtlı değildi) | Teslim edildi | Not A `kabul_s3` (`541f3043…43de`), Not B `kabul_s5b` (`970647e6…9841`, kayıt 7 Ara 22:06); arama ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
+| S6 | Olası kopya uyarısı | `docs/acceptance/S6.md` | 7–8 Ara | `main` (pilot sunucusu) | Önceki not `kabul_s6a` 7 Ara'da kaydedildi (6 Ara'da sunucuda `kabul_s6a` hesabı ve kaydı yoktu); kanıtı 7 Ara 23:00 damgasıyla. Kopya not `kabul_s6b` 8 Ara'da | — | `kabul_s6a`, hash `90350193…d29c`, [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
+| S7 | Kanıt sayfası arşivin sunucusu olmadan doğrular | `docs/acceptance/S7.md` | 7 Ara | `main` 7 Ara; kanıt sayfası yerelden (`python -m http.server`, `localhost:5500`), arşivin sunucusuna bağlanmadan | Geçti: B (`kabul_s1` notu ve kaydedilmiş kanıt dosyasıyla **Kanıtlandı**, hash, Merkle yolu ve blok zamanı gösterildi); C (tek karakteri değişen kopya: **Değiştirilmiş**) | Teslim edildi | Ekran görüntüsü yok; yürütenin (Aysu) beyanı, 7 Ara. Kullanılan kanıt S1'deki işleme bağlı |
 
 Karar: **teslim edildi** ya da **teslim edilmedi**. Kaldıysa nedeni ve ilgili issue aşağıda yazılır.
 
@@ -27,37 +27,44 @@ Karar: **teslim edildi** ya da **teslim edilmedi**. Kaldıysa nedeni ve ilgili i
 Değerler Arda'nın final teslim tablosuyla (`docs/analysis/arda-final-delivery.md`, bölüm 2) aynı kaynaktan
 alınır. "Son değer" sütunu 8 Aralık'taki ölçümlerle doldurulur.
 
-| | Hedef | Ölçüm | Şimdiki değer (6 Ara) | Son değer | Kaynak |
+| | Hedef | Ölçüm | Şimdiki değer (7 Ara) | Son değer | Kaynak |
 | --- | --- | --- | --- | --- | --- |
-| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | — (pilot notlarının kanıtı bekleniyor) | — | `python -m anchor.report` (Burak, 8 Ara) |
+| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | **%100 (26/26)**; 24 pilot notu ve 2 kabul notu, 5–6 Ara; 1 not (`kabul_s6a`) 7 Ara damgasını bekliyor. `anchor.report` 7 Ara (Burak, #137) | — | `python -m anchor.report` (Burak, 8 Ara) |
 | O2 | %100 | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı | Testlerde %100 | — | `python -m register.report` (Arda, 8 Ara) |
 | O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | 27 notta %89,3 ve %92,6 (iki adımlı istem, #126); önceki istemle %79,3 | — (60 notla) | `docs/analysis/aleyna-prompt-v2.md` (Aleyna, 8 Ara) |
-| O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | — | — | `docs/pilot/results.md` (Aysu) |
+| O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | **47,5 sn (0,8 dk)**, 24 arama, 6 Ara | **47,5 sn (0,8 dk)**; ölçüm tamamlandı | `docs/pilot/results.md` (Aysu) |
 | O5 | ≥ %90 | 20 planted copy'den kopya uyarısının yakaladığı oran | **20/20 = %100**, 0 yanlış alarm | — (60 notla tekrar) | `docs/reports/copywarn.md` (Emine) |
-| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Testlerde 0 + 0 | — | `anchor.report` (Burak) ve `register.report` (Arda), 8 Ara |
+| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir: **0** (1 işlem, 5–7 Ara, `anchor.report`); etiket: testlerde 0 | — | `anchor.report` (Burak) ve `register.report` (Arda), 8 Ara |
 
 ## 3. Pilotla doğrulama
 
-Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Katılım, O4 ve geri bildirim formunun özeti
-buraya kısaca aktarılır.
+Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 
-—
+- 12 gönüllü (3. ve 4. sınıf) 6 Aralık'ta 24 not yükledi; 24'ü de 6 Aralık 23:00 damgasıyla tek signet
+  işleminde kanıtlandı.
+- O4: 24 kronometreli aramanın medyanı 47,5 saniye (hedef ≤ 2 dakika); 24 aramanın 24'ünde doğru not bulundu.
+- G3: 7 Aralık'ta 12 gönüllünün hepsi kendi notunun kanıtını yardımsız kontrol etti ve **Kanıtlandı** sonucunu
+  gördü (gönüllülerin bildirdiği sonuç).
+- Geri bildirim formu (12 yanıt): 6 gönüllü notu alışılan yoldan daha hızlı bulduğunu söyledi; arşivi kullanma
+  isteği 5 üzerinden 4,0. En zayıf nokta AI'ın ders ve konu önerileri (11 yanıttan 7'sinde en az bir düzeltme).
+- Pilotta çıkan 7 bulgu issue olarak açıldı: #160–#166.
 
 ## 4. Teslim edilmeyenler ve açık konular
 
 | Konu | Neden | Issue / sahip |
 | --- | --- | --- |
-| | | |
+| S4-B, S5 ve S6 yeniden çalıştırıldı | 6 Aralık'taki kabul denemelerinin bir kısmı sunucuda kayıt bırakmadı (Burak'ın #137'deki ikinci yorumu). S4-B ve S5 7 Aralık'ta yeniden çalıştırıldı ve kayıtlar hash'leriyle eşleştirildi; S6'nın kopya notu 8 Aralık'ta | aysu |
+| S4-A | Sunucunun sözlük dışı konuyu reddettiğini gösteren istek | arda |
 
 ## 5. Kriterle ilgili notlar (Arda'ya)
 
 Kabul kriterinin uygulamaya ya da gerçeğe uymadığı yerler:
 
 - **S6:** Senaryo, önceki notun yeni nottan en az bir hafta önce kaydedilmiş olmasını istiyor. Pilot
-  takvimi 9 Aralık'a çekildiği için önceki not bir gün önce kaydedildi. Kopya uyarısının işleyişi notun
+  takvimi 9 Aralık'a çekildiği için önceki not (7 Aralık) yeni nottan (8 Aralık) bir gün önce kaydedildi. Kopya uyarısının işleyişi notun
   yaşına bağlı değil; yalnızca önceki notun kanıtlanmış olması gerekiyor.
 - **S2:** Senaryo aynı gün kaydedilen 40 notla denenmesini istiyor. Pilotta o günün gerçek notlarıyla
-  bakıldı; sayı aşağıda yazılır. Birden çok notun tek işleme yazılması ayrıca gerçek bir regtest düğümüyle
+  bakıldı: 6 Aralık'ta 26 not (24 pilot notu ve 2 kabul notu) tek işleme girdi. Birden çok notun tek işleme yazılması ayrıca gerçek bir regtest düğümüyle
   uçtan uca test ediliyor (#156, üç not).
 - **Test notları:** Kabul senaryoları için değerlendirme setinden ekibin kendi notları kullanıldı
   (`kabul_` takma adlarıyla); pilot sayılarına katılmadı.
@@ -73,5 +80,7 @@ model, and on 5 December for the Cloudflare tunnel and then for the IP address t
 tunnel change came after the volunteers had signed up, so all twelve had to be asked for consent again.
 Running the pilot server on one laptop behind a temporary tunnel was fragile: the address changed when the
 laptop restarted, so the link had to be sent to every volunteer again and the upload window was extended by
-half a day. Finally, a hash-chained work log only protects history if every pull request is checked for
+half a day. During acceptance testing, some scenarios that were recorded as passed left no record on the
+server; we learned to check each step against
+the server's records and keep a screenshot. Finally, a hash-chained work log only protects history if every pull request is checked for
 changed earlier entries, not just for a valid chain.
