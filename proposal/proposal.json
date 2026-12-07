@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T20:43:47.393Z",
+ "saved": "2026-12-07T19:24:29.790Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3383,6 +3383,48 @@
     "ref": "",
     "prev": "ea5364cbd86e98b9c370d7b97957aab6a78638ff9c0bfc292e5c9438365a0dc4",
     "hash": "92f5d1d47deef6a61fd771a48efb0a2756ccefe84a8c980487b65e1f873dcd64"
+   },
+   {
+    "seq": 191,
+    "ts": "2026-12-07T19:23:13.419Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Reviewed the nine new evaluation notes: ran the tests, checked the topic ids against the vocabulary and the similarity to other authors",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/151",
+    "kind": "work",
+    "ref": "",
+    "prev": "92f5d1d47deef6a61fd771a48efb0a2756ccefe84a8c980487b65e1f873dcd64",
+    "hash": "b19c6a3eae8a6a0ea57bdbb30d3a7b8dea1499a3c62af7e52bddd1479d31206c"
+   },
+   {
+    "seq": 192,
+    "ts": "2026-12-07T19:23:39.477Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed the steward check of 5 Dec: recomputed the hash chain and compared the entry counts of four members with the table",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/154",
+    "kind": "work",
+    "ref": "",
+    "prev": "b19c6a3eae8a6a0ea57bdbb30d3a7b8dea1499a3c62af7e52bddd1479d31206c",
+    "hash": "be33bfd880f69d7c19dddf15334a9358389d346923e0cffd0c0a08427af27903"
+   },
+   {
+    "seq": 193,
+    "ts": "2026-12-07T19:24:18.772Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S3",
+    "hours": 1,
+    "description": "Measured the tagger on 54 evaluation notes with the real model: 53 of 61 suggested topics correct, 86.9 percent against the 80 percent target",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/151#pullrequestreview-6227443526",
+    "kind": "work",
+    "ref": "",
+    "prev": "be33bfd880f69d7c19dddf15334a9358389d346923e0cffd0c0a08427af27903",
+    "hash": "955ec91f3c8d8facaf14b143ceb3cf6d65c2ad3c163bbe18571180c399f116a0"
    }
   ],
   "repoCheck": {
