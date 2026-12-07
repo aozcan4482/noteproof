@@ -158,4 +158,9 @@ Pilotta çıkan her bulgu bir GitHub issue'sudur (`feedback` ve story etiketiyle
 
 12 gönüllüyle yapılan pilotta 24 not yüklendi ve 24 aramanın hepsinde doğru not bulundu. O4'ün medyanı
 47,5 saniye; hedef olan 2 dakikanın altında. 12 gönüllüden 6'sı notu alışılan yoldan daha hızlı bulduğunu,
-5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin
+5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin ortalaması 5 üzerinden 4,0. Zayıf noktalar AI'ın
+ders ve konu önerileri (11 yanıttan 7'sinde en az bir öneri düzeltildi), yükleme ekranı ve kanıt sayfasının
+anlaşılması; bunlar #160–#166 numaralı issue'lar olarak kaydedildi (bölüm 5). Ertesi gün kanıtlar hazır olunca
+12 gönüllünün hepsi kendi notunun kanıtını yardımsız kontrol etti (G3); oturumda "Bekliyor" durumunu gören
+gönüllülerin kanıt sayfasını anlamakta zorlanması (#166) bu nedenle kısmen kanıtın henüz hazır olmamasından
+kaynaklanıyor olabilir.
