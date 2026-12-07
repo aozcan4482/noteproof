@@ -17,7 +17,7 @@ koduyla anılır.
 | Kayıt formunu dolduran | 12 (4. sınıf 10, 3. sınıf 2) |
 | Yeniden onay veren (Cloudflare, 5 Ara) | 12 |
 | Yükleme yapan gönüllü | 12 |
-| Yüklenen not | 24 (Burak'ın 8 Aralık sayımıyla teyit edilecek) |
+| Yüklenen not | 24 (12 gönüllü × 2; hepsi 6 Aralık. Pilot sunucusunun kayıtlarıyla teyit edildi, Burak, #137) |
 | Arama ölçümüne giren gönüllü | 12 |
 | Ölçülen arama | 24 (12 × 2; protokoldeki 20'nin üstünde) |
 | Geri bildirim formunu dolduran | 12 (oturumdan sonraki yanıtlar) |
@@ -99,13 +99,16 @@ altında kaldı. Anketteki değer öğrencilerin tahminiydi, pilottaki süre kro
 (42,5 sn'ye karşı 52,5 sn); ilk kullanımda arayüzü öğrenme etkisi görülüyor. Mobil veride ölçülen
 aramaların daha kısa olması, gönüllü sayısı az olduğu için (3 kişi) ağ hakkında bir şey söylemez.
 
+24 notun hepsi 6 Aralık 23:00 damgasıyla tek signet işleminde kanıtlandı (blok 334056, blok zamanı 23:13;
+`anchor.report`: O1 %100). Ayrıntı: `docs/pilot/validation.md`, S2.
+
 ## 3. Üç görev
 
 | Görev | Yapan | Yardımsız tamamlayan | Not |
 | --- | --- | --- | --- |
 | G1 Not yükle ve etiketleri onayla | 12 | — | 24 not kaydedildi |
 | G2 Konudaki notu bul ve aç | 12 | 12 | 24 aramanın 24'ünde doğru not açıldı; ölçüm bölüm 2'de |
-| G3 Kendi notunun kanıtını kontrol et | — | — | 6 Aralık notlarının kanıtı 6 Aralık 23:00 damgasından sonra hazır; kontrol 7–8 Aralık |
+| G3 Kendi notunun kanıtını kontrol et | 12 | 12 | 7 Aralık; 12 gönüllünün hepsi kendi notunda **Kanıtlandı** sonucunu gördü. Gönüllülerin Aysu'ya tek tek mesajla bildirdiği sonuç; gözlemlenmedi |
 
 ## 4. Geri bildirim formu
 
@@ -155,6 +158,4 @@ Pilotta çıkan her bulgu bir GitHub issue'sudur (`feedback` ve story etiketiyle
 
 12 gönüllüyle yapılan pilotta 24 not yüklendi ve 24 aramanın hepsinde doğru not bulundu. O4'ün medyanı
 47,5 saniye; hedef olan 2 dakikanın altında. 12 gönüllüden 6'sı notu alışılan yoldan daha hızlı bulduğunu,
-5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin ortalaması 5 üzerinden 4,0. Zayıf noktalar AI'ın
-ders ve konu önerileri (11 yanıttan 7'sinde en az bir öneri düzeltildi), yükleme ekranı ve kanıt sayfasının
-anlaşılması; bunlar #160–#166 numaralı issue'lar olarak kaydedildi (bölüm 5). G3 (kanıt kontrolü) 7–8 Aralık'ta eklenecek.
+5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin
