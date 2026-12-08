@@ -15,7 +15,7 @@ Arda O2 ve O6'nın etiket kısmı, Aleyna O3, Aysu O4, Emine O5). Notların metn
 | O1 | 24 saat içinde geçerli kanıtı olan not | %100 | **%100 (31/31)**, 7 Aralık; son hâli — | Evet (şimdilik) | `python -m anchor.report` (Burak), #137 |
 | O2 | Geçerli ders ve konularla etiketli not | %100 | Testlerde %100; pilot notları — | — | `python -m register.report` (Arda) |
 | O3 | Düzeltmeden onaylanan AI konu önerisi | ≥ %80 | **54 notta 53/61 = %86,9** | Evet | `python -m evalset.run_tagger` (Aleyna), #173 |
-| O4 | Bir konudaki notu bulma süresi (medyan) | 15 dk → ≤ 2 dk | 47,5 sn (24 arama) | **Belirsiz**, bölüm 3 | `docs/pilot/results.md` (Aysu), #138 |
+| O4 | Bir konudaki notu bulma süresi (medyan) | 15 dk → ≤ 2 dk | **47,5 sn** (24 arama, 24/24 bulundu) | Evet, sınırlarıyla (bölüm 3) | `docs/pilot/results.md` (Aysu), #138 |
 | O5 | Kopya uyarısının yakaladığı planted copy | ≥ %90 | **20/20 = %100**, 0/60 yanlış alarm | Evet | `python -m evalset.run_copywarn` (Emine), #178 |
 | O6 | Zincire ya da kayda sızan veri | 0 | Zincir: **0** (2 işlem); etiket: testlerde 0, pilot — | Evet (zincir) | `anchor.report` (Burak) + `register.report` (Arda) |
 
@@ -73,10 +73,11 @@ Notlar:
 | Ölçü | Bir öğrencinin bir konudaki notu bulması için gereken medyan süre. Başlangıç: anketteki medyan yanıtın ortası (10–20 dk → 15 dk, 20 öğrenci). Pilotta: 20 arama kronometreyle |
 | Kaynak | `docs/pilot/results.md` bölüm 2 (Aysu, AYS-6), #138 |
 | Belgedeki değer | 24 aramanın medyanı **47,5 sn**; 24/24 bulundu; en kısa 22 sn, en uzun 108 sn |
-| Sonuç | **Belirsiz**: aramaları kimin yaptığı ve sürelerin nasıl ölçüldüğü belgede yazmıyor (bölüm 3) |
+| Nasıl ölçüldü | 24 aramayı 12 gönüllü 6 Aralık akşamı kendi telefonlarında yaptı; süreleri Aysu görüntülü görüşmede kronometreyle ölçtü |
+| Sonuç | **Evet**: 47,5 sn ≤ 2 dk. Sınırları bölüm 3'te |
 
 Başlangıç değeri (15 dk) öğrencilerin tahminidir, kronometreyle ölçülmedi; pilottaki değer gerçekten
-ölçülmüş olsa bile ikisi aynı şekilde ölçülmediği için fark doğrudan karşılaştırılmamalıdır.
+kronometreyle ölçülmüş olsa da ikisi aynı şekilde ölçülmediği için fark doğrudan karşılaştırılmamalıdır.
 
 ### O5: Yakalanan planted copy (G3)
 
@@ -106,17 +107,22 @@ cümle silme ve ekleme). Kendi cümleleriyle yeniden yazılmış bir notu bu yö
 O1, O2 ve O6 sistemin davranışını ölçer; notu kimin yüklediği bu üç ölçüyü değiştirmez. O4 ise öğrencinin
 davranışını ölçer ve ancak gerçek kullanıcılarla yapıldıysa hedefe ulaşıldığını gösterir.
 
-Pilot notları gönüllülerden geldi; sisteme ekip `gönüllü-01` … `gönüllü-12` takma adlarıyla yükledi.
-`docs/pilot/results.md` (#138) ve `docs/pilot/validation.md` bölüm 3 (#137) şu hâliyle yüklemeyi
-gönüllülerin kendisi yapmış gibi anlatıyor; bunun bir cümleyle düzeltilmesi ve O4'teki aramaları kimin
-yaptığının, sürelerin nasıl ölçüldüğünün yazılması 8 Aralık'ta istendi (#137, #138 yorumları).
+`docs/pilot/results.md` bölüm 1 (#138) ve `docs/pilot/validation.md` bölüm 3 (#137), 8 Aralık akşamı şöyle
+açıklıyor:
 
-Bu açıklama gelene kadar bu raporda:
+- **Notlar:** 12 gönüllü 2'şer not verdi; sisteme 6 Aralık'ta ekip (Aysu ve Burak) `gönüllü-01` …
+  `gönüllü-12` takma adlarıyla yükledi ve etiketleri onayladı. Gönüllüler yükleme ekranını ve AI önerilerini
+  oturumda birer notla, kaydetmeden denedi.
+- **O4:** 24 aramayı gönüllüler kendi telefonlarında yaptı; süreleri Aysu görüntülü görüşmede kronometreyle ölçtü.
+- **G3:** gönüllülerin hepsi kendi notunun kanıtını yardımsız kontrol etti; geri bildirim formunu kendileri doldurdu.
 
-- O4 "tuttu" olarak sayılmaz (bölüm 1'de "Belirsiz"); değer `docs/pilot/results.md`'deki hâliyle verilir.
-- Geri bildirim formu sonuçları bu rapora alınmadı.
+Bu raporda bunun sonuçları:
 
-Açıklama #138'e eklenince bu bölüm ona göre güncellenir.
+- O4 gerçek kullanıcıların aramasıyla ölçüldüğü için **tuttu** sayılır. Sınırları: 12 kişi ve 24 arama; süreyi
+  ekipten biri görüntülü görüşmede tuttu; başlangıç değeri (15 dk) bir anket tahmini.
+- O1'deki 24 pilot notu gönüllülerin notlarıdır, ama yüklemeyi ekip yaptı. Pilot, öğrencilerin kendi başına
+  not yüklemesini ölçmedi; formdaki yükleme soruları kaydedilmeyen denemeye dayanıyor.
+- O1, O2 ve O6 sistemin davranışını ölçtüğü için yüklemeyi kimin yaptığından etkilenmez.
 
 ## 4. Workbench için (`objectiveResults`, İngilizce)
 
@@ -127,7 +133,7 @@ Boş kalanlar 9 Aralık sabahı doldurulur.
 O1  31 of 31 notes (100%) verified against a confirmed signet transaction within 24 hours (anchor.report, 7 Dec; final run on 9 Dec: —)
 O2  — of — pilot notes conform to the shapes (—%), re-validated with register.report; 100% in the automated tests
 O3  53 of 61 suggested topics (86.9%) match the known topics on 54 evaluation notes, real model, two-step prompt (run_tagger, 7 Dec)
-O4  median 47.5 s over 24 searches, 24 of 24 found (docs/pilot/results.md); notes came from volunteers and were uploaded by the team; how the search times were measured is pending, see the evaluation report, section 3
+O4  median 47.5 s (0.8 min) over 24 searches, 24 of 24 found; 12 volunteers searched on their own phones, timed by stopwatch on a video call (docs/pilot/results.md, 6 Dec)
 O5  20 of 20 planted copies (100%) flagged, 0 false alarms on 60 original notes, threshold 0.60 (run_copywarn, 8 Dec)
 O6  0 OP_RETURN outputs with data beyond the 32-byte root in 2 signet transactions (anchor.report) + — unconfirmed stored tags (register.report)
 ```
