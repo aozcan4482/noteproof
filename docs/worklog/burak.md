@@ -8,8 +8,8 @@ taslağıdır.
 
 Kural seti: 3.5
 Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-8 (`anchor.report`, #113) · `v0.3.0` ve `v0.9.0` (BRK-9 part)
-PR'da: BRK-7 kabulü (bu PR)
-Sürüyor: BRK-7: launchd ile 6 ve 7 Ara geceleri kendiliğinden damgaladı, üçüncü gece 8 Ara · Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
+PR'da: BRK-7 (bu PR; kabul 8 Ara gecesi tamamlandı)
+Sürüyor: Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
 Beklediklerim: Arda — #157'de `revisionOf`'un çıkarılması ve kuyrukta bekleyen notun kaldırılmasının reddedilmesi (8 Ara yorumu) · Erdener — `revisionOf` için `02`/`07` PR'ı (Arda çıkarmazsa)
 Sıradaki adım: 8 Ara gecesi damgadan sonra O1 ve O6 (`python -m anchor.report --since 2026-12-05`) Emine'ye ve #137'ye · pilot sayıları Aysu'ya · `v1.0.0` sürüm notu · 9 Ara 18:00 `v1.0.0` (K-012)
 Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)

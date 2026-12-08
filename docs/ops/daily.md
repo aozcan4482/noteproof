@@ -1,6 +1,6 @@
 # Günlük timestamp: zamanlama ve işletim kılavuzu
 
-Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: kabul sürüyor (launchd ile 6 ve 7 Ara gecelerinde kendiliğinden damgaladı; üçüncü gece 8 Ara; bölüm 5)
+Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: kabul tamam (launchd ile 6, 7 ve 8 Ara gecelerinde art arda kendiliğinden damgaladı; bölüm 5)
 
 Bu belge, her gün 23:00'te kuyruktaki notları signet'e yazan günlük işin nasıl zamanlandığını ve bir şey ters
 gittiğinde ne yapılacağını anlatır. Node kurulumu ve cüzdan: `docs/ops/signet.md`. Signet kullanılamazsa yedek
@@ -158,3 +158,8 @@ internetsiz doğrulandı. Sonraki iki gece (2 ve 3 Ara) bilgisayar uykudaydı ve
 | 5 Ara | 0 (kuyruk boş) | — | — | yok. İş 23:00'te çalıştı; pilot yüklemeleri 6 Ara'da başladığı için kuyruk boştu. Kabul gecesi sayılmaz |
 | 6 Ara | 26 (pilot: 24 gönüllü notu ve 2 kabul notu) | `65b9677935223ba8a0bd6eebed21e3d4121ba9defebdb5b9ae52a1888971f2e1` | 334056 | yok |
 | 7 Ara | 5 (kabul notları) | `0470580bf9854cf9f7c253996337ea94ee45d2fb5bcbdba444f65733051a3f19` | 334199 | yok |
+| 8 Ara | 1 (kabul notu) | `cbd980db4dfee58aa2f9442582c1b4a58cebde64489a9ffc27306c767e0a83b5` | 334353 | yok |
+
+Sonuç (8 Ara): 6, 7 ve 8 Ara gecelerinde iş launchd ile 23:00'te kendiliğinden çalıştı, elle müdahale olmadı ve üç
+işlem de onaylı (batch 5, 6, 7). Bu üç batch'teki 32 notun proof'u, not dosyalarıyla `verify_offline` ile
+internetsiz doğrulandı (32 geçerli, 0 geçersiz). Kabul ölçütü karşılandı.
