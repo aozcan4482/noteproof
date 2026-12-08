@@ -1,10 +1,12 @@
-Transaction Outputs and UTXO
-Bitcoin does not work exactly like a normal bank account. Instead of having 0ne balance, Bitcoin wallets use something called UTXO. UTXO meons Unspcnt Transaction Output.
+The Blockchain
+Blockchain is a system where transactions are stored in blocks. These b1ocks are connected to each other and create a chain.
 
-A UTXO is Bitcoin thot we received but have not spent yet. When wc want to make a payment, we usc one or more UTXOs as inputs.
+Every block has a b10ck header. The block headcr contains important informatlon such as the previous block's hash, the Mcrkle root, the timestamp and the noncc.
 
-One important thlng is that a UTXO must be spent completely. We cannot just take a small part of it and leave the rest. If we spend more than the amount we want to send, the remaining amount comes back to us as a new output. This is cal1ed change.
+The previous block's hash connects the new block to the older block. This is why blocks are connected like a chain.
 
-Every output has two main things: an amount of Bitcoin and a condition that explains who can spend it.
+The Merkle root is a summary of all transactions inside a block. It helps the network check whether thc transactions belong to that block.
 
-For example, if I have 1 BTC and send 0.6 BTC to someone, the remaining omount returns to my wallet as change, after subtracting the transaction fee.
+If someone tries to change a transaction in an old block, its hash also changes. This affects the following blocks because they contain thc previous block's hash.
+
+Because of this system, changing old information in the blockchain is very difficult. This is 0ne of the main reasons why blockchain is considered secure.

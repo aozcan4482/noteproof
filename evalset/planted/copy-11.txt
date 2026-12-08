@@ -1,1 +1,7 @@
-bitcoinde para outputlara atanmis input da onceki tx deki harcanmamis bir outputu gosteriyor yani UTXO input icinde outpoint var 32 byte previous txid + 4 byte output index 0dan basliyor sonra input script legacyde imzalar burda segwitte bos imzalar witnessta en sonda sequence number 4 byte anlami zamanla degismis simdi RBF ve relative timelock icin kullaniliyor double spend kurali bir output gecerli zincirde 1 kere harcanir alice ayni outputla hem bob hem carola odeyemez ayni outputu harcayan iki tx conflicting transactions sadece biri zincire girer node UTXO setine bakip harcanmis mi kontrol ediyor
+P2PKH (Pay to public key hash) => Public key -> Sha-256 -> RIPEMD-160 -> Version + checksum -> Bitcoin adress
+
+Bitcoin addressleri üzerinden yapılan işlemler blockchain üzerinden takip edilebilir. 1 <= k < n -> Eliptic curve multiplication K = k.G secp256k1 -> Public key (K)
+Public point on the elliptic curve
+
+Private -> Public key hesaplamak kolay fakat tersi imkansız. Use a fresh address each payment. Chapter 4: Private key: 256 bitlik bir sayı, rastgele üretilir. Aynı adresi tekrar kullanmak farklı ödemelerin aynı adresle ilişkilendirilmesine neden olur. Checksum veri aktarımı sırasında oluşabilecek yazım hatalarını tespit eder. Signing -> Private key + message
+Verification -> Public key + message + signature WIF (Wallet information format): private key'in cüzdanlara aktarılması için veya içe alınması için kullanılan gösterim biçimi. Private key yalnızca gizli tutulmak için değil aynı zamanda transactionları imzalamak için kullanılır.

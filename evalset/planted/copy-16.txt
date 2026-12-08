@@ -1,6 +1,31 @@
-İşlemler
+Chapter 2
 
-Bitcoin'de senin bir bakiyen ya da bir hesabın yok. Arayıp ulaşabilcceğin bir müşteri temsilcin de yok. Bir tane dcfter var, orada da sadece işlemler yazıyor, bu işlemlcr de eski parçaları harcayıp yenilerini 0luşturuyor sürekli. UTXO diye bir kavram var, bu henüz harcanmamış "para parçalarına" deniyor. Açılımı Unspent Transaction Output. İşlem denilen şey iki toraflı: bir girdi bir de çıktı. Girdiler hangi eski çıktıların harcondığını gösterirken çiktılar da paranın nereye glttiğini gösterir. Her çıktıda bir tutar ve parayı kimin horcayabilecegini belirleyen bir kilit olmak zorunda. Bir UTXO parçalanamaz, bütün olarak harcanır. Yani 0,5 BTC'lik(an itibariyle 29622,25 USD) bir UTXO'dan 0,1 BTC(an itibariyle 5924,45 USD) ödersen ikinci bir çıktıyla kalanı kendine geri gönderirsin; buna para üstü (change) denir.
+Bitcoin transaction Lifecycle
+1) Alice creates and signs a transaction
+2) Transaction propagotes
+3) Miner creotes a block
+4) Block joins the blockchain
+5) Transaction receives confirmations.
 
-Madenci Poyı:
-Girdllerin toplamı ve çıktıların toplamı arasındaki fark madenciye kalır. Pora üstü unutulursa farkın tarnamı madenciye kalır. Madenci kar marjı yüksek işlem almak ister.
+UTXO = Unspent Transaction Output henüz harcanmamış işlem çıktılari
+
+Bitcoin bankalar gibi bakiye üzerinden ça1ışmaz. Harconabilir transaction outputları takip eder.
+Ör/ Alice'in elinde 100000 satoshi değerinde UTXO olsun. Alice Bob'a 75000 göndermek istiyor.
+
+Input 100 000 (Bu tamamen harcanır) -> Bob 75000, Alice 20 000, Miner 5000 fee
+İki ycni UTXO oluşur.
+
+Fee = Σ inputs - Σ outputs    100000 - (75000 + 20000) = 5000
+
+Transaction fec: para miktarından ziyade transaction'ın blockchainde kapladığı alana bağlı olarok değerlendirilir.
+
+Fee rate genellik1e sat/vB (satoshis per virtual byte)
+Ör/ Transaction weight: 569 weight unit
+Virtual size: 143 vbytes
+T0tal fee: 5000 satoshi
+
+vbytes = [569/4] = 143    Fee rate = 5000/143 = 34.97 sat/vB
+
+Alice transoction'ı imzaladıktan sonra bir Bitcoin node'una gönderir. Node bu işlemi diğer nodelarla paylaşabilir. Bu mekanizmaya gosslp protocol denir.
+
+İşlemler bloklara ayrılmayı bek1erken mempoo1 denilen geçici işlcm havuzlarında bulunur.

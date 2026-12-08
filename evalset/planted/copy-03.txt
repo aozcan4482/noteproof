@@ -1,1 +1,22 @@
-tx parcalari version marker flag segwitte inputs outputs witness locktime output = amount satoshi cinsinden 1 BTC 100 milyon sat + output script kitap tapu kaydi gibi anlatiyor kaydi her full node tutuyor tx de degisiklik istegi node alir kontrol eder valid ise mempoola koyar peerlara iletir miner bloga koyunca confirm oluyor nodelar UTXO database tutuyor her blokta harcananlar siliniyor yeniler ekleniyor txid = tx serializationin double SHA256 hashi segwitten sonra witness haric hesaplaniyor imza degisse de txid ayni kaliyor malleability sorunu cozuldu witness dahil olana wtxid deniyor
+What is Bitcoin?
+
+Bitcoin is decentralized, peer-to-peer electronic cash system.
+* merkezi bir otoriteye ihtiyac duymayan sistem.
+centralized: Alice -> Bank -> Bob    decentralized
+
+Peer-to-peer (P2P): Kullanicilar ve dugumler merkezi bir otoriteye ihtiyac duymaz.
+
+Decentralization: Tek bir kurum butun agi kontrol etmez.
+Consensus: Dugumler, hangi islemlerin ve bloklarin gecerli oldugunu ortak kurallarla belirler.
+
+Double-Spending Problemi: temel problemlerden.
+Alice 1 coin -> Bob (gecerli), Carol (gecersiz)
+Same coin cannot spend twice
+Cozum: shared ledger + Consensus + Proof of work.
+
+Private key: Harcama yetkisi saglayan gizli anahtar
+Public key: Private key'den turetilen acik anahtar
+Digital signature: Gizli anahtari aciklamadan yetkiyi kanitlar.
+Non-custodial wallet: Private key kullanicisinin kontrolundedir.
+Custodial wallet: Private key bir hizmet saglayicidadir.
+Recovery code: Cuzdan anahtarlarini kurtarmaya yarar.
