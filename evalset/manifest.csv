@@ -53,3 +53,9 @@ sen0415-001,Course_SEN0415,Topic_JavaScriptAndTypeScript;Topic_WebFundamentals,y
 sen0415-002,Course_SEN0415,Topic_React;Topic_FrontendBackendIntegration,yazar-06,2026-12-05T19:46:00
 com0418-004,Course_COM0418,Topic_PointProcessing;Topic_NeighborhoodProcessing;Topic_FrequencyDomainTechniques,yazar-06,2026-12-05T19:47:00
 com0418-005,Course_COM0418,Topic_ImageRestoration;Topic_ImageSegmentation;Topic_ColorProcessing,yazar-06,2026-12-05T19:48:00
+com5031-004,Course_COM5031,Topic_OperatingSystemConcepts,yazar-07,2026-12-08T19:58:00
+com5031-005,Course_COM5031,Topic_FileAbstraction,yazar-07,2026-12-08T19:59:00
+com5031-006,Course_COM5031,Topic_FileAbstraction,yazar-07,2026-12-08T19:59:10
+com5031-007,Course_COM5031,Topic_FilesAndStorage;Topic_ConcurrencyControl,yazar-07,2026-12-08T19:59:20
+com5031-008,Course_COM5031,Topic_ProcessConcept,yazar-07,2026-12-08T19:59:30
+com5031-009,Course_COM5031,Topic_CommandPipeliningAndIoRedirection;Topic_CooperatingProcesses;Topic_UserManagement,yazar-07,2026-12-08T19:59:40
