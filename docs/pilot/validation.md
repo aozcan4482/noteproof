@@ -33,7 +33,7 @@ alınır. "Son değer" sütunu 8 Aralık'taki ölçümlerle doldurulur.
 | O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | **%100 (31/31)**; 6 ve 7 Ara damgaları (24 pilot notu, 7 kabul notu). 1 not (`kabul_s6b`) 8 Ara damgasını bekliyor. `anchor.report` 7 Ara 23:08 (Burak, #137) | — | `python -m anchor.report` (Burak, 9 Ara sabahı) |
 | O2 | %100 | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı | Testlerde %100 | — | `python -m register.report` (Arda, 8 Ara) |
 | O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | **54 notta 53/61 = %86,9** (7 Ara, tek tam ölçüm; #173). 27 notta %89,3 ve %92,6 (#126) | — (60 notla) | `docs/analysis/aleyna-prompt-v2.md` bölüm 8 (Aleyna) |
-| O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | **47,5 sn (0,8 dk)**, 24 arama, 6 Ara | **47,5 sn (0,8 dk)**; ölçüm tamamlandı | `docs/pilot/results.md` (Aysu) |
+| O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | **47,5 sn (0,8 dk)**, 24 arama, 6 Ara | **47,5 sn (0,8 dk)**; gönüllülerin aramaları, kronometreyle (Aysu, görüntülü) | `docs/pilot/results.md` (Aysu) |
 | O5 | ≥ %90 | 20 planted copy'den kopya uyarısının yakaladığı oran | **20/20 = %100**, 0 yanlış alarm | — (60 notla tekrar) | `docs/reports/copywarn.md` (Emine) |
 | O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir: **0** (2 işlem, 6 ve 7 Ara, `anchor.report`); etiket: testlerde 0 | — | `anchor.report` (Burak) ve `register.report` (Arda) |
 
@@ -41,9 +41,11 @@ alınır. "Son değer" sütunu 8 Aralık'taki ölçümlerle doldurulur.
 
 Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 
-- 12 gönüllü (3. ve 4. sınıf) 6 Aralık'ta 24 not yükledi; 24'ü de 6 Aralık 23:00 damgasıyla tek signet
-  işleminde kanıtlandı.
-- O4: 24 kronometreli aramanın medyanı 47,5 saniye (hedef ≤ 2 dakika); 24 aramanın 24'ünde doğru not bulundu.
+- Notları 12 gönüllü (3. ve 4. sınıf) verdi, her gönüllüden 2 not; sisteme 6 Aralık'ta ekip (Aysu, Burak)
+  `gönüllü-01`…`gönüllü-12` takma adlarıyla yükledi. Gönüllüler yükleme ekranını oturumda kaydetmeden denedi.
+  24 notun hepsi 6 Aralık 23:00 damgasıyla tek signet işleminde kanıtlandı.
+- O4: aramaları gönüllüler 6 Aralık akşamı kendi telefonlarında yaptı; süreleri Aysu görüntülü görüşmede
+  kronometreyle ölçtü. 24 aramanın medyanı 47,5 saniye (hedef ≤ 2 dakika); 24 aramanın 24'ünde doğru not bulundu.
 - G3: 7 Aralık'ta 12 gönüllünün hepsi kendi notunun kanıtını yardımsız kontrol etti ve **Kanıtlandı** sonucunu
   gördü (gönüllülerin bildirdiği sonuç).
 - Geri bildirim formu (12 yanıt): 6 gönüllü notu alışılan yoldan daha hızlı bulduğunu söyledi; arşivi kullanma
@@ -82,7 +84,9 @@ model, and on 5 December for the Cloudflare tunnel and then for the IP address t
 tunnel change came after the volunteers had signed up, so all twelve had to be asked for consent again.
 Running the pilot server on one laptop behind a temporary tunnel was fragile: the address changed when the
 laptop restarted, so the link had to be sent to every volunteer again and the upload window was extended by
-half a day. During acceptance testing, some scenarios that were recorded as passed left no record on the
+half a day. The volunteers handed their notes to the team, who uploaded them under
+pseudonyms; the volunteers only tried the upload screen without saving, so the pilot did not measure students
+uploading on their own. During acceptance testing, some scenarios that were recorded as passed left no record on the
 server; we learned to check each step against
 the server's records and keep a screenshot. Finally, a hash-chained work log only protects history if every pull request is checked for
 changed earlier entries, not just for a valid chain.
