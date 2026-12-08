@@ -3,8 +3,7 @@
 Görev: AYS-7 · Sahip: aysu · İnceleyen: emine, arda · Kural seti sürüm 3.5
 
 **Durum: incelemede.** Kabul senaryoları `v0.9.0` ya da sonrası üzerinde çalıştırıldı; teslim 9 Aralık 2026, 12:00 (K-012).
-Açık kalanlar: S4-A (Arda) ve son O değerleri (O2 Arda, O5 Emine, O1'in son hâli Burak). Boş hücreler (—) henüz
-gelmemiş değerlerdir.
+Açık kalan: S4-A (Arda). Boş hücreler (—) henüz gelmemiş değerlerdir.
 
 "Teslim edildi" kararı kabul senaryosunun sonucuna dayanır (P11, validation lideri Aysu). Kabul kriterleri
 proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa bu bir not olarak Arda'ya iletilir.
@@ -30,12 +29,12 @@ alınır. "Son değer" sütunu 8 Aralık'taki ölçümlerle doldurulur.
 
 | | Hedef | Ölçüm | Şimdiki değer (8 Ara) | Son değer | Kaynak |
 | --- | --- | --- | --- | --- | --- |
-| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | **%100 (31/31)**; 6 ve 7 Ara damgaları (24 pilot notu, 7 kabul notu). 1 not (`kabul_s6b`) 8 Ara damgasını bekliyor. `anchor.report` 7 Ara 23:08 (Burak, #137) | — | `python -m anchor.report` (Burak, 9 Ara sabahı) |
-| O2 | %100 | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı | Testlerde %100 | — | `python -m register.report` (Arda, 8 Ara) |
-| O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | **54 notta 53/61 = %86,9** (7 Ara, tek tam ölçüm; #173). 27 notta %89,3 ve %92,6 (#126) | — (60 notla) | `docs/analysis/aleyna-prompt-v2.md` bölüm 8 (Aleyna) |
+| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | %100 (31/31), 7 Ara | **%96,9 (31/32), hedef tutmadı.** Geciken not `kabul_s6b` (kabul testi notu): 7 Ara 23:06'da, 23:00 işinden 6 dakika sonra kaydedildi ve ertesi gecenin damgasıyla 24,15 saatte kanıtlandı. Diğer 31 notun en uzunu 5,03 saat. Yalnızca pilot notları: 24/24 = %100. 32 notun proof'u internetsiz de doğrulandı | `python -m anchor.report --since 2026-12-05`, 8 Ara 23:31; [Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530380254) |
+| O2 | %100 | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı | Testlerde %100 | **%100**: pilot notları 24/24, bütün notlar 32/32; uymayan not yok | `python -m register.report --since 2026-12-05`, 8 Ara; [Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530482144) |
+| O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | 54 notta 53/61 = %86,9 (7 Ara) | **60 notta 59/67 = %88,1**, iki ölçümün toplamı: 54 not 7 Ara (53/61) ve son 6 not 8 Ara (6/6); tek seferde yapılmış bir 60 notluk ölçüm değil. Yalnızca tam eşleşme 54/67 = %80,6; ders 60/60 | `docs/analysis/aleyna-prompt-v2.md` bölüm 8 ve 9 (Aleyna, #173) |
 | O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | **47,5 sn (0,8 dk)**, 24 arama, 6 Ara | **47,5 sn (0,8 dk)**; gönüllülerin aramaları, kronometreyle (Aysu, görüntülü) | `docs/pilot/results.md` (Aysu) |
-| O5 | ≥ %90 | 20 planted copy'den kopya uyarısının yakaladığı oran | **20/20 = %100**, 0 yanlış alarm | — (60 notla tekrar) | `docs/reports/copywarn.md` (Emine) |
-| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir: **0** (2 işlem, 6 ve 7 Ara, `anchor.report`); etiket: testlerde 0 | — | `anchor.report` (Burak) ve `register.report` (Arda) |
+| O5 | ≥ %90 | 20 planted copy'den kopya uyarısının yakaladığı oran | 20/20 = %100 (önceki ölçüm, #114) | **20/20 = %100**, 60 notta 0 yanlış alarm, eşik 0,60 | `docs/reports/copywarn.md` (Emine, #178) |
+| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir 0 (2 işlem) | **0**: zincir 0 (3 işlem, 3 OP_RETURN çıktısı) + etiket 0 | `anchor.report` ([Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530380254)) ve `register.report` ([Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530482144)) |
 
 ## 3. Pilotla doğrulama
 
@@ -58,6 +57,7 @@ Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 | --- | --- | --- |
 | S4-B, S5 ve S6 yeniden çalıştırıldı | 6 Aralık'taki kabul denemelerinin bir kısmı sunucuda kayıt bırakmadı (Burak'ın #137'deki ikinci yorumu). Üçü 7 Aralık'ta yeniden çalıştırıldı ve kayıtlar sunucuyla hash'leriyle eşleştirildi (üçüncü yorum) | aysu (kapandı) |
 | S4-A | Sunucunun sözlük dışı konuyu reddettiğini gösteren istek | arda |
+| O1 hedef tutmadı (%96,9) | Günlük damga işi günde bir kez 23:00'te çalışıyor; hemen sonra kaydedilen not bir sonraki geceyi bekliyor ve blok süresiyle 24 saati aşabiliyor. `v1.0.0` sürüm notuna bilinen eksik olarak yazılacak | burak |
 
 ## 5. Kriterle ilgili notlar (Arda'ya)
 
