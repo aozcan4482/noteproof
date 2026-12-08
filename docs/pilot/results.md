@@ -12,12 +12,19 @@ koduyla anılır.
 
 ## 1. Katılım
 
+**Pilot verisi nasıl üretildi.** Pilot notlarını 12 gönüllü verdi (her gönüllüden 2 not); notları sisteme
+6 Aralık'ta ekipten Aysu ve Burak, `gönüllü-01`…`gönüllü-12` takma adlarıyla yükledi ve etiketlerini onayladı.
+Gönüllüler yükleme ekranını ve AI önerilerini oturumda kendileri bir not seçerek denedi; bu denemeler arşive
+kaydedilmedi (sunucuda 6 Aralık'ta yalnızca ekibin yüklediği 24 pilot notu var). O4'teki 24 aramayı gönüllüler
+6 Aralık akşamı kendi telefonlarında yaptı; süreleri Aysu görüntülü görüşmede kronometreyle ölçtü. Geri bildirim
+formunu ve G3'teki kanıt kontrolünü gönüllüler kendileri yaptı.
+
 | | Sayı |
 | --- | --- |
 | Kayıt formunu dolduran | 12 (4. sınıf 10, 3. sınıf 2) |
 | Yeniden onay veren (Cloudflare, 5 Ara) | 12 |
-| Yükleme yapan gönüllü | 12 |
-| Yüklenen not | 24 (12 gönüllü × 2; hepsi 6 Aralık. Pilot sunucusunun kayıtlarıyla teyit edildi, Burak, #137) |
+| Notunu veren gönüllü | 12 (notları sisteme ekip yükledi) |
+| Yüklenen not | 24 (her gönüllüden 2; hepsi 6 Aralık'ta ekip tarafından yüklendi. Pilot sunucusunun kayıtlarıyla teyit edildi, Burak, #137) |
 | Arama ölçümüne giren gönüllü | 12 |
 | Ölçülen arama | 24 (12 × 2; protokoldeki 20'nin üstünde) |
 | Geri bildirim formunu dolduran | 12 (oturumdan sonraki yanıtlar) |
@@ -106,7 +113,7 @@ aramaların daha kısa olması, gönüllü sayısı az olduğu için (3 kişi) a
 
 | Görev | Yapan | Yardımsız tamamlayan | Not |
 | --- | --- | --- | --- |
-| G1 Not yükle ve etiketleri onayla | 12 | — | 24 not kaydedildi |
+| G1 Not yükle ve etiketleri onayla | Ekip (Aysu, Burak) | — | Gönüllülerin verdiği 24 notu ekip yükledi. Gönüllüler yükleme ekranını oturumda birer notla denedi |
 | G2 Konudaki notu bul ve aç | 12 | 12 | 24 aramanın 24'ünde doğru not açıldı; ölçüm bölüm 2'de |
 | G3 Kendi notunun kanıtını kontrol et | 12 | 12 | 7 Aralık; 12 gönüllünün hepsi kendi notunda **Kanıtlandı** sonucunu gördü. Gönüllülerin Aysu'ya tek tek mesajla bildirdiği sonuç; gözlemlenmedi |
 
@@ -119,8 +126,8 @@ gönderdi. Aynı gönüllünün iki yanıtı varsa **sonuncusu** sayıldı. Say�
 
 | Soru | Sonuç (n = sayılan yanıt) |
 | --- | --- |
-| Not yüklemek ne kadar kolaydı (1–5) | ortalama 4,1, medyan 4 (n = 11; bir gönüllü yükleme sorularını boş bıraktı) |
-| AI'ın ders ve konu önerileri | hepsi uydu 4, bazıları uydu 5, hiçbiri uymadı 2 (n = 11) |
+| Not yüklemek ne kadar kolaydı (1–5) | ortalama 4,1, medyan 4 (n = 11; bir gönüllü yükleme sorularını boş bıraktı). Oturumdaki kaydedilmeyen denemeye göre |
+| AI'ın ders ve konu önerileri | hepsi uydu 4, bazıları uydu 5, hiçbiri uymadı 2 (n = 11). Oturumdaki kaydedilmeyen denemeye göre |
 | Not aramak ne kadar kolaydı (1–5) | ortalama 3,9, medyan 4,5 (n = 12) |
 | Alışılan yola göre (WhatsApp, fotoğraflar) | daha hızlı 6, aynı 5, daha yavaş 1 (n = 12) |
 | Kanıt sayfası anlaşıldı mı | evet 7, kısmen 4, hayır 1 (n = 12) |
@@ -156,11 +163,11 @@ Pilotta çıkan her bulgu bir GitHub issue'sudur (`feedback` ve story etiketiyle
 
 ## 6. Sonuç
 
-12 gönüllüyle yapılan pilotta 24 not yüklendi ve 24 aramanın hepsinde doğru not bulundu. O4'ün medyanı
+12 gönüllüyle yapılan pilotta gönüllülerin verdiği 24 not (sisteme ekip yükledi) arşive girdi ve 24 aramanın hepsinde doğru not bulundu. O4'ün medyanı
 47,5 saniye; hedef olan 2 dakikanın altında. 12 gönüllüden 6'sı notu alışılan yoldan daha hızlı bulduğunu,
 5'i aynı hızda bulduğunu söyledi; arşivi kullanma isteğinin ortalaması 5 üzerinden 4,0. Zayıf noktalar AI'ın
 ders ve konu önerileri (11 yanıttan 7'sinde en az bir öneri düzeltildi), yükleme ekranı ve kanıt sayfasının
-anlaşılması; bunlar #160–#166 numaralı issue'lar olarak kaydedildi (bölüm 5). Ertesi gün kanıtlar hazır olunca
+anlaşılması; bunlar #160–#166 numaralı issue'lar olarak kaydedildi (bölüm 5). Ertesi gün kanıtlar hazır olunca 12 gönüllünün hepsi kendi notunun kanıtını yardımsız kontrol etti (G3); oturumda "Bekliyor" durumunu gören gönüllülerin kanıt sayfasını anlamakta zorlanması (#166) bu nedenle kısmen kanıtın henüz hazır olmamasından kaynaklanıyor olabilir.
 12 gönüllünün hepsi kendi notunun kanıtını yardımsız kontrol etti (G3); oturumda "Bekliyor" durumunu gören
 gönüllülerin kanıt sayfasını anlamakta zorlanması (#166) bu nedenle kısmen kanıtın henüz hazır olmamasından
 kaynaklanıyor olabilir.
