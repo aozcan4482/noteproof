@@ -2,8 +2,8 @@
 
 Görev: AYS-6 · Sahip: aysu · İnceleyen: emine · Kural seti sürüm 3.5
 
-**Durum: sürüyor.** Pilot 5–8 Aralık 2026; teslim 9 Aralık 12:00 (K-012). Bu dosya pilot bittikçe
-doldurulur; boş hücreler (—) henüz ölçülmemiş ya da teyit edilmemiş değerlerdir.
+**Durum: incelemede.** Pilot 5–7 Aralık 2026'da tamamlandı; teslim 9 Aralık 12:00 (K-012). Boş hücreler (—)
+ölçülmeyen değerlerdir.
 
 Plan ve ölçüm protokolü: `docs/pilot/plan.md` (bölüm 6). Pilot sunucusu Burak'ın bilgisayarında, `main`'in
 5 Aralık hâliyle (`1c05b59`, `v0.9.0` sonrası) Cloudflare tüneliyle açıldı; arama yanıtı (K-011) kapalıydı. Ham veri (kronometre kayıtları, form yanıtları, takma ad eşleşmeleri) repoda yok;
