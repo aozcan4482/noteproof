@@ -2,8 +2,9 @@
 
 Görev: AYS-7 · Sahip: aysu · İnceleyen: emine, arda · Kural seti sürüm 3.5
 
-**Durum: sürüyor.** Kabul senaryoları `v0.9.0` ya da sonrası üzerinde çalıştırılır; teslim 9 Aralık 2026, 12:00 (K-012).
-Boş hücreler (—) henüz çalıştırılmamış senaryolar ya da ölçülmemiş değerlerdir.
+**Durum: incelemede.** Kabul senaryoları `v0.9.0` ya da sonrası üzerinde çalıştırıldı; teslim 9 Aralık 2026, 12:00 (K-012).
+Açık kalanlar: S4-A (Arda) ve son O değerleri (O2 Arda, O5 Emine, O1'in son hâli Burak). Boş hücreler (—) henüz
+gelmemiş değerlerdir.
 
 "Teslim edildi" kararı kabul senaryosunun sonucuna dayanır (P11, validation lideri Aysu). Kabul kriterleri
 proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa bu bir not olarak Arda'ya iletilir.
@@ -15,9 +16,9 @@ proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa
 | S1 | Notu yükle, kaydın kanıtını al | `docs/acceptance/S1.md` | 6 Ara (A), 7 Ara (B) | `main` 6 Ara (pilot sunucusu) | Geçti (A yükleme, B kanıt) | Teslim edildi | `kabul_s1`, hash `b00b052a…4783`; txid `65b96779…f2e1`, blok 334056, blok zamanı 6 Ara 23:13 (kayıttan 4,4 saat sonra), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407). B için ekran görüntüsü yok |
 | S2 | Günün notları tek Bitcoin işleminde | `docs/acceptance/S2.md` | 6–7 Ara | `main` 6 Ara (pilot sunucusu) | Geçti: 6 Ara'nın 26 notu tek işlemde, tek OP_RETURN çıktısında ortak kök; 26 notun 26'sının kendi Merkle yolu doğrulandı | Teslim edildi | txid `65b96779…f2e1`, blok 334056, kök `ce1ed79c…1853`, `anchor.report` (26/26), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407) |
 | S3 | AI ders ve konu önerir, yazar onaylar | `docs/acceptance/S3.md` | 6 Ara | `main` 6 Ara (pilot sunucusu) | Geçti (11 adımın hepsi) | Teslim edildi | `kabul_s3`, hash `541f3043…43de` |
-| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 7 Ara (B) | `main` (pilot sunucusu) | B (arayüz) geçti: konu yalnızca sözlük listesinden seçilebiliyor, serbest metin kutusu yok; geçerli konuyla kaydedildi. A (sunucunun reddi) Arda'dan bekleniyor. 6 Ara'daki ilk B denemesi sunucuda kayıt bırakmamıştı | — | `kabul_s4`, hash `1fde5e71…dbf5`, kayıt 7 Ara 22:05; ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
-| S5 | Konu araması alt konuları da bulur | `docs/acceptance/S5.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: "İşlemler" aramasında "İşlem ücretleri" (`kabul_s3`) ve "Ücret oranı" (`kabul_s5b`) notlarının ikisi de yazar ve tarihle listelendi; "Ücret oranı" aramasında yalnızca `kabul_s5b`. 6 Ara'daki ilk deneme geçersiz (`kabul_s5b`'nin notu o gün kayıtlı değildi) | Teslim edildi | Not A `kabul_s3` (`541f3043…43de`), Not B `kabul_s5b` (`970647e6…9841`, kayıt 7 Ara 22:06); arama ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
-| S6 | Olası kopya uyarısı | `docs/acceptance/S6.md` | 7–8 Ara | `main` (pilot sunucusu) | Önceki not `kabul_s6a` 7 Ara'da kaydedildi (6 Ara'da sunucuda `kabul_s6a` hesabı ve kaydı yoktu); kanıtı 7 Ara 23:00 damgasıyla. Kopya not `kabul_s6b` 8 Ara'da | — | `kabul_s6a`, hash `90350193…d29c`, [Burak, #137 ikinci yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7487970710) |
+| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 7 Ara (B) | `main` (pilot sunucusu) | B (arayüz) geçti: konu yalnızca sözlük listesinden seçilebiliyor, serbest metin kutusu yok; geçerli konuyla ("İşlem girdileri") kaydedildi ve 7 Ara damgasıyla kanıtlandı. A (sunucunun reddi) Arda'dan bekleniyor. 6 Ara'daki ilk B denemesi sunucuda kayıt bırakmamıştı | — | `kabul_s4`, hash `1fde5e71…dbf5`, kayıt 7 Ara 22:05; ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457) |
+| S5 | Konu araması alt konuları da bulur | `docs/acceptance/S5.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: SEN 401'de "İşlemler" aramasında Not A ("İşlem ücretleri", `kabul_s3`) ve Not B ("Ücret oranı", `kabul_s5b2`) yazar ve tarihle listelendi, Not C ("Madencilik ve uzlaşı", `kabul_s5c`) çıkmadı; "Ücret oranı" aramasında yalnızca Not B. Sunucunun arama yanıtıyla da doğrulandı. 6 Ara'daki ilk deneme geçersiz (`kabul_s5b` hesabında not yok; takma ad tekrar kullanılamadığı için Not B `kabul_s5b2` ile yüklendi) | Teslim edildi | Not A `541f3043…43de`, Not B `970647e6…9841` (kayıt 7 Ara 22:06), Not C `3c49ede2…c2f4`; arama ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457) |
+| S6 | Olası kopya uyarısı | `docs/acceptance/S6.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: önceki not `kabul_s6a2` 7 Ara damgasıyla kanıtlandıktan sonra (blok 334199, 23:01) başka bir hesaptan (`kabul_s6b`) neredeyse aynı not yüklendi; not "Olası kopya" olarak işaretlendi ve önceki notun kanıtına bağlandı (benzerlik 0,976) | Teslim edildi | Önceki not `523707e0…c074`, yeni not `24719586…ac00` (kayıt 7 Ara 23:06), `possibleCopyOf` önceki notun hash'i; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457). İlk `kabul_s6a` notu (`90350193…d29c`) S6'da kullanılmadı |
 | S7 | Kanıt sayfası arşivin sunucusu olmadan doğrular | `docs/acceptance/S7.md` | 7 Ara | `main` 7 Ara; kanıt sayfası yerelden (`python -m http.server`, `localhost:5500`), arşivin sunucusuna bağlanmadan | Geçti: B (`kabul_s1` notu ve kaydedilmiş kanıt dosyasıyla **Kanıtlandı**, hash, Merkle yolu ve blok zamanı gösterildi); C (tek karakteri değişen kopya: **Değiştirilmiş**) | Teslim edildi | Ekran görüntüsü yok; yürütenin (Aysu) beyanı, 7 Ara. Kullanılan kanıt S1'deki işleme bağlı |
 
 Karar: **teslim edildi** ya da **teslim edilmedi**. Kaldıysa nedeni ve ilgili issue aşağıda yazılır.
@@ -27,14 +28,14 @@ Karar: **teslim edildi** ya da **teslim edilmedi**. Kaldıysa nedeni ve ilgili i
 Değerler Arda'nın final teslim tablosuyla (`docs/analysis/arda-final-delivery.md`, bölüm 2) aynı kaynaktan
 alınır. "Son değer" sütunu 8 Aralık'taki ölçümlerle doldurulur.
 
-| | Hedef | Ölçüm | Şimdiki değer (7 Ara) | Son değer | Kaynak |
+| | Hedef | Ölçüm | Şimdiki değer (8 Ara) | Son değer | Kaynak |
 | --- | --- | --- | --- | --- | --- |
-| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | **%100 (26/26)**; 24 pilot notu ve 2 kabul notu, 5–6 Ara; 1 not (`kabul_s6a`) 7 Ara damgasını bekliyor. `anchor.report` 7 Ara (Burak, #137) | — | `python -m anchor.report` (Burak, 8 Ara) |
+| O1 | %100 | Pilot notlarından 24 saat içinde onaylı signet işlemine karşı doğrulananların oranı | **%100 (31/31)**; 6 ve 7 Ara damgaları (24 pilot notu, 7 kabul notu). 1 not (`kabul_s6b`) 8 Ara damgasını bekliyor. `anchor.report` 7 Ara 23:08 (Burak, #137) | — | `python -m anchor.report` (Burak, 9 Ara sabahı) |
 | O2 | %100 | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı | Testlerde %100 | — | `python -m register.report` (Arda, 8 Ara) |
-| O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | 27 notta %89,3 ve %92,6 (iki adımlı istem, #126); önceki istemle %79,3 | — (60 notla) | `docs/analysis/aleyna-prompt-v2.md` (Aleyna, 8 Ara) |
+| O3 | ≥ %80 | Değerlendirme notlarında yazarın düzeltmeden onayladığı önerilen konuların oranı | **54 notta 53/61 = %86,9** (7 Ara, tek tam ölçüm; #173). 27 notta %89,3 ve %92,6 (#126) | — (60 notla) | `docs/analysis/aleyna-prompt-v2.md` bölüm 8 (Aleyna) |
 | O4 | ≤ 2 dk (başlangıç 15 dk) | Pilotta 20 aramanın medyan süresi | **47,5 sn (0,8 dk)**, 24 arama, 6 Ara | **47,5 sn (0,8 dk)**; ölçüm tamamlandı | `docs/pilot/results.md` (Aysu) |
 | O5 | ≥ %90 | 20 planted copy'den kopya uyarısının yakaladığı oran | **20/20 = %100**, 0 yanlış alarm | — (60 notla tekrar) | `docs/reports/copywarn.md` (Emine) |
-| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir: **0** (1 işlem, 5–7 Ara, `anchor.report`); etiket: testlerde 0 | — | `anchor.report` (Burak) ve `register.report` (Arda), 8 Ara |
+| O6 | 0 | 32 byte'lık kök dışında veri taşıyan OP_RETURN + onaysız kayıtlı etiket | Zincir: **0** (2 işlem, 6 ve 7 Ara, `anchor.report`); etiket: testlerde 0 | — | `anchor.report` (Burak) ve `register.report` (Arda) |
 
 ## 3. Pilotla doğrulama
 
@@ -53,7 +54,7 @@ Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 
 | Konu | Neden | Issue / sahip |
 | --- | --- | --- |
-| S4-B, S5 ve S6 yeniden çalıştırıldı | 6 Aralık'taki kabul denemelerinin bir kısmı sunucuda kayıt bırakmadı (Burak'ın #137'deki ikinci yorumu). S4-B ve S5 7 Aralık'ta yeniden çalıştırıldı ve kayıtlar hash'leriyle eşleştirildi; S6'nın kopya notu 8 Aralık'ta | aysu |
+| S4-B, S5 ve S6 yeniden çalıştırıldı | 6 Aralık'taki kabul denemelerinin bir kısmı sunucuda kayıt bırakmadı (Burak'ın #137'deki ikinci yorumu). Üçü 7 Aralık'ta yeniden çalıştırıldı ve kayıtlar sunucuyla hash'leriyle eşleştirildi (üçüncü yorum) | aysu (kapandı) |
 | S4-A | Sunucunun sözlük dışı konuyu reddettiğini gösteren istek | arda |
 
 ## 5. Kriterle ilgili notlar (Arda'ya)
@@ -61,8 +62,9 @@ Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 Kabul kriterinin uygulamaya ya da gerçeğe uymadığı yerler:
 
 - **S6:** Senaryo, önceki notun yeni nottan en az bir hafta önce kaydedilmiş olmasını istiyor. Pilot
-  takvimi 9 Aralık'a çekildiği için önceki not (7 Aralık) yeni nottan (8 Aralık) bir gün önce kaydedildi. Kopya uyarısının işleyişi notun
-  yaşına bağlı değil; yalnızca önceki notun kanıtlanmış olması gerekiyor.
+  takvimi 9 Aralık'a çekildiği için önceki not aynı akşam kaydedildi ve 23:00 damgasıyla kanıtlandı; yeni not
+  damgadan hemen sonra yüklendi. Kopya uyarısının işleyişi notun yaşına bağlı değil; yalnızca önceki notun
+  kanıtlanmış olması gerekiyor.
 - **S2:** Senaryo aynı gün kaydedilen 40 notla denenmesini istiyor. Pilotta o günün gerçek notlarıyla
   bakıldı: 6 Aralık'ta 26 not (24 pilot notu ve 2 kabul notu) tek işleme girdi. Birden çok notun tek işleme yazılması ayrıca gerçek bir regtest düğümüyle
   uçtan uca test ediliyor (#156, üç not).
