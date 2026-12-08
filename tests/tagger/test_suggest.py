@@ -19,7 +19,7 @@ import pytest
 import rdflib
 
 from ontology.vocab import Vocabulary
-from tagger.suggest import TagSuggestion, suggest
+from tagger.suggest import CACHE_SIZE, CUT_MARK, MAX_NOTE_CHARS, TagSuggestion, shorten, suggest
 
 from .fake_llm import FakeLLM
 
@@ -169,3 +169,75 @@ def test_empty_vocabulary_is_an_explicit_error():
     # Vocabulary.load() boş sözlüğe izin vermez; suggest'in kendi denetimi için kurucu doğrudan çağrılır.
     with pytest.raises(ValueError):
         suggest(FEE_NOTE, Vocabulary(rdflib.Graph(), {}), FakeLLM(answer()))
+
+
+# --- ALY-7: önbellek ve uzun notun kısaltılması ---------------------------------------------------------
+
+
+FEE_ANSWERS = (
+    answer(course="Course_SEN0401", summary="Ücretleri anlatır."),
+    answer(topics=["Topic_TransactionFees"]),
+)
+
+
+def test_the_same_text_is_not_asked_twice(vocab):
+    llm = FakeLLM(*FEE_ANSWERS)
+    first = suggest(FEE_NOTE, vocab, llm)
+    second = suggest(FEE_NOTE, vocab, llm)
+    assert second == first
+    assert len(llm.calls) == 2  # iki adım, yalnızca ilk çağrıda
+
+
+def test_a_cached_suggestion_cannot_be_changed_by_the_caller(vocab):
+    llm = FakeLLM(*FEE_ANSWERS)
+    suggest(FEE_NOTE, vocab, llm).topics.append("Topic_Uydurma")
+    assert suggest(FEE_NOTE, vocab, llm).topics == ["Topic_TransactionFees"]
+
+
+def test_a_different_text_is_asked_again(vocab):
+    llm = FakeLLM(*FEE_ANSWERS, *FEE_ANSWERS)
+    suggest(FEE_NOTE, vocab, llm)
+    suggest(FEE_NOTE + "4. Ücret piyasası blok dolunca oluşur.\n", vocab, llm)
+    assert len(llm.calls) == 4
+
+
+def test_each_client_has_its_own_cache(vocab):
+    suggest(FEE_NOTE, vocab, FakeLLM(*FEE_ANSWERS))
+    other = FakeLLM(*FEE_ANSWERS)
+    suggest(FEE_NOTE, vocab, other)
+    assert len(other.calls) == 2
+
+
+def test_a_suggestion_without_topics_is_not_cached(vocab):
+    llm = FakeLLM(answer(course="Course_SEN0401", summary="Özet."), answer(topics=[]))
+    suggest(FEE_NOTE, vocab, llm)
+    before = len(llm.calls)
+    suggest(FEE_NOTE, vocab, llm)
+    assert len(llm.calls) > before
+
+
+def test_the_cache_keeps_a_limited_number_of_suggestions(vocab):
+    llm = FakeLLM(*(FEE_ANSWERS * (CACHE_SIZE + 2)))
+    for i in range(CACHE_SIZE + 1):
+        suggest(f"{FEE_NOTE}{i}", vocab, llm)
+    before = len(llm.calls)
+    suggest(f"{FEE_NOTE}{CACHE_SIZE}", vocab, llm)  # en yeni: önbellekte
+    assert len(llm.calls) == before
+    suggest(f"{FEE_NOTE}0", vocab, llm)  # en eski: atıldı, yeniden sorulur
+    assert len(llm.calls) == before + 2
+
+
+def test_a_short_note_is_sent_whole():
+    assert shorten("  kısa not \n") == "kısa not"
+
+
+def test_a_long_note_is_cut_to_its_beginning_and_end(vocab):
+    long_note = "BAŞ " + "orta " * 3000 + "SON"
+    cut = shorten(long_note)
+    assert len(cut) <= MAX_NOTE_CHARS + len(CUT_MARK)
+    assert cut.startswith("BAŞ ") and cut.endswith("SON") and CUT_MARK in cut
+
+    llm = FakeLLM(*FEE_ANSWERS)
+    suggest(long_note, vocab, llm)
+    for prompt, _ in llm.calls:
+        assert cut in prompt and len(prompt) < len(long_note)
