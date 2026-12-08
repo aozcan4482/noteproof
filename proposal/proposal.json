@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-08T18:07:00.710Z",
+ "saved": "2026-12-08T20:21:21.262Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3523,6 +3523,62 @@
     "ref": "",
     "prev": "f0ddc1d9e5c6c2c8c38a6e6fe5e8276e63fc4ad266e279e46888c13d6de97d93",
     "hash": "7f5754abd88b6b76ec2afbbcba46824c575124036f96bd5f99a8d334fc283682"
+   },
+   {
+    "seq": 201,
+    "ts": "2026-12-08T20:19:14.046Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S3",
+    "hours": 1,
+    "description": "Wrote up the tagger measurement on 54 evaluation notes in the prompt v2 note with results by course and by author and the list of wrong suggestions, and ran a second measurement that covered 53 of the 54 notes: 50 of 57 suggested topics correct",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/173",
+    "kind": "work",
+    "ref": "",
+    "prev": "7f5754abd88b6b76ec2afbbcba46824c575124036f96bd5f99a8d334fc283682",
+    "hash": "847c8858ef8ceaba781b386c11fe151de491c3e2dfd8bf5a60e36eb66de87e0c"
+   },
+   {
+    "seq": 202,
+    "ts": "2026-12-08T20:20:05.459Z",
+    "member": "Aleyna Cebeci",
+    "process": "P07",
+    "story": "S3",
+    "hours": 4,
+    "description": "Added a suggestion cache and shortening of long notes to the tagger with eight new tests, tried four long notes with the real model in shortened and full form, kept the 6000 character limit and wrote the design note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/174",
+    "kind": "work",
+    "ref": "",
+    "prev": "847c8858ef8ceaba781b386c11fe151de491c3e2dfd8bf5a60e36eb66de87e0c",
+    "hash": "932718afa0fcace62355c325cc53ad30ec58e635e144f0201502d3bb7845deb3"
+   },
+   {
+    "seq": 203,
+    "ts": "2026-12-08T20:20:44.579Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Reviewed the six new COM5031 evaluation notes: checked the manifest rows and topic identifiers against the vocabulary, checked the notes for personal data and ran the tests",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/177",
+    "kind": "work",
+    "ref": "",
+    "prev": "932718afa0fcace62355c325cc53ad30ec58e635e144f0201502d3bb7845deb3",
+    "hash": "45bd592ae6c2431492c743e4d3e9d162c12ddb3f51f971927cb1aa25af4b46b8"
+   },
+   {
+    "seq": 204,
+    "ts": "2026-12-08T20:21:17.599Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "Reviewed the copy warning measurement on 60 notes: regenerated the 20 planted copies, reran the measurement and recomputed the scores, the 1539 note pairs and the threshold table in the report",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/178",
+    "kind": "work",
+    "ref": "",
+    "prev": "45bd592ae6c2431492c743e4d3e9d162c12ddb3f51f971927cb1aa25af4b46b8",
+    "hash": "30000ed755d40c0872f79315effde50580cb40cc23620840ee8771d8daeabbdd"
    }
   ],
   "repoCheck": {
