@@ -1,1 +1,35 @@
-alice bob ornegi podcast satin aliyor wallet transaction olusturup imzaliyor sonra networke gonderiyor nerden gonderdigin fark etmiyor icinde her bilgi var gossiping ile yayiliyor yeni ve valid tx goren node hepsine iletiyor nodelar mempoola atiyor unconfirmed bekliyor minerlar candidate block yapip proof of work ariyor bulan blok valid oluyor full nodelar dogruluyor bloga girince 1 confirmation ustune gelen her blok +1 genelde 6 confirmation yeterli sayiliyor ama risk tam sifir degil rakip zincir olursa nodelar en cok toplam work olan zinciri seciyor best blockchain kimseye guvenmeden herkes kendi dogruluyor her 10 dkda bir global lottery gibi byzantine generals problem cozumu
+Creating a simple spreadsheet from openpyx l import    Bu kod, Python kullanarak sıfırdan bir Excel dosyası oluşturur, içine ağaçlarla ilgili bir tablo yazar ve ilk satırındaki (başlık satırı) yazıları kalın (bold) yapar.
+Python
+
+from openpyxl import Workbook: Python'a, Excel dosyalarıyla çalışmak için openpyxl kütüphanesinden Workbook aracını getirmesini söyler.
+wb = Workbook(): Bellekte boş bir çalışma kitabı (yani yeni bir Excel dosyası gibi düşünebilirsin) oluşturur.
+WB, WORKBOOK KISALTMASIDIR
+WS = WB.ACTIVE: YENI OLUŞTURULAN ÇALIŞMA KITABINDAKI ŞU AN AKTIF OLAN SAYFAYI SEÇER.
+EXCEL'I ILK AÇTIĞINDA ÖNÜNDE DURAN O ILK SAYFAYA (SHEET) ULAŞMAMIZI SAĞLAR.
+WS, WORKSHEET KISALTMASIDIR
+
+VERIYI PYTHON LISTESI OLARAK HAZIRLAMA
+BURADA TREEDATA, IÇ IÇE GEÇMIŞ BIR LISTE (LIST OF LISTS).
+  Dıştaki liste tüm tabloyu, içteki her bir liste ise Excel'deki bir satırı temsil eder:
+
+iç liste → Sütun başlıkları (A1, B1, C1)
+
+iç liste → Akçaağaç (Maple) satırı
+
+3iç liste → Meşe (Oak) satırı
+
+iç liste → Çam (Pine) satırı
+  Sayıların (549, 783, 1204) tırnak içinde yazılmadığına dikkat çek: Bu sayede Excel bunları metin değil, sayı olarak algılar.
+Adım 3 Satırları Sayfaya Ekleme
+for row in treeData: döngüsü, treeData içindeki her alt listeyi sırayla alır ve row değişkenine atar.
+  WS.APPEND(ROW) METODU, BU LISTEYI SAYFANIN SONUNA YENI BIR SATIR OLARAK EKLER.
+  İlk turda ["Type", "Leaf Color", "Height"] 1.
+satıra yerleşir; sonraki turlarda diğer satırlar alt alta dizilir.:)
+
+Adım 4: Başlık Satırını Kalınlaştırma (Biçimlendirme)
+from openpyxl.styles import Font: Hücrelerin yazı tipini, boyutunu, rengini veya kalınlığını değiştirmek için Font sınıfını çağırır.
+ft = Font(bold=True): "Yazısı kalın (bold=True) oln bir yazı tipi stili" tanımlar ve bunu ft değişkeninde saklar.
+ws["A1:C1"]: Excel'deki A1 ile C1 arasındaki hücre aralığını seçer (yani tablonun başlık satırı
+İç içe for döngüleri neden var
+ws["A1:C1"] bize doğrudan tek tek hcreleri değil, satır tuple'larını verir.
+Dıştaki for row in ws["A1:C1"]: satırı alır, içteki for cell in row: ise o
