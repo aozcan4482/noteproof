@@ -1,6 +1,6 @@
 # Günlük timestamp: zamanlama ve işletim kılavuzu
 
-Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: kabul sürüyor (2 gece kendiliğinden çalıştı, 2 gece Mac uykusu yüzünden kaçtı; 4 Ara'da cron'dan launchd'ye geçildi; bölüm 5)
+Görev: BRK-7 · Sahibi: burak · İnceleyen: arda · Durum: kabul sürüyor (launchd ile 6 ve 7 Ara gecelerinde kendiliğinden damgaladı; üçüncü gece 8 Ara; bölüm 5)
 
 Bu belge, her gün 23:00'te kuyruktaki notları signet'e yazan günlük işin nasıl zamanlandığını ve bir şey ters
 gittiğinde ne yapılacağını anlatır. Node kurulumu ve cüzdan: `docs/ops/signet.md`. Signet kullanılamazsa yedek
@@ -111,7 +111,7 @@ Her durum bir kez denendi; "Denendi" sütunu nerede ve nasıl olduğunu söyler.
 | Node açılmıyor ya da yetişmiyor | `HATA: bitcoind başlatılamadı` ya da `node 1200 saniyede güncellenmedi` | Elle: `bitcoind -signet -daemon`, sonra `bitcoin-cli -signet getblockchaininfo` ile `blocks` = `headers` olana kadar bekle, sonra betiği elle çalıştır (aşağıda) | Kısmen: güncellik denetimi 30 Kas'ta signet'te çalıştı; 20 dakikalık zaman aşımı denenmedi |
 | Bakiye bitti | `Bitcoin node hatası: RPC hata -4: The total exceeds your balance …` ve `Cüzdanda yeterli signet coin yok` | Faucet'ten coin al (`docs/ops/signet.md` bölüm 4, cüzdan adresi orada). Coin onaylanınca betiği elle çalıştır: yarıda kalan batch kaldığı yerden devam eder, notlar kaybolmaz | 30 Kas, regtest: boş cüzdanla iş durdu, batch `built` kaldı; coin gelince yeniden çalıştırma aynı batch'i bitirdi |
 | İşlem takıldı (6 blok onay yok) | İş bekler; 6 blok sonra kendiliğinden `bumpfee` yapar ve yeni txid'yi bekler | Hiçbir şey. İş bu sırada kesildiyse (bilgisayar kapandı) bir sonraki çalışma eski ve yeni txid'lerin ikisini de izleyerek devam eder | 30 Kas, regtest: ilk işlem madencide bekletildi, 6 blok sonra ücret artırıldı, yeni işlem onaylandı (batch'te 2 txid) |
-| Bilgisayar 23:00'te kapalı ya da uykudaydı | macOS (launchd): o gece satır yok, Mac uyandığında `=== Günlük iş başladı` satırı gelir. Linux (cron): o gece için hiç satır yok | macOS: hiçbir şey, iş uyanınca çalışır; sabah günlükte o satırı kontrol et. Linux: betiği elle çalıştır. Kuyruk durur, hiçbir not kaybolmaz | 2 ve 3 Ara, signet: cron ile gerçekten oldu (Mac pilde, kapak kapalı, 22:55'te birkaç saniye uyandı), iki gece de iş kaçtı. launchd'nin uyanınca çalıştırması henüz gerçek bir uykuda denenmedi |
+| Bilgisayar 23:00'te kapalı ya da uykudaydı | macOS (launchd): o gece satır yok, Mac uyandığında `=== Günlük iş başladı` satırı gelir. Linux (cron): o gece için hiç satır yok | macOS: hiçbir şey, iş uyanınca çalışır; sabah günlükte o satırı kontrol et. Linux: betiği elle çalıştır. Kuyruk durur, hiçbir not kaybolmaz | 2 ve 3 Ara, signet: cron ile gerçekten oldu (Mac pilde, kapak kapalı, 22:55'te birkaç saniye uyandı), iki gece de iş kaçtı. 4 Ara, signet, launchd: Mac pilde ve uykudaydı (22:55'te 7 saniye uyandı, `pmset -g log`); 23:07'de uyandığında iş kendiliğinden çalıştı (`=== Günlük iş başladı` 23:07:31, kuyruk boştu, çıkış 0) |
 | İki çalışma üst üste | `Başka bir günlük iş hâlâ çalışıyor … atlandı` (çıkış 3) | Hiçbir şey: ilk çalışma işi bitirir | 30 Kas: canlı bir kilitle ikinci çalışma 3 ile çıktı; ölü süreçten kalan kilit kendiliğinden temizlendi |
 | Ücret tahmini yok | `Fee estimation failed. Fallbackfee is disabled.` | `bitcoin.conf` `[signet]` bölümüne `fallbackfee=0.00002`, node'u yeniden başlat (`docs/ops/signet.md` bölüm 6) | 29 Kas, signet (BRK-5) |
 
@@ -154,3 +154,7 @@ internetsiz doğrulandı. Sonraki iki gece (2 ve 3 Ara) bilgisayar uykudaydı ve
 
 | Gece (launchd) | Not sayısı | txid | Blok | Elle müdahale |
 | --- | --- | --- | --- | --- |
+| 4 Ara | 0 (kuyruk boş) | — | — | yok. Mac 23:00'te uykudaydı; iş 23:07'de Mac uyanınca çalıştı. Kuyruk boş olduğu için kabul gecesi sayılmaz |
+| 5 Ara | 0 (kuyruk boş) | — | — | yok. İş 23:00'te çalıştı; pilot yüklemeleri 6 Ara'da başladığı için kuyruk boştu. Kabul gecesi sayılmaz |
+| 6 Ara | 26 (pilot: 24 gönüllü notu ve 2 kabul notu) | `65b9677935223ba8a0bd6eebed21e3d4121ba9defebdb5b9ae52a1888971f2e1` | 334056 | yok |
+| 7 Ara | 5 (kabul notları) | `0470580bf9854cf9f7c253996337ea94ee45d2fb5bcbdba444f65733051a3f19` | 334199 | yok |

@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-06)
+## Durum (2026-12-08)
 
 Kural seti: 3.5
 Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-8 (`anchor.report`, #113) · `v0.3.0` ve `v0.9.0` (BRK-9 part)
-PR'da: —
-Sürüyor: BRK-7 kabulü: launchd ile art arda üç gece (#125; 5 Ara gecesi çalıştı, kuyruk boştu) · Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
-Beklediklerim: Arda — #157'de kuyrukta bekleyen notun kaldırılması · Erdener — `revisionOf` için `02`/`07` PR'ı
-Sıradaki adım: 7 Ara sabahı ilk pilot damgasının kontrolü · 8 Ara: pilot sayıları Aysu'ya, O1 ve O6 (`python -m anchor.report --since 2026-12-05`) Emine'ye · 9 Ara 18:00 `v1.0.0` (K-012)
+PR'da: BRK-7 kabulü (bu PR)
+Sürüyor: BRK-7: launchd ile 6 ve 7 Ara geceleri kendiliğinden damgaladı, üçüncü gece 8 Ara · Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
+Beklediklerim: Arda — #157'de `revisionOf`'un çıkarılması ve kuyrukta bekleyen notun kaldırılmasının reddedilmesi (8 Ara yorumu) · Erdener — `revisionOf` için `02`/`07` PR'ı (Arda çıkarmazsa)
+Sıradaki adım: 8 Ara gecesi damgadan sonra O1 ve O6 (`python -m anchor.report --since 2026-12-05`) Emine'ye ve #137'ye · pilot sayıları Aysu'ya · `v1.0.0` sürüm notu · 9 Ara 18:00 `v1.0.0` (K-012)
 Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
@@ -107,6 +107,27 @@ ya da "On 5 Dec " var. 179, iki işin birleşimidir (4 Aralık'taki merge'ler ve
 | 2026-12-05 | P12 | S3 | 2 | Set up the pilot server on my Mac with Turkish OCR, the Groq model, the register service and a Cloudflare tunnel | - | evet (182) |
 | 2026-12-05 | P09 | S3 | 0.5 | Tested suggestions on the pilot server and traced empty answers to the model spending all tokens on reasoning | - | evet (183) |
 | 2026-12-05 | P10 | - | 0.75 | Reviewed and merged the preview test fix, approved work-log PR 144 and merged three approved pull requests | https://github.com/aozcan4482/noteproof/pull/135 | evet (184) |
+
+### 6 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-06 | P10 | - | 1.5 | Merged nine approved pull requests, including rule set 3.5, the regtest flow and the 405 fix, and reviewed the note revision pull request | https://github.com/aozcan4482/noteproof/pull/156 | hayır |
+| 2026-12-06 | P12 | S2 | 1.5 | Kept the pilot server running and checked the first pilot night: 26 notes anchored in one signet transaction | - | hayır |
+
+### 7 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | P12 | S2 | 1.5 | Kept the pilot server up through four tunnel address changes and checked the second pilot night: 5 acceptance notes anchored | - | hayır |
+| 2026-12-07 | P09 | S6 | 2 | Checked the S4, S5 and S6 acceptance notes on the pilot server and posted their hashes, proof status and the O1 and O6 values to the acceptance pull request | https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457 | hayır |
+
+### 8 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-08 | P10 | - | 1 | Merged three approved pull requests and re-reviewed the note revision pull request against main: tests pass, two issues still open | https://github.com/aozcan4482/noteproof/pull/157#issuecomment-7514619740 | hayır |
+| 2026-12-08 | P12 | S2 | 1 | Recorded the launchd nights of 4 to 8 Dec and the real wake-from-sleep run, and closed the three-night acceptance of the daily job | BRK-7 PR (açılınca) | hayır |
 
 ## `anchor/` dosya rehberi
 
