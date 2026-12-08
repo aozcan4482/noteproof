@@ -73,7 +73,7 @@ Notlar:
 | Ölçü | Bir öğrencinin bir konudaki notu bulması için gereken medyan süre. Başlangıç: anketteki medyan yanıtın ortası (10–20 dk → 15 dk, 20 öğrenci). Pilotta: 20 arama kronometreyle |
 | Kaynak | `docs/pilot/results.md` bölüm 2 (Aysu, AYS-6), #138 |
 | Belgedeki değer | 24 aramanın medyanı **47,5 sn**; 24/24 bulundu; en kısa 22 sn, en uzun 108 sn |
-| Sonuç | **Belirsiz**: değerin nasıl elde edildiği belgede yazmıyor (bölüm 3) |
+| Sonuç | **Belirsiz**: aramaları kimin yaptığı ve sürelerin nasıl ölçüldüğü belgede yazmıyor (bölüm 3) |
 
 Başlangıç değeri (15 dk) öğrencilerin tahminidir, kronometreyle ölçülmedi; pilottaki değer gerçekten
 ölçülmüş olsa bile ikisi aynı şekilde ölçülmediği için fark doğrudan karşılaştırılmamalıdır.
@@ -106,17 +106,14 @@ cümle silme ve ekleme). Kendi cümleleriyle yeniden yazılmış bir notu bu yö
 O1, O2 ve O6 sistemin davranışını ölçer; notu kimin yüklediği bu üç ölçüyü değiştirmez. O4 ise öğrencinin
 davranışını ölçer ve ancak gerçek kullanıcılarla yapıldıysa hedefe ulaşıldığını gösterir.
 
-`docs/pilot/results.md` (#138) ve `docs/pilot/validation.md` bölüm 3 (#137) pilotu 12 gönüllünün not
-yüklediği, kronometreyle arama yaptığı ve geri bildirim formunu doldurduğu bir çalışma olarak anlatıyor.
-Ekip içinde konuşulduğu üzere gönüllülerden yükleme gelmedi ve notlar ekip tarafından `gönüllü-01` …
-`gönüllü-12` adlarıyla yüklendi. Bunun ve arama sürelerinin nasıl elde edildiğinin iki belgeye yazılması 8 Aralık'ta
-istendi (#137, #138 yorumları).
+Pilot notları gönüllülerden geldi; sisteme ekip `gönüllü-01` … `gönüllü-12` takma adlarıyla yükledi.
+`docs/pilot/results.md` (#138) ve `docs/pilot/validation.md` bölüm 3 (#137) şu hâliyle yüklemeyi
+gönüllülerin kendisi yapmış gibi anlatıyor; bunun bir cümleyle düzeltilmesi ve O4'teki aramaları kimin
+yaptığının, sürelerin nasıl ölçüldüğünün yazılması 8 Aralık'ta istendi (#137, #138 yorumları).
 
 Bu açıklama gelene kadar bu raporda:
 
-- O4 "tuttu" olarak sayılmaz (bölüm 1'de "Belirsiz").
-- O1'deki 24 pilot notu sistemin damgalama ve doğrulama ölçüsü olarak sayılır, gerçek kullanıcı kanıtı olarak
-  sayılmaz.
+- O4 "tuttu" olarak sayılmaz (bölüm 1'de "Belirsiz"); değer `docs/pilot/results.md`'deki hâliyle verilir.
 - Geri bildirim formu sonuçları bu rapora alınmadı.
 
 Açıklama #138'e eklenince bu bölüm ona göre güncellenir.
@@ -130,7 +127,7 @@ Boş kalanlar 9 Aralık sabahı doldurulur.
 O1  31 of 31 notes (100%) verified against a confirmed signet transaction within 24 hours (anchor.report, 7 Dec; final run on 9 Dec: —)
 O2  — of — pilot notes conform to the shapes (—%), re-validated with register.report; 100% in the automated tests
 O3  53 of 61 suggested topics (86.9%) match the known topics on 54 evaluation notes, real model, two-step prompt (run_tagger, 7 Dec)
-O4  see the evaluation report, section 3 (how the pilot data was produced)
+O4  median 47.5 s over 24 searches, 24 of 24 found (docs/pilot/results.md); notes came from volunteers and were uploaded by the team; how the search times were measured is pending, see the evaluation report, section 3
 O5  20 of 20 planted copies (100%) flagged, 0 false alarms on 60 original notes, threshold 0.60 (run_copywarn, 8 Dec)
 O6  0 OP_RETURN outputs with data beyond the 32-byte root in 2 signet transactions (anchor.report) + — unconfirmed stored tags (register.report)
 ```
