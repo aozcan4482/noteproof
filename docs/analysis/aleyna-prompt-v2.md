@@ -1,8 +1,9 @@
 # İstem v2: iki adımlı etiketleme ve O3 ölçümü
 
-Görev: ALY-6 (part) · Sahip: aleyna · İnceleyen: eylem, emine · Kural seti sürüm 3.3
+Görev: ALY-6 (part) · Sahip: aleyna · İnceleyen: eylem, emine · Kural seti sürüm 3.5
 
-Bu belge, istem v1'den v2'ye geçişi ve 3–4 Aralık 2026'daki ölçümleri kaydeder. Notların içeriği ve modelin
+Bu belge, istem v1'den v2'ye geçişi, 3–4 Aralık 2026'daki ölçümleri ve 7 Aralık'taki 54 notluk ölçümü
+(bölüm 8) kaydeder. Notların içeriği ve modelin
 ürettiği özetler bu belgede yoktur; yalnızca kimlikler ve sayılar vardır. Önceki adım:
 `docs/analysis/aleyna-prompt-v1.md`.
 
@@ -129,3 +130,61 @@ o zamana kadar CI'da kırmızı kalır. `tagger/suggest.py`'de `NP-TODO(arda)` v
 | Geçerli ama boş konu listesinde 2. adımı bir kez yeniden sormak (ölçerek) | Ders 4 |
 | 60 notta ölçüm | ALY-6 kabul ölçütü; EMN-2 bekleniyor |
 | ALY-7: aynı metin için önbellek, uzun notu kısaltma | Maliyet; süre bu belgede ölçüldü |
+
+## 8. 54 notta ölçüm (7 Aralık)
+
+Değerlendirme seti 54 nota çıkınca (#151) ölçüm yinelendi. Kod, istem ve sözlük bölüm 3'tekiyle aynı;
+`tagger/` #126'dan beri değişmedi. Ölçülen notlar ve bilinen konular bugünkü `main` ile aynıdır.
+
+| | |
+| --- | --- |
+| Notlar | 54 not, altı yazar (yazar-01 … 06); SEN0401 33, SEN0414 11, COM0418 5, COM5031 3, SEN0415 2 |
+| Tarih | 7 Aralık 2026, **tek tam ölçüm** |
+| Komut | `python -m evalset.run_tagger` |
+
+| | Sonuç |
+| --- | --- |
+| **O3** | 53/61 = **%86,9** (hedef %80) |
+| Yalnızca tam eşleşme | 50/61 = %82,0 |
+| Önerilen konu | 60 |
+| Konusuz not | 1 (`sen0414-009`) |
+| Ders doğru | 54/54 |
+| Hata | 0 |
+
+Derse göre:
+
+| Ders | Not | O3 | Ders doğru |
+| --- | --- | --- | --- |
+| SEN0401 | 33 | 31/33 | 33/33 |
+| SEN0414 | 11 | 11/12 | 11/11 |
+| COM0418 | 5 | 5/7 | 5/5 |
+| COM5031 | 3 | 2/5 | 3/3 |
+| SEN0415 | 2 | 4/4 | 2/2 |
+
+Yazara göre: yazar-01 9/9 · yazar-02 8/9 · yazar-03 9/9 · yazar-04 7/9 · yazar-05 8/9 · yazar-06 12/16.
+
+Yanlış sayılanlar (7 öneri ve 1 konusuz not):
+
+| Not | Bilinen | Önerilen (yanlış sayılan) | Tür |
+| --- | --- | --- | --- |
+| `sen0401-013` | `Topic_AuthorizationAndAuthentication` | `Topic_TransactionInputs` | Başka konu (ders 5) |
+| `sen0401-033` | `Topic_MiningAndConsensus` | `Topic_BitcoinCore` | Başka konu |
+| `com0418-002` | `Topic_NeighborhoodProcessing` | `Topic_SpatialProcessing` | Kardeş konu |
+| `com0418-004` | üç konu | `Topic_SpatialProcessing` (ikinci öneri) | Kardeş konu; not bu konuyu da anlatıyor |
+| `com5031-001` | `Topic_FilesAndStorage` | `Topic_FileAbstraction` | Bilinenin alt konusu |
+| `com5031-002` | `Topic_Processes` | `Topic_CommandPipeliningAndIoRedirection` (ikinci öneri) | Bilinenin alt konusu |
+| `com5031-003` | `Topic_ConcurrencyControl` | `Topic_Deadlocks` (ikinci öneri) | Bilinenin alt konusu |
+| `sen0414-009` | `Topic_PythonFunctions` | konu önerilmedi | Konusuz not |
+
+Notlar:
+
+1. **Hedef 54 notta da tutuyor**, beş dersin hepsinde ders seçimi doğru (54/54). Ders 6'daki SEN0414 notu
+   (`sen0414-002`) bu ölçümde dersini ve konusunu buldu; 1. adımda değişiklik yapılmadı.
+2. **Yeni dokuz not oranı düşürdü**: önceki 45 not 41/45 = %91,1, yazar-06'nın dokuz notu 12/16 = %75,0.
+   Dört yanlışın üçünde manifest üst konuyu veriyor, model ise notta adı geçen alt konuyu öneriyor. Ölçü
+   bilinen konunun üstünü doğru, altını yanlış sayar (`evalset/run_tagger.py`). Manifest'e alt konuları
+   eklemek ya da böyle bırakmak Quality Lead'in kararıdır (#151 incelemesi).
+3. **Tek ölçüm.** Ders 3 geçerli: sonuç ölçümden ölçüme bir iki konu oynar. İkinci ölçüm yapılamadı; aynı
+   gün yarıda kesilen bir ölçüm (ağ kesintisi, 40 not) ve bu ölçüm günlük token sınırını (200.000) doldurdu.
+   Bir 54 notluk ölçüm yaklaşık 100.000 token harcıyor; günde en çok bir tam ölçüm yapılabiliyor.
+4. Set 60 nota çıkınca ölçüm yinelenecek; değer değerlendirme raporu için Emine'ye verilir.
