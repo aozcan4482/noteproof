@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T14:34:16.552Z",
+ "saved": "2026-12-09T16:51:49.551Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3803,6 +3803,34 @@
     "ref": "",
     "prev": "6235695855a5862bb5ccc4ea677446b64db733d623dc827d0fb3a9da90cb57a2",
     "hash": "091dc6b88e56d2fd7fb0628d245ae2044e1de6883abec3f21cb57bcc80f55ece"
+   },
+   {
+    "seq": 221,
+    "ts": "2026-12-09T16:49:17.340Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "S4",
+    "hours": 1,
+    "description": "EYL-9: Wrote an O2 measurement script for the pilot server, coordinated the pilot note data and checked the O2 result in pull request 137 (24 of 24 volunteer notes conform to the shapes)",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/137",
+    "kind": "work",
+    "ref": "",
+    "prev": "091dc6b88e56d2fd7fb0628d245ae2044e1de6883abec3f21cb57bcc80f55ece",
+    "hash": "252ca376d4d234e8dbd14b798530ccdf2b8b419b43dc9e1102b0a2dbd7a4b7b2"
+   },
+   {
+    "seq": 222,
+    "ts": "2026-12-09T16:50:55.836Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.25,
+    "description": "Reviewed the O3 tagger measurement in pull request 173: checked the counts (53 of 61, 86.9%) and commented on how parent and child topics are scored",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/173",
+    "kind": "work",
+    "ref": "",
+    "prev": "252ca376d4d234e8dbd14b798530ccdf2b8b419b43dc9e1102b0a2dbd7a4b7b2",
+    "hash": "59ed72fc873d0d65d9154a0c1c7623d08f47d91c86b483f9271a2b3479d09374"
    }
   ],
   "repoCheck": {

@@ -4,13 +4,15 @@ Bu dosyayı yalnızca Eylem düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-05)
+## Durum (2026-12-09)
 
-Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6 · EYL-7 `(done)` (#71) · EYL-8 `(done)` (#84)
-PR'da: 5 Aralık steward kontrolü (#154)
+Biten (main'de): EYL-R1, EYL-R2 · EYL-1…EYL-5 `(done)` (#61) · EYL-6 · EYL-7 `(done)` (#71) · EYL-8 `(done)` (#84) ·
+EYL-9 `(done)`: O2 = 24/24 (%100), 5–6 Aralık gönüllü notları, `register.report` ile (#137)
+Steward kontrolleri: 27 Kasım, 5 Aralık (#154)
+PR'da: —
 Sürüyor: —
-Beklediklerim: EYL-9 için pilot notları (yükleme 5–6 Aralık)
-Sıradaki adım: 7 Aralık grupta durum satırı · 8 Aralık EYL-9 (O2 ölçümü, değer Esra'ya) · 9 Aralık 12:00 son work log kayıtları
+Beklediklerim: —
+Sıradaki adım: — (bütün görevler tamam)
 Açık sorular: —
 
 ## Work log taslakları
@@ -29,3 +31,5 @@ Açık sorular: —
 | 2026-12-02 | P09 | - | 0.5 | On 2 Dec restored entry 111 (aleyna) that log pull request 102 had overwritten and re-entered the EYL-8 entry as 112 | https://github.com/aozcan4482/noteproof/pull/107 | evet (kayıt 172) |
 | 2026-12-03 | P09 | - | 0.5 | On 3 Dec reviewed evaluation set pull request 119: matched the 45 manifest rows to the note files and checked every course and topic ID against the vocabulary | https://github.com/aozcan4482/noteproof/pull/119 | evet (kayıt 173) |
 | 2026-12-05 | P09 | - | 0.5 | Checked the work log of four members for the steward check of 5 Dec: recomputed the hash chain (153 entries) and the weekly entries and drafts | https://github.com/aozcan4482/noteproof/pull/154 | evet (kayıt 174) |
+| 2026-12-09 | P09 | S4 | 1 | EYL-9: Wrote an O2 measurement script for the pilot server, coordinated the pilot note data and checked the O2 result in pull request 137 (24 of 24 volunteer notes conform to the shapes) | https://github.com/aozcan4482/noteproof/pull/137 | evet (kayıt 221) |
+| 2026-12-09 | P09 | S3 | 0.25 | Reviewed the O3 tagger measurement in pull request 173: checked the counts (53 of 61, 86.9%) and commented on how parent and child topics are scored | https://github.com/aozcan4482/noteproof/pull/173 | evet (kayıt 222) |
