@@ -11,14 +11,14 @@ kontrolü) · ERD-4 ve ERD-5 (#104) · ERD-6 (#70, #108; telefonda hız ölçüm
 öncesi deneme ve düzeltmeler (#127) · ERD-8 (#130 kod; #139 gerçek modelle deneme) · pilot bakımı: yükleme
 sayfasında Cloudflare ve IP adresi bilgisi (#143, #148) · kural seti 3.0 (#31), 3.1 (#55), 3.2 (#62), 3.3 (#105),
 3.4 (#129; K-011), 3.5 (#153; K-012 final 9 Aralık) · work log 78–83 (#65), 86–88, 115–125 (#111), 145–146 (#122),
-156–163 (#144)
+156–163 (#144), 223–226 (#193)
 `(part)` olarak main'de: ERD-7 (#68; kılavuz ve 360 piksel ekran görüntüleri #110; Windows kurulumu #124); README'yi
 yeni bir kişinin tek başına denemesi yapılmadı
 PR'da: kural seti 3.6 (bu PR; K-013 teslim 10 Aralık 23:55 ve kod dondurma 10 Aralık 12:00, K-014 teslim
 dosyasında ekip bilgileri)
 Sürüyor: —
 Beklediklerim: bu PR'ın onayı (Arda)
-Sıradaki adım: son work log kayıtları (aşağıda "hayır" olanlar), 10 Aralık 18:00'den önce
+Sıradaki adım: — (bütün kayıtlar girildi)
 Açık sorular: Uygulama `.env` dosyasını kendisi okumuyor (python-dotenv yok); README değişkenlerin PowerShell'de
 nasıl tanımlanacağını yazıyor (#139), `06_KURULUM.md` bölüm 5 hâlâ yalnızca `.env`'yi tarif ediyor
 
@@ -59,12 +59,11 @@ nasıl tanımlanacağını yazıyor (#139), `06_KURULUM.md` bölüm 5 hâlâ yal
 | 2026-12-04 | P07 | S5 | 1.5 | On 4 Dec built search answers that cite the found notes with the K-005 model, off by default, with 18 tests | https://github.com/aozcan4482/noteproof/pull/130 | evet (#161) |
 | 2026-12-04 | P09 | - | 0.25 | On 4 Dec reviewed work-log PR 128: recomputed the hash chain and checked that entries 147-148 were only appended | https://github.com/aozcan4482/noteproof/pull/128 | evet (#162) |
 | 2026-12-05 | P09 | S5 | 0.5 | On 5 Dec tested search answers with the real model on six searches: all 16 sentences cited the right note | https://github.com/aozcan4482/noteproof/pull/139 | evet (#163) |
-| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added Cloudflare to the foreign-transfer notice on the upload page after the KVKK note | https://github.com/aozcan4482/noteproof/pull/143 | hayır |
-| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text | https://github.com/aozcan4482/noteproof/pull/148 | hayır |
-| 2026-12-05 | P13 | - | 0.5 | On 5 Dec moved the final delivery to 9 Dec in rule set 3.5: compressed phase 4 calendar and decision K-012 | https://github.com/aozcan4482/noteproof/pull/153 | hayır |
-| 2026-12-09 | P13 | - | 0.5 | On 9 Dec set the 10 Dec 23:55 delivery and 12:00 code freeze in rule set 3.6 and recorded K-014 on team data in the submission | <bu PR'ın linki> | hayır |
-| 2026-12-09 | P09 | - | 0.25 | On 9 Dec reviewed work-log PR 190: recomputed the hash chain and checked that entries 221-222 were only appended | https://github.com/aozcan4482/noteproof/pull/190 | hayır |
+| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added Cloudflare to the foreign-transfer notice on the upload page after the KVKK note | https://github.com/aozcan4482/noteproof/pull/143 | evet (#223) |
+| 2026-12-05 | P13 | S1 | 0.25 | On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text | https://github.com/aozcan4482/noteproof/pull/148 | evet (#224) |
+| 2026-12-05 | P13 | - | 0.5 | On 5 Dec moved the final delivery to 9 Dec in rule set 3.5: compressed phase 4 calendar and decision K-012 | https://github.com/aozcan4482/noteproof/pull/153 | evet (#225) |
+| 2026-12-09 | P13 | - | 0.5 | On 9 Dec set the 10 Dec 23:55 delivery and 12:00 code freeze in rule set 3.6 and recorded K-014 on team data in the submission | https://github.com/aozcan4482/noteproof/pull/191 | evet (#226) |
 
 Düzeltme kayıtları: #24 (#11 için) ve #26 (#12 için) girildi.
 
-Chain head (#220, main): `091dc6b88e56d2fd7fb0628d245ae2044e1de6883abec3f21cb57bcc80f55ece`
+Chain head (#226, main): `5f4c8c0e664a990ba4f846e7d494402b4fd5b40f5dd8da76f4c05767bd512b86`
