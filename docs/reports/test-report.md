@@ -1,24 +1,25 @@
 # Test raporu (EMN-6)
 
-Görev: EMN-6 · Sahip: emine (Quality Lead, P09 Verification) · Kural seti sürüm 3.3
-Sürüm: 4 Aralık teslimi (3 Aralık akşamı `main`) · Güncelleme: 10 Aralık (pilot ve 60 not sonrası)
+Görev: EMN-6 · Sahip: emine (Quality Lead, P09 Verification) · Kural seti sürüm 3.5
+Sürüm: son hâl, 8 Aralık akşamı `main` (ilk sürüm 4 Aralık, 3 Aralık `main`'i)
 
 Bu rapor, proposal'daki yedi story'nin kabul ölçütlerinin hangi otomatik testlerle denetlendiğini, CI'daki
 son sonucu ve Definition of Done'ın durumunu kaydeder. Başlangıç noktası `docs/reports/test-plan.md`'dir
-(EMN-R2, 25–26 Kasım); oradaki "Missing" ve "Partial" satırlarının hepsi bu sürümde kapandı.
+(EMN-R2, 25–26 Kasım); oradaki "Missing" ve "Partial" satırlarının hepsi 4 Aralık sürümünde kapandı.
 
 ## 1. Son sonuç
 
 | | |
 | --- | --- |
-| `main` | `71db749` (#118 merge'ü, 3 Aralık 2026) |
-| CI: genel testler | [ci #396, `test` işi](https://github.com/aozcan4482/noteproof/actions/runs/47123819325/job/144314626286): **başarılı**. Python: **507 passed, 0 skipped, 1 xfailed**. Tarayıcı testleri (`node --test tests/web`, 45 test): başarılı. Regtest testi CI'da gerçek `bitcoind` ile koşuyor ve atlanmadığı ayrıca denetleniyor |
-| CI: kopya uyarısı | [copywarn #37](https://github.com/aozcan4482/noteproof/actions/runs/47123800591): **başarılı**; 20/20 planted copy yakalandı (O5) |
-| Yerel (Windows, Python 3.13) | 500 passed, 7 skipped, 1 xfailed. Atlananlar yalnızca makinede kurulu olmayan araçlar: `bitcoind` (1), Tesseract (6). CI'da ikisi de kurulu |
-| Beklenen hata (xfail) | `tests/search/test_search.py::test_api_search_wrong_method_is_405`: yeni FastAPI sürümünde bilinen yol + yanlış metot 404 dönüyor. Kullanıcıyı etkilemiyor; sahibi Arda |
+| `main` | `944d06a` (#175 merge'ü, 8 Aralık 2026 18:35) |
+| CI: genel testler | [ci #597, `test` işi](https://github.com/aozcan4482/noteproof/actions/runs/48095378116/job/147579925759): **başarılı**. Python: **641 passed, 0 skipped, 1 xpassed**. Tarayıcı testleri (`node --test tests/web`, 48 test): başarılı. Regtest testi CI'da gerçek `bitcoind` ile koşuyor ve atlanmadığı ayrıca denetleniyor |
+| CI: kopya uyarısı | [copywarn #47](https://github.com/aozcan4482/noteproof/actions/runs/48042139450) (`0bdf802`, 54 not): **başarılı**; 20/20 planted copy yakalandı (O5). 60 notla yeniden ölçüm #178'de: 20/20, 0/60 yanlış alarm |
+| Yerel (Windows, Python 3.13) | 633 passed, 8 skipped, 1 xpassed. Atlananlar yalnızca makinede kurulu olmayan araçlar: `bitcoind` (2), Tesseract (6). CI'da ikisi de kurulu |
+| Beklenen hata (xfail) artık geçiyor | `tests/search/test_search.py::test_api_search_wrong_method_is_405` `xfail` (strict değil) işaretli, ama #159'dan beri geçiyor (XPASS). İşaret kaldırılabilir; sahibi Arda |
 
-Klasöre göre test sayısı (Python): `register` 101 · `copywarn` 108 · `tagger` 66 · `anchor` 63 · `core` 62 ·
-`ontology` 52 · `search` 26 · `shapes` 18 · `e2e` 10 · `web` 2 (Python) + 45 (JavaScript).
+Klasöre göre test sayısı (Python, 642): `copywarn` 189 (manifest denetimi her not için ayrı) · `register` 113 · `anchor` 81 ·
+`tagger` 69 · `core` 62 · `ontology` 52 · `search` 46 · `shapes` 18 · `e2e` 10 · `web` 2 (Python) + 48 (JavaScript).
+4 Aralık sürümünde: 508 Python, 45 JavaScript.
 
 ## 2. Story başına testler
 
@@ -50,7 +51,7 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | 1. Bütün testler CI'da geçer | Her push'ta GitHub Actions, timestamp testleri için regtest node'u | `ci.yml` her push ve PR'da Python + tarayıcı testlerini çalıştırıyor; regtest testi gerçek `bitcoind` ile, atlanırsa CI kırmızı | **Tamam** |
 | 2. Notlar shape'lere uyar | Kayıt servisinin testlerinde pySHACL | `register/test_register.py::test_registered_note_conforms_to_the_shapes`; her kayıtta SHACL denetimi, ihlalde 422 ve kayıt yok | **Tamam** |
 | 3. Zincire yalnızca 32 byte'lık kök gider | Test çalışmasındaki bütün OP_RETURN çıktılarını çözen test | `anchor/test_daily.py::test_only_32_byte_roots_reach_the_chain`, `anchor/test_opreturn.py`; signet'te gerçek işlem (#67): tek OP_RETURN, 32 byte | **Tamam** |
-| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Kopya uyarısı: 20/20 (hedef ≥ %90), 0 yanlış alarm (`docs/reports/copywarn.md`). Tagger: 27 notta O3 %79,3 (hedef %80; `docs/analysis/aleyna-prompt-v1.md`). Set 45/60 (#119) | **Kısmen**: set 60 nota çıkmadı; O3 bir konu farkla altında |
+| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Set 60/60 (#177). Kopya uyarısı 60 notla: 20/20 (hedef ≥ %90), 0/60 yanlış alarm, eşik 0,60 (#178, `docs/reports/copywarn.md`). Tagger: iki adımlı istem (#126) 54 notta O3 53/61 = %86,9 (hedef %80; #173, `docs/analysis/aleyna-prompt-v2.md` bölüm 8) | **Sayılar hedefi tutuyor**; #177, #178 ve #173 `main`'e girince Tamam. Son 6 not (COM5031) O3 ölçümünde yok |
 
 ## 5. Ek ölçümler
 
@@ -61,19 +62,21 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | Telefonda hız (Chrome telefon taklidi: 360 px, Slow 4G, 4x yavaş işlemci; 27 not) | Arama ortanca 0,67 s, en kötü 0,69 s. Kanıt kontrolü ilk denemede 0,56 s, signet zincir kontrolü dahil 1,54 s (sınır 3 s) | `docs/analysis/erdener-hiz-olcumu.md` (ERD-6, #117) |
 | Erişilebilirlik (axe-core, WCAG 2.1 A ve AA; 7 ekran, 360 px) | Tek ihlal (kanıt sayfasında başlık sırası) düzeltildi, kalan 0. Klavyeyle odak sırası doğru. Ekran okuyucuyla denenmedi | `docs/analysis/erdener-erisilebilirlik.md` (ERD-6, #123) |
 
-## 6. Açık işler (10 Aralık güncellemesine kadar)
+## 6. Açık işler
 
 | İş | Sahip | Neden |
 | --- | --- | --- |
-| Değerlendirme setini 60 nota çıkarmak (şu an 45, #119) | emine (EMN-2), ekipten notlar | DoD 4 |
-| Set tamamlanınca planted copy'leri yeniden üretip O5'i yeniden ölçmek | emine (EMN-3) | DoD 4 |
-| O3'ü 60 notta ölçmek. İki adımlı istem (#126, incelemede) 27 notta %89 ve %93 verdi | aleyna (ALY-6) | DoD 4, O3 %79,3 (`main`) |
+| #177 (60. not), #178 (O5 60 notla) ve #173 (O3 54 notla) merge'ü | burak (merge), aleyna (inceleme) | DoD 4 |
+| O3'ü son 6 notla birlikte 60 notta ölçmek (isteğe bağlı) | aleyna | O3 şu an 54 notta |
 | Pilotta önizleme süresini Groq ile ölçmek | aysu, aleyna | `performance.md` bölüm 4 |
-| S7'nin elle kabulü (sunucu kapalıyken proof sayfası) | aysu (AYS-1), pilot | Story kabul senaryosu |
-| xfail testi (`405` yerine `404`) | arda | Bilinen FastAPI davranışı |
+| S7'nin elle kabulü (sunucu kapalıyken proof sayfası) | aysu (AYS-1) | Sonuç `docs/pilot/validation.md`'de (#137) |
+| `xfail` işaretini kaldırmak (test artık geçiyor) | arda | Bölüm 1 |
 
-## 7. Bu rapor nasıl güncellenir
+4 Aralık sürümündeki açık işlerden kapananlar: set 60 not (#151, #177), O5'in 60 notla yeniden ölçümü (#178), O3'ün iki
+adımlı istemle hedefi geçmesi (#126, #173).
 
-10 Aralık'ta: `main`'deki son CI çalışmasının linki ve sayıları, 60 notluk O3 ve O5 sonuçları, pilottaki elle
-kabul sonuçları (AYS-1) bölüm 1, 4 ve 6'ya yazılır. Bir satır yalnızca testi `main`'de ve CI'da yeşilken
-"Covered" ya da "Tamam" olur (`05` bölüm 1.1).
+## 7. Bu sürüm hakkında
+
+Bu, 9 Aralık teslimi öncesi son hâldir (kural seti 3.5, 8 Aralık: "test raporunun son hâli"). Bir satır yalnızca testi
+`main`'de ve CI'da yeşilken "Covered" ya da "Tamam" olur (`05` bölüm 1.1); bu yüzden DoD 4, ilgili PR'lar merge
+edilene kadar "Tamam" yazılmadı. O1–O6'nın ulaşılan değerleri değerlendirme raporundadır (`docs/reports/evaluation.md`, EMN-7).
