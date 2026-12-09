@@ -46,7 +46,7 @@ Değerlendirme 9 Aralık 2026'da yapıldı (bölüm 0). İşaretler: ✓ güçl�
 
 ## 4. Gerekçe: neden NoteProof
 
-NoteProof dört ölçütün dördünde de en güçlü fikirdi:
+NoteProof dört ölçütün dördünde de en güçlü fikirdi (K4'te signet quests'le eşit):
 
 1. **Kullanıcı ekibin yanında.** Not yazan ve not arayan öğrenciler ekibin kendi bölümünde; anket, deneme
    (29 Kasım, `docs/pilot/dry-run.md`) ve pilot (6–8 Aralık) aynı gruba yapılabildi.
@@ -57,9 +57,10 @@ NoteProof dört ölçütün dördünde de en güçlü fikirdi:
 4. **Veri ekibin elinde.** Değerlendirme seti için ekip kendi ders notlarını verebildi; kişisel veri riski
    takma adlarla yönetilebilir oldu.
 
-Diğer üç fikir en az iki ölçütte zayıf kaldı: repair passport'ta kullanıcıya ve veriye ulaşım, signet
-quests'te ölçülebilir bir kullanıcı sorunu ve bilgi grafiğinin rolü, designer artwork proof'ta kullanıcıya
-ulaşım ve görsel verinin etiketlenmesi.
+Diğer üç fikir en az üç ölçütte NoteProof'un gerisinde kaldı: repair passport dördünde (en zayıf yanları
+kullanıcıya ve veriye ulaşım), signet quests K1–K3'te (en zayıf yanı ölçülebilir bir kullanıcı sorununun
+olmaması; K4'te NoteProof'la eşit), designer artwork proof dördünde (hiçbirinde zayıf değil, ama hiçbirinde
+güçlü de değil: kullanıcıya ulaşım ve görsel verinin etiketlenmesi ek iş getirir).
 
 ## 5. Onay
 
