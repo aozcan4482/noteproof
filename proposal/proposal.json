@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T13:04:47.470Z",
+ "saved": "2026-12-09T14:34:16.552Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3775,6 +3775,34 @@
     "ref": "1",
     "prev": "08db12f02a94dfefa796b8b32b09cb626e1f299acd236abb96132c84bd704ade",
     "hash": "b746ac126962eb910240c4555877b3ceff800fa98ef416b3372817688ccd7607"
+   },
+   {
+    "seq": 219,
+    "ts": "2026-12-09T14:33:35.595Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1.5,
+    "description": "On 8 Dec evening added how the pilot data was produced to the pilot results and validation after the quality review, and recorded the final O1, O2, O3, O5 and O6 values",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/138",
+    "kind": "work",
+    "ref": "",
+    "prev": "b746ac126962eb910240c4555877b3ceff800fa98ef416b3372817688ccd7607",
+    "hash": "6235695855a5862bb5ccc4ea677446b64db733d623dc827d0fb3a9da90cb57a2"
+   },
+   {
+    "seq": 220,
+    "ts": "2026-12-09T14:34:14.317Z",
+    "member": "Aysu Akdüzen",
+    "process": "P11",
+    "story": "",
+    "hours": 1,
+    "description": "Added the S4-A result to the validation and the S4 result table, confirmed the survey export on the survey design pull request and closed the handover note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/188",
+    "kind": "work",
+    "ref": "",
+    "prev": "6235695855a5862bb5ccc4ea677446b64db733d623dc827d0fb3a9da90cb57a2",
+    "hash": "091dc6b88e56d2fd7fb0628d245ae2044e1de6883abec3f21cb57bcc80f55ece"
    }
   ],
   "repoCheck": {
