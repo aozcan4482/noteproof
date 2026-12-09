@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T19:46:49.421Z",
+ "saved": "2026-12-09T19:57:35.841Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3887,6 +3887,48 @@
     "ref": "",
     "prev": "4a462da1baf7e4ed4159a112173f4fd391160b5614c327824ea87722966c269a",
     "hash": "5f4c8c0e664a990ba4f846e7d494402b4fd5b40f5dd8da76f4c05767bd512b86"
+   },
+   {
+    "seq": 227,
+    "ts": "2026-12-09T19:55:29.623Z",
+    "member": "Eylem Sarıbal",
+    "process": "P07",
+    "story": "S6",
+    "hours": 1,
+    "description": "On 27 Nov wrote nine evaluation notes for SEN0401 as yazar-01 (sen0401-001 to 009) and gave them to Emine for the evaluation set",
+    "evidence": "https://github.com/aozcan4482/noteproof/blob/main/evalset/manifest.csv",
+    "kind": "work",
+    "ref": "",
+    "prev": "5f4c8c0e664a990ba4f846e7d494402b4fd5b40f5dd8da76f4c05767bd512b86",
+    "hash": "989eae2eba0b8faf04c8893ce50989cf8897a7cca4923f8dfa9b1ccbfa4fbc2d"
+   },
+   {
+    "seq": 228,
+    "ts": "2026-12-09T19:56:10.412Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 2,
+    "description": "On 27 Nov did the first work-log steward check of Arda, Aysu, Aleyna and Emine: read the work-log rules, checked their entries, drafts and the hash chain, and reported to the group",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/61",
+    "kind": "work",
+    "ref": "",
+    "prev": "989eae2eba0b8faf04c8893ce50989cf8897a7cca4923f8dfa9b1ccbfa4fbc2d",
+    "hash": "92042cd379776630985125bcdbc4ccbf9828b9464fe423721a2eec7ba3aec9d3"
+   },
+   {
+    "seq": 229,
+    "ts": "2026-12-09T19:56:40.074Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 2,
+    "description": "Reviewed and approved team pull requests between 1 and 9 Dec, including log pull request 97, Emine's draft update 141 (checked against the Workbench entries) and pull request 190",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/141",
+    "kind": "work",
+    "ref": "",
+    "prev": "92042cd379776630985125bcdbc4ccbf9828b9464fe423721a2eec7ba3aec9d3",
+    "hash": "2c43832f715ce6938a1a6e009e9dcec44c8ae5027773f84033d4f67e33f9b096"
    }
   ],
   "repoCheck": {
