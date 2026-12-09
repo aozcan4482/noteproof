@@ -1,6 +1,6 @@
 # 04 — Git akışı: branch, commit, push, PR, work log
 
-Kural seti sürüm 3.5 · 2026-12-05
+Kural seti sürüm 3.6 · 2026-12-09
 
 Bu dosyanın tek amacı: **değişikliklerin repoya nasıl gireceğini** tanımlamak. Üyeler GitHub Desktop
 kullanır; aşağıdaki adımları üyeye GitHub Desktop'taki karşılığıyla, tek tek anlat.
@@ -310,7 +310,7 @@ kontrol eder.
 ## 10. Sürümler
 
 Etiketleri yalnızca Burak atar: `v0.3.0` (27 Kasım, entegrasyon), `v0.9.0` (4 Aralık, pilot adayı),
-`v1.0.0` (9 Aralık, final; K-012). Etiketlenmiş sürüm final notunun bir koşuludur.
+`v1.0.0` (10 Aralık, kod dondurmadan sonra; K-013). Etiketlenmiş sürüm final notunun bir koşuludur.
 
 ## 11. Yasaklar
 
@@ -319,4 +319,5 @@ Etiketleri yalnızca Burak atar: `v0.3.0` (27 Kasım, entegrasyon), `v0.9.0` (4 
 - Başka bir üyenin modülünü kendi branch'inde "geçici olarak" yazmak.
 - Kırmızı testle PR açmak (Draft hariç) ya da kırmızı CI'ı merge etmek.
 - `proposal/proposal.json`'ı elle ya da bir araçla düzenlemek.
-- Sır, kişisel veri, çalışma verisi commit etmek.
+- Sır, kişisel veri, çalışma verisi commit etmek. Ekip üyelerinin ders için istenen bilgileri (ad, öğrenci numarası,
+  okul e-postası) proposal'da ve `submission/`'da bulunabilir (K-014).

@@ -1,6 +1,6 @@
 # Üye dosyası — Erdener Çimen (`erdener`)
 
-Kural seti sürüm 3.5 · 2026-12-05
+Kural seti sürüm 3.6 · 2026-12-09
 
 Bu dosyanın tek amacı: **Erdener'in** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Erdener ile çalışan araç bu dosyayı uygular.

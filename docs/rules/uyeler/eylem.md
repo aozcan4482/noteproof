@@ -1,6 +1,6 @@
 # Üye dosyası — Eylem Sarıbal (`eylem`)
 
-Kural seti sürüm 3.5 · 2026-12-05
+Kural seti sürüm 3.6 · 2026-12-09
 
 Bu dosyanın tek amacı: **Eylem'in** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Eylem ile çalışan araç bu dosyayı uygular.
