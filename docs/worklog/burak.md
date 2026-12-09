@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-08)
+## Durum (2026-12-09)
 
 Kural seti: 3.5
 Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-8 (`anchor.report`, #113) · `v0.3.0` ve `v0.9.0` (BRK-9 part)
-PR'da: BRK-7 (bu PR; kabul 8 Ara gecesi tamamlandı)
+PR'da: BRK-7 (bu PR; kabul 8 Ara gecesi tamamlandı) · work log 205–212 (#186)
 Sürüyor: Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
-Beklediklerim: Arda — #157'de `revisionOf`'un çıkarılması ve kuyrukta bekleyen notun kaldırılmasının reddedilmesi (8 Ara yorumu) · Erdener — `revisionOf` için `02`/`07` PR'ı (Arda çıkarmazsa)
-Sıradaki adım: 8 Ara gecesi damgadan sonra O1 ve O6 (`python -m anchor.report --since 2026-12-05`) Emine'ye ve #137'ye · pilot sayıları Aysu'ya · `v1.0.0` sürüm notu · 9 Ara 18:00 `v1.0.0` (K-012)
+Beklediklerim: Arda — #183 ve #186'nın merge'ü, teslim dosyasının ("Delivery and evidence") doldurulması, S4-A · Erdener — kod dondurmanın 10 Ara 12:00'ye alınması için kural PR'ı (K-013)
+Sıradaki adım: raporlar ve proposal main'e girdikten sonra `v1.0.0` etiketi ve sürüm notu · teslimden sonra pilot izleyicisinin ve tünelin kapatılması
 Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
@@ -112,22 +112,29 @@ ya da "On 5 Dec " var. 179, iki işin birleşimidir (4 Aralık'taki merge'ler ve
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-06 | P10 | - | 1.5 | Merged nine approved pull requests, including rule set 3.5, the regtest flow and the 405 fix, and reviewed the note revision pull request | https://github.com/aozcan4482/noteproof/pull/156 | hayır |
-| 2026-12-06 | P12 | S2 | 1.5 | Kept the pilot server running and checked the first pilot night: 26 notes anchored in one signet transaction | - | hayır |
+| 2026-12-06 | P10 | - | 1.5 | Merged nine approved pull requests, including rule set 3.5, the regtest flow and the 405 fix, and reviewed the note revision pull request | https://github.com/aozcan4482/noteproof/pull/156 | evet (205) |
+| 2026-12-06 | P12 | S2 | 1.5 | Kept the pilot server running and checked the first pilot night: 26 notes anchored in one signet transaction | - | evet (206) |
 
 ### 7 Aralık
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-07 | P12 | S2 | 1.5 | Kept the pilot server up through four tunnel address changes and checked the second pilot night: 5 acceptance notes anchored | - | hayır |
-| 2026-12-07 | P09 | S6 | 2 | Checked the S4, S5 and S6 acceptance notes on the pilot server and posted their hashes, proof status and the O1 and O6 values to the acceptance pull request | https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457 | hayır |
+| 2026-12-07 | P12 | S2 | 1.5 | Kept the pilot server up through four tunnel address changes and checked the second pilot night: 5 acceptance notes anchored | - | evet (207) |
+| 2026-12-07 | P09 | S6 | 2 | Checked the S4, S5 and S6 acceptance notes on the pilot server and posted their hashes, proof status and the O1 and O6 values to the acceptance pull request | https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457 | evet (208) |
 
 ### 8 Aralık
 
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-08 | P10 | - | 1 | Merged three approved pull requests and re-reviewed the note revision pull request against main: tests pass, two issues still open | https://github.com/aozcan4482/noteproof/pull/157#issuecomment-7514619740 | hayır |
-| 2026-12-08 | P12 | S2 | 1 | Recorded the launchd nights of 4 to 8 Dec and the real wake-from-sleep run, and closed the three-night acceptance of the daily job | BRK-7 PR (açılınca) | hayır |
+| 2026-12-08 | P10 | - | 1.5 | Merged six approved pull requests in order, approved two work-log pull requests and re-reviewed the note revision pull request against main | https://github.com/aozcan4482/noteproof/pull/157#issuecomment-7514619740 | evet (209) |
+| 2026-12-08 | P12 | S2 | 1 | Recorded the launchd nights of 4 to 8 Dec and the real wake-from-sleep run, and closed the three-night acceptance of the daily job | https://github.com/aozcan4482/noteproof/pull/183 | evet (210) |
+| 2026-12-08 | P09 | S2 | 1 | Ran anchor.report and register.report after the last night and posted the final O1, O2 and O6 values to the acceptance pull request | https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530380254 | evet (211) |
+
+### 9 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-09 | P10 | - | 2 | Reviewed and merged the removal pull request, the tagger cache, the survey design and three final reports after testing each against main | https://github.com/aozcan4482/noteproof/pull/157 | evet (212) |
 
 ## `anchor/` dosya rehberi
 
