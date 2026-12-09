@@ -1,8 +1,8 @@
 # Değerlendirme raporu (EMN-7)
 
 Görev: EMN-7 · Sahip: emine (Quality Lead) · İkinci: arda · Kural seti sürüm 3.5
-Durum: **taslak, 8 Aralık 2026 akşamı.** O1'in son hâli, O2 ve O6'nın etiket kısmı 9 Aralık sabahı gelince
-doldurulur; boş hücreler (—) henüz gelmemiş değerlerdir. Teslim: 9 Aralık 12:00 (K-012).
+Durum: **son hâli, 9 Aralık 2026.** O1, O2 ve O6'nın son değerleri #137'deki 8–9 Aralık ölçümlerinden
+alındı (Arda'nın #180 incelemesi).
 
 Bu rapor, proposal'daki altı objective'in (O1–O6) her biri için ulaşılan değeri, nasıl ölçüldüğünü ve ölçüm
 komutunu ya da kaynağını tek yerde toplar. Sayılar ilgili üyelerden gelir (`05` bölüm 4: Burak O1 ve O6,
@@ -12,12 +12,12 @@ Arda O2 ve O6'nın etiket kısmı, Aleyna O3, Aysu O4, Emine O5). Notların metn
 
 | | Objective | Hedef | Ulaşılan | Tuttu mu | Kaynak |
 | --- | --- | --- | --- | --- | --- |
-| O1 | 24 saat içinde geçerli kanıtı olan not | %100 | **%100 (31/31)**, 7 Aralık; son hâli — | Evet (şimdilik) | `python -m anchor.report` (Burak), #137 |
-| O2 | Geçerli ders ve konularla etiketli not | %100 | Testlerde %100; pilot notları — | — | `python -m register.report` (Arda) |
+| O1 | 24 saat içinde geçerli kanıtı olan not | %100 | **%96,9 (31/32)**; yalnızca pilot notları 24/24 | **Hayır** (1 kabul notu 24,15 saatte) | `python -m anchor.report` (Burak), #137 |
+| O2 | Geçerli ders ve konularla etiketli not | %100 | **%100**: bütün notlar 32/32, pilot notları 24/24 | Evet | `python -m register.report` (Burak), #137 |
 | O3 | Düzeltmeden onaylanan AI konu önerisi | ≥ %80 | **54 notta 53/61 = %86,9** | Evet | `python -m evalset.run_tagger` (Aleyna), #173 |
 | O4 | Bir konudaki notu bulma süresi (medyan) | 15 dk → ≤ 2 dk | **47,5 sn** (24 arama, 24/24 bulundu) | Evet, sınırlarıyla (bölüm 3) | `docs/pilot/results.md` (Aysu), #138 |
 | O5 | Kopya uyarısının yakaladığı planted copy | ≥ %90 | **20/20 = %100**, 0/60 yanlış alarm | Evet | `python -m evalset.run_copywarn` (Emine), #178 |
-| O6 | Zincire ya da kayda sızan veri | 0 | Zincir: **0** (2 işlem); etiket: testlerde 0, pilot — | Evet (zincir) | `anchor.report` (Burak) + `register.report` (Arda) |
+| O6 | Zincire ya da kayda sızan veri | 0 | **0**: zincir 0 (3 işlem) + onaysız etiket 0 | Evet | `anchor.report` + `register.report` (Burak), #137 |
 
 ## 2. Objective başına
 
@@ -28,10 +28,15 @@ Arda O2 ve O6'nın etiket kısmı, Aleyna O3, Aysu O4, Emine O5). Notların metn
 | Ölçü | Pilot notlarından, yüklendikten sonraki 24 saat içinde Merkle yolu onaylı bir signet işlemine karşı doğrulananların oranı |
 | Komut | `python -m anchor.report` (#113): her notun Merkle yolunu kendi işlemine karşı yeniden hesaplar, kayıt ve blok zamanını karşılaştırır |
 | Değer (7 Aralık 23:08) | **31/31 = %100**: 6 ve 7 Aralık damgaları; 24 pilot notu ve 7 kabul notu. 6 Aralık'ın 26 notu tek işlemde (blok 334056) |
-| Son değer (9 Aralık sabahı) | — (`kabul_s6b` 8 Aralık damgasını bekliyordu) |
+| Son değer (8 Aralık 23:31) | **31/32 = %96,9, hedef tutmadı.** Yalnızca pilot notları: 24/24 = %100. 32 notun kanıtı `verify_offline` ile internetsiz de doğrulandı (32 geçerli). [Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530380254) |
+| Geciken not | `kabul_s6b`: 7 Aralık 23:06'da, o geceki 23:00 işinden 6 dakika sonra kaydedildi; bir sonraki iş 8 Aralık 23:00'te çalıştı, blok 23:15'te geldi: **24,15 saat**. Diğer 31 notun en uzun gecikmesi 5,03 saat |
 
 O1 sistemin davranışını ölçer: yüklenen her notun günlük damgaya girip girmediğini ve kanıtının doğrulanıp
 doğrulanmadığını. Bu yüzden notu kimin yüklediğinden bağımsızdır (bölüm 3).
+
+Neden tutmadı: damga işi günde bir kez, 23:00'te çalışıyor. 23:00'ten hemen sonra kaydedilen not bir sonraki
+geceyi bekliyor ve blok süresi eklenince 24 saati birkaç dakika aşabiliyor. Bu `v1.0.0` sürüm notuna bilinen
+eksik olarak yazılıyor (Burak).
 
 ### O2: Geçerli etiket (G2)
 
@@ -40,9 +45,11 @@ doğrulanmadığını. Bu yüzden notu kimin yüklediğinden bağımsızdır (b�
 | Ölçü | Onaylı etiketleri shape'lerden geçen pilot notlarının oranı |
 | Komut | `python -m register.report --since 2026-12-05` (#158): her pilot notu `validate_note` ile yeniden denetlenir |
 | Değer | Testlerde %100: kayıt servisi her onayda SHACL denetimi yapıyor, ihlalde 422 dönüyor ve not kaydedilmiyor (`tests/register/test_register.py::test_registered_note_conforms_to_the_shapes`, `test_s4_*`) |
-| Pilot değeri | — (Arda, pilot sunucusunda) |
+| Pilot değeri (8 Aralık 23:50) | **%100**: 5 Aralık'tan beri bütün notlar 32/32, yalnızca pilot notları 24/24; uymayan not yok. [Burak, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7530482144) |
 
-O1 gibi O2 de sistemin davranışını ölçer.
+O1 gibi O2 de sistemin davranışını ölçer. Sınır: pilot notlarını ekip yüklediği için etiketleri de yükleyen
+ekip üyesi onayladı; kayıt servisi shape'lerden geçmeyen notu kaydetmediğinden reddedilen denemeler bu sayıya
+girmez (Eylem, #137).
 
 ### O3: Düzeltmeden onaylanan konu önerisi (G2)
 
@@ -98,8 +105,9 @@ cümle silme ve ekleme). Kendi cümleleriyle yeniden yazılmış bir notu bu yö
 | | |
 | --- | --- |
 | Ölçü | 32 byte'lık kök dışında veri taşıyan OP_RETURN çıktısı sayısı + yazarın onaylamadığı kayıtlı etiket sayısı |
-| Zincir | `anchor.report` (Burak): pilot boyunca atılan 2 signet işleminde (6 ve 7 Aralık) **0**; her işlemde tek OP_RETURN, 32 byte |
-| Etiket | Testlerde 0: onaysız not kaydedilmiyor (`tests/e2e/test_e2e.py::test_s1_note_without_confirmation_is_not_registered_or_anchored`); pilot notlarında `register.report` — (Arda) |
+| Zincir | `anchor.report` (Burak, 8 Aralık): 6, 7 ve 8 Aralık'taki 3 signet işleminde **0**; her işlemde tek OP_RETURN, 32 byte |
+| Etiket | Testlerde 0: onaysız not kaydedilmiyor (`tests/e2e/test_e2e.py::test_s1_note_without_confirmation_is_not_registered_or_anchored`); pilot notlarında `register.report` (Burak, 8 Aralık 23:50) **0** |
+| Toplam | **0**, hedef tuttu |
 | Testte | `tests/anchor/test_daily.py::test_only_32_byte_roots_reach_the_chain` |
 
 ## 3. Pilot verisinin kaynağı
@@ -127,15 +135,14 @@ Bu raporda bunun sonuçları:
 ## 4. Workbench için (`objectiveResults`, İngilizce)
 
 Arda'nın final teslim taslağına (`docs/analysis/arda-final-delivery.md`, bölüm 2) olduğu gibi yapıştırılabilir.
-Boş kalanlar 9 Aralık sabahı doldurulur.
 
 ```
-O1  31 of 31 notes (100%) verified against a confirmed signet transaction within 24 hours (anchor.report, 7 Dec; final run on 9 Dec: —)
-O2  — of — pilot notes conform to the shapes (—%), re-validated with register.report; 100% in the automated tests
+O1  31 of 32 notes (96.9%) verified against a confirmed signet transaction within 24 hours, target not met; all 24 pilot notes (100%) met it, one acceptance note took 24.15 hours because the daily job runs once at 23:00 (anchor.report, 8 Dec)
+O2  32 of 32 notes (100%) conform to the shapes, 24 of 24 pilot notes, re-validated with register.report (8 Dec); 100% in the automated tests
 O3  53 of 61 suggested topics (86.9%) match the known topics on 54 evaluation notes, real model, two-step prompt (run_tagger, 7 Dec)
 O4  median 47.5 s (0.8 min) over 24 searches, 24 of 24 found; 12 volunteers searched on their own phones, timed by stopwatch on a video call (docs/pilot/results.md, 6 Dec)
 O5  20 of 20 planted copies (100%) flagged, 0 false alarms on 60 original notes, threshold 0.60 (run_copywarn, 8 Dec)
-O6  0 OP_RETURN outputs with data beyond the 32-byte root in 2 signet transactions (anchor.report) + — unconfirmed stored tags (register.report)
+O6  0: 0 OP_RETURN outputs with data beyond the 32-byte root in 3 signet transactions (anchor.report) + 0 unconfirmed stored tags (register.report)
 ```
 
 ## 5. Bu raporda olmayanlar
