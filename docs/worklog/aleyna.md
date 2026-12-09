@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Aleyna düzenler (K-009). En üstteki "Durum" bölümü he
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-04)
+## Durum (2026-12-08)
 
-Biten (main'de): ALY-R1 — #12 · ALY-R2 — #27 · ALY-1 — K-005 (#31) · ALY-2 — #45 · ALY-3 — #17 · ALY-4 — #46 · ALY-5 — #47 (CI adımı Burak, #50 ve #60) · ALY-6 (part) — istem v1, #99 · Steward kontrolü 27 Kas — #15
-PR'da: ALY-6 (part) — istem v2, iki adım (önce ders, sonra o dersin konuları), boş yanıtta bir kez yeniden sorma; 27 notta iki ölçüm %89,3 ve %92,6; branch `feature/S3-two-step-prompt` (#126) · Steward kontrolü 4 Ara — #131 (onaylandı)
-Beklediklerim: `assert llm.calls == 1` satırı — Arda (`tests/register/test_preview.py`), 04 bölüm 8 isteği; o zamana kadar v2 PR'ı CI'da kırmızı. Emine'nin satırı (`tests/e2e/test_e2e.py`) #133'te düzeltildi (onaylandı) · EMN-2 — main'de 27 not; 9 SEN0414 notum hazır, Emine'ye teslim ediliyor
-Sıradaki adım: Dersi bulunamayan SEN0414 notunu incelemek · 013 için Eylem'e bildirim · ALY-7 (önbellek, uzun notu kısaltma; süre ölçüldü: öneri başına 1–2 sn) · 60 notta ölçüm
-Açık sorular: Birden çok konuyu ayrıntılı anlatan notlarda manifest'e ikinci konu (Emine; 022'de başladı) · `suggest` boş metinde `ValueError` (`NP-TODO(arda)`) · Özetin "iki cümle" olması kodla denetlenmiyor (Emine'nin #10 notu)
-Cevaplanan: Eski kayıt #7 ve #8 → Correction'larda "was not done" (27 Kas) · `log/` branch'leri açık branch sınırına dahil değil (27 Kas) · O3 ölçüsü: üst konu doğru, konusuz not bir yanlış (Emine, #47 ve grup) · Değerlendirme setine SEN0414 notu da olur (Emine, 3 Ara)
+Biten (main'de): ALY-R1 — #12 · ALY-R2 — #27 · ALY-1 — K-005 (#31) · ALY-2 — #45 · ALY-3 — #17 · ALY-4 — #46 · ALY-5 — #47 (CI adımı Burak, #50 ve #60) · ALY-6 (part) — istem v1, #99; istem v2 (iki adım), #126 · Steward kontrolü 27 Kas — #15 · Steward kontrolü 4 Ara — #131 · P05 tasarım–kod karşılaştırması — #140 (F1 ve F2 için Arda #157'yi açtı)
+PR'da: ALY-6 (part) — 54 notta ölçüm: O3 53/61 = %86,9, ders 54/54 (`docs/analysis/aleyna-prompt-v2.md` bölüm 8)
+Beklediklerim: EMN-2 — main'de 54 not, hedef 60 (Arda'nın 6 notu)
+Sıradaki adım: Set 60 olunca O3'ü yeniden ölçmek ve değeri Emine'ye vermek (günde en çok bir tam ölçüm: token sınırı) · ALY-7 (önbellek, uzun notu kısaltma; kod ve testler hazır, 6.000 karakter sınırı 8 Aralık'ta dört uzun notla denendi; PR açılıyor) · 013 için Eylem'e bildirim · 9 Aralık 12:00: son work log kayıtları ve zincir kontrolü
+Açık sorular: Üst konu bilinen notlarda alt konu önerisi yanlış sayılıyor (com5031-001…003); manifest'e alt konu eklenir mi (Emine, #151 incelemesi) · `suggest` boş metinde `ValueError` (`NP-TODO(arda)`) · Özetin "iki cümle" olması kodla denetlenmiyor (Emine'nin #10 notu)
+Cevaplanan: Dersi bulunamayan SEN0414 notu (`sen0414-002`) 54 notluk ölçümde dersini ve konusunu buldu (7 Ara) · `assert llm.calls == 1` satırları `>= 1` oldu — Emine #133, Arda #135 (5 Ara) · Eski kayıt #7 ve #8 → Correction'larda "was not done" (27 Kas) · `log/` branch'leri açık branch sınırına dahil değil (27 Kas) · O3 ölçüsü: üst konu doğru, konusuz not bir yanlış (Emine, #47 ve grup) · Değerlendirme setine SEN0414 notu da olur (Emine, 3 Ara)
 
 ## Work log taslakları
 
@@ -27,5 +27,9 @@ Cevaplanan: Eski kayıt #7 ve #8 → Correction'larda "was not done" (27 Kas) ·
 | 2026-12-03 | P07 | S3 | 1 | Split the tag suggestion into a course step and a topic step, added one retry on empty answers and measured the 27 evaluation notes twice | https://github.com/aozcan4482/noteproof/pull/126 | evet (kayıt 147, #128) |
 | 2026-12-03 | P09 | S6 | 0.5 | Reviewed three pull requests on the copy warning by rerunning the planted copies, the method comparison and the 500-note timing locally | https://github.com/aozcan4482/noteproof/pull/115 | evet (kayıt 148, #128) |
 | 2026-12-04 | P09 | - | 1 | Checked the work log of three members for the Friday steward check: recomputed the hash chain and compared entries with the drafts | https://github.com/aozcan4482/noteproof/pull/131 | evet (kayıt 149, #132) |
+| 2026-12-05 | P05 | - | 1 | Compared the design models of the proposal with the code in main and reported ten differences to the architect | https://github.com/aozcan4482/noteproof/pull/140 | evet (kayıt 167, #149) |
+| 2026-12-07 | P09 | S6 | 0.5 | Reviewed the nine new evaluation notes: ran the tests, checked the topic ids against the vocabulary and the similarity to other authors | https://github.com/aozcan4482/noteproof/pull/151 | evet (kayıt 191, #171) |
+| 2026-12-07 | P09 | - | 1 | Reviewed the steward check of 5 Dec: recomputed the hash chain and compared the entry counts of four members with the table | https://github.com/aozcan4482/noteproof/pull/154 | evet (kayıt 192, #171) |
+| 2026-12-07 | P09 | S3 | 1 | Measured the tagger on 54 evaluation notes with the real model: 53 of 61 suggested topics correct, 86.9 percent against the 80 percent target | https://github.com/aozcan4482/noteproof/pull/151#pullrequestreview-6227443526 | evet (kayıt 193, #171) |
 
 ALY-R1 ve ALY-R2'nin Work + Correction çiftleri 28 Kasım'da 63–66 olarak girildi (#54).
