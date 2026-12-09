@@ -4,24 +4,24 @@ Bu dosyayı yalnızca Aysu düzenler (K-009). En üstteki "Durum" bölümü her 
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilen work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-08, akşam)
+## Durum (2026-12-09, akşam): görevler kapandı
 
 Biten (main'de): AYS-R1 ve AYS-R2 (#30) · AYS-1 (#32) · AYS-2 (#33, KVKK eki #51) · AYS-3 (#34, #78; rıza
 metnine kısa özet #96; Cloudflare ve IP adresi #145, #147) · AYS-4: Erdener'in #117, #123, #129 ve #130 PR'ları
-incelendi ve onaylandı · AYS-5 (#85: deneme oturumu, 29 Kasım akşamı 3 öğrenci) · Gönüllü kaydı (#103)
-Pilot: 12 gönüllü (12'si de 5 Aralık'ta Cloudflare için yeniden onay verdi) 6 Aralık'ta 24 not yükledi; O4
-ölçümü 6 Aralık akşamı 24 aramayla yapıldı (medyan 47,5 sn); G3 7 Aralık'ta 12/12. Pilot bulguları #160–#166
-Kabul: S1, S2, S3, S5, S6, S7 geçti; S4-B geçti. 6 Aralık'taki S4-B, S5 ve S6 denemeleri sunucuda kayıt
-bırakmadığı için 7 Aralık'ta yeniden yapıldı ve sunucu kayıtlarıyla eşleştirildi (Burak, #137 yorumları)
-İncelemede: AYS-6 `docs/pilot/results.md` (#138) ve AYS-7 `docs/pilot/validation.md` (#137); inceleyenler
-Emine ve Arda
-Beklediklerim: S4-A, sunucunun sözlük dışı konuyu 422 ile reddetmesi (Arda) · O2 `register.report` (Arda) ·
-O5'in son değeri (Emine) · O1'in son hâli, `kabul_s6b` 8 Aralık damgasından sonra (Burak) · O3 60 notla (Aleyna;
-54 notta %86,9)
-Sıradaki adım: 9 Aralık 12:00'ye kadar inceleme yorumlarını düzeltmek, gelen değerleri `validation.md`'ye
-yazmak, son log kaydı
+incelendi ve onaylandı · AYS-5 (#85: deneme oturumu, 29 Kasım akşamı 3 öğrenci) · Gönüllü kaydı (#103) ·
+AYS-6 `docs/pilot/results.md` (#138) · AYS-7 `docs/pilot/validation.md` ve `docs/acceptance/` (#137; S4-A bu
+son PR'da)
+Pilot: Notları 12 gönüllü verdi (her gönüllüden 2); sisteme 6 Aralık'ta Aysu ve Burak `gönüllü-NN` takma
+adlarıyla yükledi, gönüllüler yükleme ekranını oturumda kaydetmeden denedi. O4 6 Aralık akşamı 24 aramayla
+ölçüldü (medyan 47,5 sn; aramaları gönüllüler yaptı, süreleri Aysu görüntülü görüşmede kronometreyle ölçtü).
+G3 7 Aralık'ta 12/12. Pilot bulguları #160–#166
+Kabul: yedi story'nin hepsi teslim edildi. Hedefler: O1 %96,9 (31/32, tutmadı; geciken not bir kabul notu), O2
+%100, O3 %88,1, O4 47,5 sn, O5 20/20, O6 0
+Teslim notu: #137 ve #138 9 Aralık 12:08'de merge edildi; S4-A sonucu (Arda, 11:05) `validation.md`'ye 12:00'den
+sonra eklendi
 Açık sorular: Öğrencilerin yükleme istekleri (Word, 25 MB, kendi notunu silme düğmesi, ses kaydı) Arda'da
-(`docs/pilot/upload-rules.md` bölüm 6; #165) · #87 gizlilik seçeneği (Arda)
+(`docs/pilot/upload-rules.md` bölüm 6; #165) · #87 gizlilik seçeneği (Arda) · Anket formu hâlâ yanıt alıyor,
+kapatılması gerekiyor (Arda, #185)
 Ham veri: kronometre kayıtları, form yanıtları ve takma ad eşleşmeleri yalnızca Aysu ve Emine'nin kapalı
 klasöründe; 22 Aralık 2026'da silinecek
 

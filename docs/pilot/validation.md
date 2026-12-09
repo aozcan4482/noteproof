@@ -2,8 +2,9 @@
 
 Görev: AYS-7 · Sahip: aysu · İnceleyen: emine, arda · Kural seti sürüm 3.5
 
-**Durum: incelemede.** Kabul senaryoları `v0.9.0` ya da sonrası üzerinde çalıştırıldı; teslim 9 Aralık 2026, 12:00 (K-012).
-Açık kalan: S4-A (Arda). Boş hücreler (—) henüz gelmemiş değerlerdir.
+**Durum: tamamlandı (9 Aralık).** Kabul senaryoları `v0.9.0` ya da sonrası üzerinde çalıştırıldı. Yedi story'nin
+hepsi teslim edildi; O1 dışındaki hedefler tuttu (bölüm 4). S4-A sonucu 9 Aralık 11:05'te geldi, bu belgeye
+12:00'deki teslimden sonra eklendi.
 
 "Teslim edildi" kararı kabul senaryosunun sonucuna dayanır (P11, validation lideri Aysu). Kabul kriterleri
 proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa bu bir not olarak Arda'ya iletilir.
@@ -15,7 +16,7 @@ proposal'dan aynen alınmıştır ve değiştirilmez; kriter gerçeğe uymuyorsa
 | S1 | Notu yükle, kaydın kanıtını al | `docs/acceptance/S1.md` | 6 Ara (A), 7 Ara (B) | `main` 6 Ara (pilot sunucusu) | Geçti (A yükleme, B kanıt) | Teslim edildi | `kabul_s1`, hash `b00b052a…4783`; txid `65b96779…f2e1`, blok 334056, blok zamanı 6 Ara 23:13 (kayıttan 4,4 saat sonra), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407). B için ekran görüntüsü yok |
 | S2 | Günün notları tek Bitcoin işleminde | `docs/acceptance/S2.md` | 6–7 Ara | `main` 6 Ara (pilot sunucusu) | Geçti: 6 Ara'nın 26 notu tek işlemde, tek OP_RETURN çıktısında ortak kök; 26 notun 26'sının kendi Merkle yolu doğrulandı | Teslim edildi | txid `65b96779…f2e1`, blok 334056, kök `ce1ed79c…1853`, `anchor.report` (26/26), [Burak, #137 yorumu](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7486111407) |
 | S3 | AI ders ve konu önerir, yazar onaylar | `docs/acceptance/S3.md` | 6 Ara | `main` 6 Ara (pilot sunucusu) | Geçti (11 adımın hepsi) | Teslim edildi | `kabul_s3`, hash `541f3043…43de` |
-| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 7 Ara (B) | `main` (pilot sunucusu) | B (arayüz) geçti: konu yalnızca sözlük listesinden seçilebiliyor, serbest metin kutusu yok; geçerli konuyla ("İşlem girdileri") kaydedildi ve 7 Ara damgasıyla kanıtlandı. A (sunucunun reddi) Arda'dan bekleniyor. 6 Ara'daki ilk B denemesi sunucuda kayıt bırakmamıştı | — | `kabul_s4`, hash `1fde5e71…dbf5`, kayıt 7 Ara 22:05; ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457) |
+| S4 | Sözlükte olmayan konu reddedilir | `docs/acceptance/S4.md` | 7 Ara (B), 9 Ara (A) | B: `main` (pilot sunucusu); A: `main` `d312983`, yerel sunucu (pilottakiyle aynı kod) | Geçti. B (arayüz): konu yalnızca sözlük listesinden seçilebiliyor, serbest metin kutusu yok; geçerli konuyla ("İşlem girdileri") kaydedildi ve 7 Ara damgasıyla kanıtlandı. A (sunucu): sözlükte olmayan `Topic_QuantumComputing` ile doğrudan istek `422 shape_violation` (`np:topic`) döndü, not kaydedilmedi; aynı not geçerli konuyla `201`. 6 Ara'daki ilk B denemesi sunucuda kayıt bırakmamıştı | Teslim edildi | B: `kabul_s4`, hash `1fde5e71…dbf5`, kayıt 7 Ara 22:05; ekran görüntüleri Emine'de; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457). A: [Arda, #137](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7544588869) |
 | S5 | Konu araması alt konuları da bulur | `docs/acceptance/S5.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: SEN 401'de "İşlemler" aramasında Not A ("İşlem ücretleri", `kabul_s3`) ve Not B ("Ücret oranı", `kabul_s5b2`) yazar ve tarihle listelendi, Not C ("Madencilik ve uzlaşı", `kabul_s5c`) çıkmadı; "Ücret oranı" aramasında yalnızca Not B. Sunucunun arama yanıtıyla da doğrulandı. 6 Ara'daki ilk deneme geçersiz (`kabul_s5b` hesabında not yok; takma ad tekrar kullanılamadığı için Not B `kabul_s5b2` ile yüklendi) | Teslim edildi | Not A `541f3043…43de`, Not B `970647e6…9841` (kayıt 7 Ara 22:06), Not C `3c49ede2…c2f4`; arama ekran görüntüleri Aysu'da, Emine'ye iletildi; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457) |
 | S6 | Olası kopya uyarısı | `docs/acceptance/S6.md` | 7 Ara | `main` (pilot sunucusu) | Geçti: önceki not `kabul_s6a2` 7 Ara damgasıyla kanıtlandıktan sonra (blok 334199, 23:01) başka bir hesaptan (`kabul_s6b`) neredeyse aynı not yüklendi; not "Olası kopya" olarak işaretlendi ve önceki notun kanıtına bağlandı (benzerlik 0,976) | Teslim edildi | Önceki not `523707e0…c074`, yeni not `24719586…ac00` (kayıt 7 Ara 23:06), `possibleCopyOf` önceki notun hash'i; [Burak, #137 üçüncü yorum](https://github.com/aozcan4482/noteproof/pull/137#issuecomment-7494779457). İlk `kabul_s6a` notu (`90350193…d29c`) S6'da kullanılmadı |
 | S7 | Kanıt sayfası arşivin sunucusu olmadan doğrular | `docs/acceptance/S7.md` | 7 Ara | `main` 7 Ara; kanıt sayfası yerelden (`python -m http.server`, `localhost:5500`), arşivin sunucusuna bağlanmadan | Geçti: B (`kabul_s1` notu ve kaydedilmiş kanıt dosyasıyla **Kanıtlandı**, hash, Merkle yolu ve blok zamanı gösterildi); C (tek karakteri değişen kopya: **Değiştirilmiş**) | Teslim edildi | Ekran görüntüsü yok; yürütenin (Aysu) beyanı, 7 Ara. Kullanılan kanıt S1'deki işleme bağlı |
@@ -56,7 +57,6 @@ Gerçek kullanıcılarla sonuçlar: `docs/pilot/results.md`. Kısaca:
 | Konu | Neden | Issue / sahip |
 | --- | --- | --- |
 | S4-B, S5 ve S6 yeniden çalıştırıldı | 6 Aralık'taki kabul denemelerinin bir kısmı sunucuda kayıt bırakmadı (Burak'ın #137'deki ikinci yorumu). Üçü 7 Aralık'ta yeniden çalıştırıldı ve kayıtlar sunucuyla hash'leriyle eşleştirildi (üçüncü yorum) | aysu (kapandı) |
-| S4-A | Sunucunun sözlük dışı konuyu reddettiğini gösteren istek | arda |
 | O1 hedef tutmadı (%96,9) | Günlük damga işi günde bir kez 23:00'te çalışıyor; hemen sonra kaydedilen not bir sonraki geceyi bekliyor ve blok süresiyle 24 saati aşabiliyor. `v1.0.0` sürüm notuna bilinen eksik olarak yazılacak | burak |
 
 ## 5. Kriterle ilgili notlar (Arda'ya)
@@ -75,7 +75,7 @@ Kabul kriterinin uygulamaya ya da gerçeğe uymadığı yerler:
 
 ## 6. Lessons learned
 
-(İngilizce, en az 80 kelime; proposal'a girer. Taslak: pilot bitince güncellenir.)
+(İngilizce, en az 80 kelime; proposal'a girer.)
 
 Testing with real students early paid off: the dry run on 29 November with three students produced ten
 findings, and eight of them were fixed in the interface before the pilot started. Data protection needed more
