@@ -21,12 +21,20 @@ Akış:
 4. Boş ya da okunamayan yanıt bir kez yeniden sorulur. Yine okunamazsa hata değil, boş öneridir: yazar
    dersi ve konuları listeden kendisi seçer.
 
+5. Uzun not kısaltılır (ALY-7): modele en çok MAX_NOTE_CHARS karakter gider, notun başı ve sonu.
+6. Aynı metin aynı istemciye yeniden gelirse modele sorulmaz, önceki öneri döner (ALY-7). Önbellek yalnızca
+   bellektedir ve süreç kapanınca biter; anahtarı metnin kendisi değil SHA-256 özetidir.
+
 Bu modül hiçbir şey kaydetmez: diske, grafiğe ya da günlüğe yazmaz. Not içeriği günlüğe hiç yazılmaz.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import threading
+import weakref
+from collections import OrderedDict
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -50,6 +58,16 @@ class TagSuggestion:
 # notta yalnızca adı geçen konulardı (ALY-6, docs/analysis/aleyna-prompt-v1.md). Model sınırı aşarsa ilk
 # önerdikleri kalır; istem modelden konuları önem sırasıyla ister.
 MAX_TOPICS = 2
+
+# Modele giden not metninin sınırı (ALY-7). Daha uzun notta baştan HEAD_CHARS, sondan kalan kadar karakter
+# gider; ortası atılır. Sebep: ücretsiz planda dakikada 8.000 token var ve not iki adımda iki kez gönderilir.
+# Değerlendirme setindeki en uzun not 2.279 karakter; sınır onun iki katından fazla, o notlar kısalmaz.
+MAX_NOTE_CHARS = 6000
+HEAD_CHARS = 4000
+CUT_MARK = "\n[...]\n"
+
+# Bir istemci için bellekte tutulan öneri sayısı (ALY-7). Dolunca en eski öneri atılır.
+CACHE_SIZE = 128
 
 # İstem v2 (ALY-6): iki adım. v0 ve v1 sonuçları: docs/analysis/aleyna-prompt-v0.md, aleyna-prompt-v1.md.
 # 1. adım yalnızca dersi seçer ve özeti yazar; 2. adım yalnızca o dersin konularını görür. Böylece model
@@ -120,9 +138,17 @@ def suggest(text: str, vocabulary: Vocabulary, llm: LLMClient | None = None) -> 
         raise ValueError("Sözlükte hiç ders yok; öneri üretilemez.")
 
     client = llm if llm is not None else client_from_env()
+    text = shorten(text)
+    cache = _cache_for(client)
+    key = _cache_key(text, vocabulary)
+    if cache is not None:
+        with _CACHE_LOCK:
+            hit = cache.get(key)
+            if hit is not None:
+                cache.move_to_end(key)
+        if hit is not None:
+            return TagSuggestion(course=hit.course, topics=list(hit.topics), summary=hit.summary)
 
-    # NP-TODO(arda): tests/register/test_preview.py "assert llm.calls == 1" iki adımda tutmaz (2 çağrı).
-    # NP-TODO(emine): tests/e2e/test_e2e.py "assert llm.calls == 1" için de aynısı (04 bölüm 8 isteği, PR'da).
     first = _ask(client, build_course_prompt(text, vocabulary), COURSE_PROMPT)
     course = first.get("course")
     if not isinstance(course, str) or not vocabulary.is_course(course):
@@ -130,7 +156,52 @@ def suggest(text: str, vocabulary: Vocabulary, llm: LLMClient | None = None) -> 
         return TagSuggestion(course=None, topics=[], summary=_summary(first))
 
     second = _ask(client, build_topic_prompt(text, vocabulary, course), TOPIC_PROMPT)
-    return TagSuggestion(course=course, topics=_topics(second, vocabulary, course), summary=_summary(first))
+    result = TagSuggestion(course=course, topics=_topics(second, vocabulary, course), summary=_summary(first))
+    if cache is not None and result.topics:
+        # Yalnızca tam öneri saklanır. Dersi ya da konusu çıkmayan yanıt saklanmaz: aynı not yeniden
+        # yüklenince modele bir kez daha sorulur, boş yanıt kalıcı olmaz.
+        with _CACHE_LOCK:
+            cache[key] = TagSuggestion(course=result.course, topics=list(result.topics), summary=result.summary)
+            while len(cache) > CACHE_SIZE:
+                cache.popitem(last=False)
+    return result
+
+
+def shorten(text: str) -> str:
+    """Modele gidecek metin: MAX_NOTE_CHARS'tan uzunsa notun başı ve sonu, arada CUT_MARK."""
+    text = text.strip()
+    if len(text) <= MAX_NOTE_CHARS:
+        return text
+    tail = MAX_NOTE_CHARS - HEAD_CHARS
+    return text[:HEAD_CHARS].rstrip() + CUT_MARK + text[-tail:].lstrip()
+
+
+# İstemci başına bir önbellek. İstemci silinince önbelleği de silinir (zayıf başvuru); testlerde her FakeLLM
+# kendi boş önbelleğiyle başlar. llm verilmeden çağrıda (client_from_env) her çağrı yeni istemci kurar,
+# yani önbellek devreye girmez: önizleme ve ölçüm istemciyi bir kez kurup verir.
+_CACHES: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
+_CACHE_LOCK = threading.Lock()  # önizleme istekleri farklı iş parçacıklarında çalışır (FastAPI)
+
+
+def _cache_for(client: LLMClient) -> OrderedDict | None:
+    try:
+        with _CACHE_LOCK:
+            return _CACHES.setdefault(client, OrderedDict())
+    except TypeError:  # zayıf başvuru ya da hash desteklemeyen istemci: önbelleksiz çalışır
+        return None
+
+
+def _cache_key(text: str, vocabulary: Vocabulary) -> str:
+    """Metnin, sözlüğün ve istemlerin SHA-256 özeti. Sözlük ya da istem değişirse eski öneri kullanılmaz."""
+    digest = hashlib.sha256()
+    for part in (COURSE_PROMPT, TOPIC_PROMPT, str(MAX_TOPICS)):
+        digest.update(part.encode("utf-8") + b"\x1e")
+    for course in vocabulary.courses():
+        for concept in (course, *vocabulary.topics(course.id)):
+            line = f"{concept.id}|{concept.label_tr}|{concept.label_en}|{concept.broader}"
+            digest.update(line.encode("utf-8") + b"\x1f")
+    digest.update(b"\x1e" + text.encode("utf-8"))
+    return digest.hexdigest()
 
 
 def _ask(client: LLMClient, prompt: str, system: str) -> dict:
