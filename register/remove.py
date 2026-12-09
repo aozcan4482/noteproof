@@ -11,8 +11,12 @@
     python -m register.remove <hash> --yes    # siler
 
 Silinenler: data/notes/<hash>.*, data/text/<hash>.txt, data/proofs/<hash>.json ve grafikte notun, kayıt
-aktivitesinin, proof düğümünün üçlüleri ile nota bağlı olası kopya uyarıları ve nota işaret eden bağlar
-(ör. bir sonraki sürümün prov:wasRevisionOf'u). Kaldırılan not bir revizyonsa önceki sürüm yeniden güncel olur.
+aktivitesinin, proof düğümünün üçlüleri ile nota bağlı olası kopya uyarıları ve nota işaret eden bağlar.
+
+Yalnızca zaman damgası almış (proof'u grafiğe bağlanmış) notlar kaldırılır. Kuyrukta bekleyen bir not
+reddedilir: kayıt servisi anchor'a yalnızca Store.enqueue ile dokunur (02#5.5), kuyruktan çıkarma yoktur;
+not kaldırılsa bile o gece günlük işe girer ve proof dosyası geri gelirdi. Damgadan ve proof eşitlemesinden
+sonra komut yeniden çalıştırılır.
 
 Silinmeyenler: zincirdeki kök (değiştirilemez ve yalnızca 32 byte'lık bir özet olduğu için not içeriği
 taşımaz, 01 bölüm 5), aynı işlemdeki diğer notlar ve günlük timestamp düğümü, hesap, zaman damgası kuyruğu.
@@ -34,19 +38,20 @@ from typing import TYPE_CHECKING
 from core.config import data_dir
 from core.ns import NAMESPACE, note_iri, proof_iri, registration_iri
 
-from . import revision
-
 if TYPE_CHECKING:
     import pyoxigraph
 
 log = logging.getLogger(__name__)
 
 RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
-PROV = "http://www.w3.org/ns/prov#"
 
 
 class NoteNotFound(LookupError):
     """Grafikte böyle bir not yok."""
+
+
+class NotYetTimestamped(RuntimeError):
+    """Not henüz zaman damgası almadı (kuyrukta); bu geceki damgadan sonra yeniden denenir."""
 
 
 @dataclass
@@ -54,7 +59,6 @@ class RemovalPlan:
     note_hash: str
     quads: list = field(default_factory=list)            # silinecek üçlüler
     files: list[pathlib.Path] = field(default_factory=list)
-    restore: str | None = None                           # yeniden güncel olacak önceki sürümün hash'i
 
 
 def _nn(iri: str) -> "pyoxigraph.NamedNode":
@@ -72,6 +76,11 @@ def plan_removal(graph: "pyoxigraph.Store", note_hash: str, root: pathlib.Path |
         raise NoteNotFound(f"geçersiz hash: {exc}") from exc
     if not any(graph.quads_for_pattern(note, _nn(RDF_TYPE), _nn(f"{NAMESPACE}Note"))):
         raise NoteNotFound(f"grafikte böyle bir not yok: {note_hash}")
+    if not any(graph.quads_for_pattern(note, _nn(f"{NAMESPACE}hasProof"), None)):
+        raise NotYetTimestamped(
+            f"not henüz zaman damgası almadı (kuyrukta): {note_hash}. "
+            "Bu geceki damgadan ve proof eşitlemesinden sonra yeniden çalıştırın."
+        )
 
     plan = RemovalPlan(note_hash)
     seen: set = set()
@@ -89,13 +98,8 @@ def plan_removal(graph: "pyoxigraph.Store", note_hash: str, root: pathlib.Path |
     for predicate in ("laterNote", "earlierNote"):
         for link in list(graph.quads_for_pattern(None, _nn(f"{NAMESPACE}{predicate}"), note)):
             take(graph.quads_for_pattern(link.subject, None, None))
-    # Nota işaret eden diğer bağlar (ör. sonraki sürümün prov:wasRevisionOf'u): sarkan bağ kalmaz.
+    # Nota işaret eden diğer bağlar: sarkan bağ kalmaz.
     take(graph.quads_for_pattern(None, None, note))
-
-    for quad in graph.quads_for_pattern(note, _nn(PROV + "wasRevisionOf"), None):
-        earlier = quad.object.value
-        if earlier.startswith(f"{NAMESPACE}note/"):
-            plan.restore = earlier[len(f"{NAMESPACE}note/"):]
 
     plan.files = sorted((root / "notes").glob(f"{note_hash}.*"))
     for path in (root / "text" / f"{note_hash}.txt", root / "proofs" / f"{note_hash}.json"):
@@ -108,11 +112,6 @@ def apply_removal(graph: "pyoxigraph.Store", plan: RemovalPlan) -> None:
     """Planı uygular: önce üçlüler (proof eşitlemesi notu yeniden bağlamasın diye proof dosyası da gider)."""
     for quad in plan.quads:
         graph.remove(quad)
-    if plan.restore:
-        try:
-            revision.restore_current(graph, plan.restore)
-        except ValueError:
-            log.warning("Önceki sürüm geri alınamadı: %s", plan.restore)
     for path in plan.files:
         path.unlink(missing_ok=True)
     log.info("Not arşivden kaldırıldı: %s (%d üçlü, %d dosya)", plan.note_hash, len(plan.quads), len(plan.files))
@@ -140,13 +139,14 @@ def main(argv: list[str] | None = None) -> int:
     except NoteNotFound as exc:
         print(f"Kaldırılacak not bulunamadı: {exc}", file=sys.stderr)
         return 1
+    except NotYetTimestamped as exc:
+        print(f"Kaldırılamadı: {exc}", file=sys.stderr)
+        return 3
 
     print(f"Not: {plan.note_hash}")
     print(f"Silinecek: {len(plan.quads)} üçlü, {len(plan.files)} dosya")
     for path in plan.files:
         print(f"  {path}")
-    if plan.restore:
-        print(f"Önceki sürüm yeniden güncel olacak: {plan.restore}")
     print("Zincirdeki kök ve aynı işlemdeki diğer notlar etkilenmez.")
     if not args.yes:
         print("Hiçbir şey silinmedi. Silmek için komutu --yes ile yeniden çalıştırın.")
