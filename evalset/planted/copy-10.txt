@@ -1,1 +1,15 @@
-bitcoin 2008de satoshi nakamoto whitepaper ile cikti peer to peer electronic cash system asil dert double spend dijital veri kopyalanabiliyor kagit para gibi degil eskiden bunu central clearing house cozuyordu bankalar gibi bitcoinde central authority yok proof of work ile herkes ayni kayitta anlasiyor kredi karti paypal havale reversible ama bitcoin irreversible itiraz edecek bir ofis yok borderless hicbir ulkeye bagli degil decentralized tasarlanmis single point of attack yok napster merkezi index kapaninca bitmisti burda iki node konustukca ag yasiyor kimse kapatamiyor
+Bitcoin Guvenligi
+
+Bitcoin'de guvenlik mevzusu iki katmanda donuyor: senin kendi anahtarlarin ve agin kendi guvenligi.
+
+Kullanici Tarafi:
+Burada her sey ozel anahtara bakiyor. Bankadaki gibi arayip "yanlislikla yolladim iptal edin" ya da "sifrem gitti yenisini verin" diyebilecegin kimse yok. Anahtari ele geciren parayi harcar ve geri donusu olmaz; anahtari kaybeden de parasina sonsuza kadar el sallar. O yuzden soguk saklama (internete hic degmeyen cihaz), donanim cuzdani, kurtarma kelimelerini kagida yazip saglam bi yere saklama ve multisig gibi onlemler aliniyor. Zaten yasanan kayiplarin cogu Bitcoin agi kirildigi icin degil; oltalama (phishing) yiyenler, virus bulastiranlar ya da parasini tuttugu borsa hacklenenler yuzunden oluyor.
+
+Ag Tarafi ve %51 Saldirisi:
+Ag tarafinda bilinen en meshur tehdit %51 saldirisi. Biri diyelim ki hash gucunun cogunlugunu eline gecirdi, ne yapabilir? 
+Son bloklari yeniden yazip kendi islemini geri alabilir, yani parayi iki kez harcayabilir.
+Ne yapamaz?
+Baskasinin parasini imzasiz harcayamaz, kafasina gore yeni para basamaz, sistemin kurallarini degistiremez; denese bile tam dugumler kural disi blogu aninda reddeder.
+Bir islemin ustune ne kadar blok eklenirse onu geri almak o kadar pahalilasiyor(ki onay beklememizin butun sebebi bu).
+
+Bu arada gizlilik de guvenligin bi parcasi yani hep ayni adresi kullanilirsa butun gecmis tek bi adreste toplanmis olur, bu noktada git banka hesabi kullan daha iyi.

@@ -1,1 +1,28 @@
-flat p2p network herkes peer ozel node merkez yok yeni node kimseyi tanimiyor once DNS seedlere bakiyor gonulluler aktif node adreslerini tutuyor core 31.1de 8 tane var baglaninca getaddr ile adres istiyor addr addrv2 cevap geliyor tor i2p cjdns adresleri de destekleniyor baglanti version mesajli handshake ile basliyor txler gossiping ile yayiliyor wtxid ile duyuruluyor bloklar compact blocks ile 6 byte short id cunku karsi tarafin mempoolunda zaten var eksikler sonradan isteniyor blok hizli yayilmali yoksa rakip blok artar full node tum zinciri indirip dogruluyor light client SPV sadece block header tutuyor merkle path ile tx bloga girmis mi kanitliyor eskiden bloom filter BIP37 vardi privacy kotu oldugu icin default kapatildi yerine compact block filters BIP157 158 geldi istemci hangi blogu indirecegine kendi karar veriyor
+HD wallet Hierarchical Deterministic
+Seed -> Master key (m) -> m/0, m/1, m/2
+
+BIP39 Mnemonic Code for generating Deterministic keys
+
+Why 11 bits per word?
+2^11 = 2048
+Çünkü BIP39 English word list tam 2048 kelimeden oluşur.
+256 BIT ENTROPY IÇIN: CHECKSUM = 256/32 = 8 BITS
+WORDS = (256+8)/11 = 24
+
+MNEMONIC TO SEED PBKDF2
+
+HD WALLETS - BIP32
+-> TEK BIR SEED'DEN HIYERARŞIK ANAHTAR AĞACI OLUŞTURULMASINI TANIMLAR.
+Seed -> master key
+
+Seed bilgisi HMAC-SHA512 -> 64 bytes => 2'ye bölünür
+32 bytes Master private key, 32 bytes Master chain code
+
+Chapter 5: Wallet Recovery
+
+Independent keys: Her anahtar ayrı üretilir.
+Anahtarlar ayrı yedeklenir.
+Deterministic wallet: Tüm anahtarlar tek seed'den gelir.
+Seed backup
+HD wallet: Seed'den hiyerarşik key tree oluşturulur.
+SEED + WALLET BILGILERI

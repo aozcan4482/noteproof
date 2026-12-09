@@ -1,25 +1,8 @@
-Bitcoin Nasıl Çalışır
-
-Diyelim ki A ile B kişisi arasında bir alışveriş oluyor.
-A, B'ye para gönderecek.
-Bu durumda:
-A'nın cüzdanından bir işlem hazırlanır:
 1.
-Önceki işlemden gelen parayı al
-2.
-Bir kısmını(gönderilmek istenen miktar) B'nin adresine gönder.
-3.
-Kalanını A'nın cüzdanına geri gönder.
-Bunun sonunda A'nın cüzdanı bu işlemi A'nnı özel ahanterıyla imzalıyor ve bağlı olduğu diğer düğümlere yolluyor.
-Düğüm bakıyor imzası doğru mu?
-harcanan para doğru mu?
-bu(harcanan) para daha önce harcanmaya çalışılmış mı?
-Bir sıkıntı görmüyorsa o düğüm de diğer düğümlere yolluyor.
-PEKI IŞLEM GERÇEKLEŞTI MI?
-Henüz değil, işlem her düğümün bekleyen işler havuzunda(mempool) beklemeye başlıyor.
-İşlemin gerçekleşmesi için bir madencinin mempool'dan bu işlemi seçerek bir blok adayı oluşturması ve iş kanıtını aramaya başlaması gerek.
-YANI IŞLEMIN ONAYLANMASI IÇIN MADENCININ BU IŞLEMI FARK ETMESI VE DAHA ÖNEMLISI BLOĞA ALMAYA TERCIH ETMESI GEREKIR(KI GENELDE ÜCRETI YÜKSEK OLANLARI SEÇERLER).
-İş kanıtını bulduktan sonra bloğu ağa yayar ve diğer düğümler bloğu doğruladıktan sonra zincirlerine eklerler.
-Artık A'nın işlemi 1 onay aldı ve bundan sonra eklenen her yeni blok bir onay daha anlamına geliyor.
-Ortalama blok süresi -> 10 dakika.
-Ama büyük tutarlarda genelde 6 onay istenir -> yaklaşık 1 saat beklenir.
+Fonksiyon Tanımlama, Çağrı ve return Mantığı
+print(), input(), len() gibi Python'ın hazır fonksiyonlarının yanında kendi fonksiyonlarımızı def anahtar kelimesiyle tanımlarız.
+Tanımlama ve parametreler: def hello(name): şeklinde yazarız; name burada fonksiyona dışarıdan gelecek değeri karşılayan parametredir.
+FONKSIYONU ÇAĞIRIRKEN PARANTEZ IÇINE VERDIĞIMIZ GERÇEK DEĞERE (ÖRNEĞIN 'ADELE' VEYA NAME DEĞIŞKENINE) ARGÜMAN DENIR.
+Çalışma akışı: Fonksiyon çağrıldığında program o satırdan atlar, fonksiyonun içindeki kodları çalıştırır, sonuna gelince çağrıldığı yerin hemen sonrasından devam eder.
+return ile değer döndürme: Bazı fonksiyonlar sadece ekrana bir şey yazar, bazıları ise bir sonuç üretip dışarıya geri verir (return ile).
+Dönen değer bir değişkene atanabilir veya başka bir ifadenin içinde kullanılabilir (magic8Ball.py örneğinde sayıya göre fal cevabı döndürülmesi gibi).

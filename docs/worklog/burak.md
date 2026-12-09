@@ -4,14 +4,14 @@ Bu dosyayı yalnızca Burak düzenler (K-009). En üstteki "Durum" bölümü her
 bir sonraki oturum buradan devam eder. Alttaki tablo, Workbench'e girilecek work log kayıtlarının
 taslağıdır.
 
-## Durum (2026-12-03)
+## Durum (2026-12-06)
 
-Kural seti: 3.3
-Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · `v0.3.0` (BRK-9 part)
-PR'da: BRK-7 (#83, incelemede: 30 Kas ve 1 Ara kendiliğinden geçti, 2 Ara Mac uykusu yüzünden kaçtı; 2 geceyle kabul kararı Arda'da) · CI: tagger ölçümü yalnızca tagger/evalset/ontology değişince (#101)
-Sürüyor: —
-Beklediklerim: Arda — #83 ve #101 incelemesi
-Sıradaki adım: BRK-8 (`anchor.report`, 4 Ara) · `v0.9.0` (4 Ara) · Pilot boyunca (5–9 Ara) Mac akşamları fişte ve kapağı açık
+Kural seti: 3.5
+Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-8 (`anchor.report`, #113) · `v0.3.0` ve `v0.9.0` (BRK-9 part)
+PR'da: —
+Sürüyor: BRK-7 kabulü: launchd ile art arda üç gece (#125; 5 Ara gecesi çalıştı, kuyruk boştu) · Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
+Beklediklerim: Arda — #157'de kuyrukta bekleyen notun kaldırılması · Erdener — `revisionOf` için `02`/`07` PR'ı
+Sıradaki adım: 7 Ara sabahı ilk pilot damgasının kontrolü · 8 Ara: pilot sayıları Aysu'ya, O1 ve O6 (`python -m anchor.report --since 2026-12-05`) Emine'ye · 9 Ara 18:00 `v1.0.0` (K-012)
 Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
@@ -79,6 +79,34 @@ Girildi: 9 numaralı kaydın düzeltmesi 30 (28–29'u gösteriyor), 10 numaral�
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-03 | P12 | S2 | 1 | Found from the power log why the third night did not run and added the lid and power rule to the operations guide | https://github.com/aozcan4482/noteproof/pull/83 | evet (135) |
 | 2026-12-03 | P10 | - | 0.5 | Checked the open pull request queue and deleted eighteen merged branches without touching open pull requests | - | evet (136) |
+
+### 3 Aralık (ek)
+
+3–5 Aralık'ın işleri. Workbench'e 6 Aralık'ta girildi (#167); açıklamaların başında "On 3 Dec ", "On 4 Dec "
+ya da "On 5 Dec " var. 179, iki işin birleşimidir (4 Aralık'taki merge'ler ve opentelemetry CI hatası).
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | P07 | S2 | 2.5 | Built anchor.report to measure O1 and the chain part of O6 from the anchor database, with nine tests | https://github.com/aozcan4482/noteproof/pull/113 | evet (175) |
+| 2026-12-03 | P09 | S2 | 0.5 | Ran the O1 and O6 report against the signet node and checked it on the anchored nights | https://github.com/aozcan4482/noteproof/pull/113 | evet (176) |
+
+### 4 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-04 | P12 | S2 | 1.5 | Moved the daily timestamp job from cron to launchd so a night missed in sleep runs on wake, and tested it | https://github.com/aozcan4482/noteproof/pull/125 | evet (177) |
+| 2026-12-04 | P10 | - | 1 | Reviewed the upload message fixes, the proof page accessibility fix and the search answer pull requests | https://github.com/aozcan4482/noteproof/pull/130 | evet (178) |
+| 2026-12-04 | P10 | - | 1.25 | Merged three approved pull requests and traced the failing CI runs to opentelemetry-api 1.46.0, fixed by 1.46.1 | https://github.com/aozcan4482/noteproof/pull/136 | evet (179) |
+
+### 5 Aralık
+
+| Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-05 | P10 | - | 0.75 | Merged seven approved pull requests in order, including rule set 3.4, search answers and the accessibility fix | https://github.com/aozcan4482/noteproof/pull/130 | evet (180) |
+| 2026-12-05 | P10 | - | 1 | Tagged release v0.9.0 and wrote its release note with the phase 3 gate status and the known gaps | https://github.com/aozcan4482/noteproof/commit/b2ff107cd0deaa1feb5a679f41c1614c27ae253a | evet (181) |
+| 2026-12-05 | P12 | S3 | 2 | Set up the pilot server on my Mac with Turkish OCR, the Groq model, the register service and a Cloudflare tunnel | - | evet (182) |
+| 2026-12-05 | P09 | S3 | 0.5 | Tested suggestions on the pilot server and traced empty answers to the model spending all tokens on reasoning | - | evet (183) |
+| 2026-12-05 | P10 | - | 0.75 | Reviewed and merged the preview test fix, approved work-log PR 144 and merged three approved pull requests | https://github.com/aozcan4482/noteproof/pull/135 | evet (184) |
 
 ## `anchor/` dosya rehberi
 
