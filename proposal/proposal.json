@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T16:51:49.551Z",
+ "saved": "2026-12-09T19:46:49.421Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3831,6 +3831,62 @@
     "ref": "",
     "prev": "252ca376d4d234e8dbd14b798530ccdf2b8b419b43dc9e1102b0a2dbd7a4b7b2",
     "hash": "59ed72fc873d0d65d9154a0c1c7623d08f47d91c86b483f9271a2b3479d09374"
+   },
+   {
+    "seq": 223,
+    "ts": "2026-12-09T19:44:09.912Z",
+    "member": "Erdener Çimen",
+    "process": "P13",
+    "story": "S1",
+    "hours": 0.25,
+    "description": "On 5 Dec added Cloudflare to the foreign-transfer notice on the upload page after the KVKK note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/143",
+    "kind": "work",
+    "ref": "",
+    "prev": "59ed72fc873d0d65d9154a0c1c7623d08f47d91c86b483f9271a2b3479d09374",
+    "hash": "6ea73b7217900bae26e85037d76b751fce8414789c08ccd9ebe71874e3dca526"
+   },
+   {
+    "seq": 224,
+    "ts": "2026-12-09T19:44:50.900Z",
+    "member": "Erdener Çimen",
+    "process": "P13",
+    "story": "S1",
+    "hours": 0.25,
+    "description": "On 5 Dec added the connecting IP address to the Cloudflare notice on the upload page to match the consent text",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/148",
+    "kind": "work",
+    "ref": "",
+    "prev": "6ea73b7217900bae26e85037d76b751fce8414789c08ccd9ebe71874e3dca526",
+    "hash": "ed2af8a778da659811e776bcda94534400c9f125298841779b9cefdb247dc788"
+   },
+   {
+    "seq": 225,
+    "ts": "2026-12-09T19:45:18.239Z",
+    "member": "Erdener Çimen",
+    "process": "P13",
+    "story": "",
+    "hours": 0.5,
+    "description": "On 5 Dec moved the final delivery to 9 Dec in rule set 3.5: compressed phase 4 calendar and decision K-012",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/153",
+    "kind": "work",
+    "ref": "",
+    "prev": "ed2af8a778da659811e776bcda94534400c9f125298841779b9cefdb247dc788",
+    "hash": "4a462da1baf7e4ed4159a112173f4fd391160b5614c327824ea87722966c269a"
+   },
+   {
+    "seq": 226,
+    "ts": "2026-12-09T19:45:43.260Z",
+    "member": "Erdener Çimen",
+    "process": "P13",
+    "story": "",
+    "hours": 0.5,
+    "description": "On 9 Dec set the 10 Dec 23:55 delivery and 12:00 code freeze in rule set 3.6 and recorded K-014 on team data in the submission",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/191",
+    "kind": "work",
+    "ref": "",
+    "prev": "4a462da1baf7e4ed4159a112173f4fd391160b5614c327824ea87722966c269a",
+    "hash": "5f4c8c0e664a990ba4f846e7d494402b4fd5b40f5dd8da76f4c05767bd512b86"
    }
   ],
   "repoCheck": {
