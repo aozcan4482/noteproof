@@ -23,6 +23,9 @@ Eksiği olana aynı gün ekip grubundan haber verilir.
 | 2026-12-05 | eylem | ″ | Aysu | 17 (56–62, 100–103, 107–110, 113–114) | 0 | — |
 | 2026-12-05 | eylem | ″ | Aleyna | 9 (63–67, 111, 147–149) | 1 satır (1 Ara); kayıt 111 olarak girilmiş, taslak #126'da güncellendi | evet (grup, 5 Ara) |
 | 2026-12-05 | eylem | ″ | Emine | 25 (39–46, 76–77, 96–98, 137–144, 150–153) | 5 satır (3 Ara, saatler "?"); 137–139, 141, 142 olarak girilmiş, taslak #141'de güncellendi | evet (grup, 5 Ara) |
+| 2026-12-10 | aleyna | Sağlam: 229 kayıt, hash'ler yeniden hesaplandı; son kayıt 2026-12-09 | Eylem | 8 (172–174, 221–222, 227–229) | 0 | evet (grup, 10 Ara) |
+| 2026-12-10 | aleyna | ″ | Burak | 18 (175–184, 205–212) | 0 | — |
+| 2026-12-10 | aleyna | ″ | Erdener | 12 (156–163, 223–226) | 2 satır (5 Ara); 223 ve 224 olarak girilmiş, taslak #191'de güncelleniyor | — |
 
 Notlar (2026-11-27):
 
@@ -58,3 +61,17 @@ Notlar (2026-12-05, eylem):
   "Bu hafta", Aleyna'nın kontrolündeki gibi 28 Kasım – 4 Aralık arasında girilen kayıtlardır (kaydın giriş zamanına göre).
 - Dört üyenin de bu hafta kaydı var. Aleyna ve Emine'nin taslaklarındaki "hayır" satırlarının hepsi Workbench'e girilmişti;
   yalnızca taslaklar güncellenmemişti. İkisine de 5 Aralık'ta gruptan haber verildi, aynı gün düzeltildi (#126, #141).
+
+Notlar (2026-12-10, aleyna):
+
+- Teslim günü kontrolü (kural seti 3.6, `05` bölüm 2). Kontrol 10 Aralık'ta o anki `main` üzerinde yapıldı; zincir
+  Workbench'in formülüyle yeniden hesaplandı, 229 kaydın hepsi tutuyor, sıra numaraları kesintisiz. "Bu hafta" 5–10 Aralık
+  arasında girilen kayıtlardır (kaydın giriş zamanına göre).
+- Eylem: 17 Work kaydı, 18,25 saat; saat payı %7,2 (4 Aralık'ta %6,5; sınır %7). 227 ve 228 numaralı kayıtlar 27 Kasım'ın
+  işini 9 Aralık'ta kaydediyor. 229'un açıklamasında "pull request 190" geçiyor; #190 Eylem'in kendi log PR'ı, 9 Aralık'ta
+  onayladığı log PR'ı #193. Kendisine soruldu.
+- Burak: 52 Work kaydı, 64,75 saat. Bu dönemin 18 kaydından dördünde (182, 183, 206, 207) kanıt linki yok; dördü de pilot
+  sunucusunun kurulması ve çalışır tutulmasıyla ilgili. Kayıtlar 6 ve 9 Aralık'ta toplu girilmiş; 10 dakikada en çok dört
+  kayıt, kural ihlali yok.
+- Erdener: taslaktaki iki "hayır" satırı 223 ve 224 olarak girilmiş (kanıt PR'ları #143 ve #148 örtüşüyor); taslak #191'de
+  "evet" yapılıyor. Eksik kayıt yok.
