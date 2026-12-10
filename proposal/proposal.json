@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T19:57:35.841Z",
+ "saved": "2026-12-10T06:49:06.344Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3929,6 +3929,48 @@
     "ref": "",
     "prev": "92042cd379776630985125bcdbc4ccbf9828b9464fe423721a2eec7ba3aec9d3",
     "hash": "2c43832f715ce6938a1a6e009e9dcec44c8ae5027773f84033d4f67e33f9b096"
+   },
+   {
+    "seq": 230,
+    "ts": "2026-12-10T06:47:39.712Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.5,
+    "description": "On 8 Dec measured the tagger on the six new evaluation notes with the real model: 6 of 6 suggested topics correct, 59 of 67 over the 60 notes, 88.1 percent against the 80 percent target, and added the result as section 9 of the prompt v2 note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/173",
+    "kind": "work",
+    "ref": "",
+    "prev": "2c43832f715ce6938a1a6e009e9dcec44c8ae5027773f84033d4f67e33f9b096",
+    "hash": "a147dfc2a526c7216db7039cda3958de6ecb0d26c7f5979d3e1d979390cb0204"
+   },
+   {
+    "seq": 231,
+    "ts": "2026-12-10T06:48:09.111Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Checked the work log of three members for the delivery-day steward check: recomputed the hash chain of 229 entries, compared the entries since 5 Dec with the drafts and opened their evidence links",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/195",
+    "kind": "work",
+    "ref": "",
+    "prev": "a147dfc2a526c7216db7039cda3958de6ecb0d26c7f5979d3e1d979390cb0204",
+    "hash": "a8110cae93986834782547110b6d0505a4a44356494fe23a7f71b64e049466b8"
+   },
+   {
+    "seq": 232,
+    "ts": "2026-12-10T06:49:02.233Z",
+    "member": "Aleyna Cebeci",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.5,
+    "description": "Closed the handover note with ALY-6 and ALY-7 done and the open points at delivery, compared the O3 value in the validation, evaluation and test reports and reported the outdated value in the evaluation report to the Quality Lead",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/195",
+    "kind": "work",
+    "ref": "",
+    "prev": "a8110cae93986834782547110b6d0505a4a44356494fe23a7f71b64e049466b8",
+    "hash": "cd8eabee32997120b15fdfe6012796ceb7b8c6387f77e0b79f21561de3f5c485"
    }
   ],
   "repoCheck": {
