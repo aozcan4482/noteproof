@@ -7,12 +7,12 @@ taslağıdır.
 ## Durum (2026-12-09)
 
 Kural seti: 3.5
-Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-8 (`anchor.report`, #113) · `v0.3.0` ve `v0.9.0` (BRK-9 part)
-PR'da: BRK-7 (bu PR; kabul 8 Ara gecesi tamamlandı) · work log 205–212 (#186)
-Sürüyor: Pilot sunucusu Mac'te, Cloudflare tüneliyle; izleyici 9 Ara'ya kadar
-Beklediklerim: Arda — #183 ve #186'nın merge'ü, teslim dosyasının ("Delivery and evidence") doldurulması, S4-A · Erdener — kod dondurmanın 10 Ara 12:00'ye alınması için kural PR'ı (K-013)
-Sıradaki adım: raporlar ve proposal main'e girdikten sonra `v1.0.0` etiketi ve sürüm notu · teslimden sonra pilot izleyicisinin ve tünelin kapatılması
-Açık sorular: Değerlendirme seti için 9 kendi notum (Emine, 4 Ara) · Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
+Biten (main'de): BRK-R1 (#2) · BRK-R2 (#5) · BRK-0 (#8) · BRK-1 (#14; `test` zorunlu kontrol) · BRK-2 (#18) · BRK-3 (#20) · BRK-4 (#35) · BRK-5 (#67) · BRK-6 (K-008 #105, adresler #106) · BRK-7 (launchd ile 6, 7, 8 Ara; #183) · BRK-8 (`anchor.report`, #113) · BRK-9 (`v0.3.0`, `v0.9.0`, `v1.0.0` 9 Ara: https://github.com/aozcan4482/noteproof/releases/tag/v1.0.0)
+PR'da: —
+Sürüyor: Pilot sunucusu Mac'te, Cloudflare tüneliyle; Arda teslim edene kadar açık
+Beklediklerim: Arda — teslim dosyasının ("Delivery and evidence") doldurulması ve teslim · Erdener — kod dondurmanın 10 Ara 12:00'ye alınması için kural PR'ı (K-013)
+Sıradaki adım: 9 Ara akşamının work log kayıtları (10 Ara, "On 9 Dec" önekiyle; Arda'nın proposal güncellemesiyle çakışmayacak bir saatte) · teslimden sonra pilot izleyicisinin, tünelin ve sunucunun kapatılması
+Açık sorular: Commit yazar e-postasında öğrenci numarası var (03 bölüm 9)
 
 ## Work log taslakları
 
