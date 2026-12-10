@@ -6,7 +6,7 @@ taslağıdır.
 
 ## Durum (2026-12-10)
 
-Biten (main'de): ALY-R1 — #12 · ALY-R2 — #27 · ALY-1 — K-005 (#31) · ALY-2 — #45 · ALY-3 — #17 · ALY-4 — #46 · ALY-5 — #47 (CI adımı Burak, #50 ve #60) · ALY-6 `(done)` — istem v1, #99; istem v2 (iki adım), #126; 60 notta O3 59/67 = %88,1 (54 not 7 Ara 53/61 + son 6 not 8 Ara 6/6), ders 60/60, #173 (`docs/analysis/aleyna-prompt-v2.md` bölüm 8 ve 9) · ALY-7 `(done)` — öneri önbelleği ve uzun notu kısaltma, #174 (`docs/analysis/aleyna-cache-truncate.md`) · Steward kontrolü 27 Kas — #15 · Steward kontrolü 4 Ara — #131 · P05 tasarım–kod karşılaştırması — #140 (F1 ve F2 için Arda #157'yi açtı)
+Biten (main'de): ALY-R1 — #12 · ALY-R2 — #27 · ALY-1 — K-005 (#31) · ALY-2 — #45 · ALY-3 — #17 · ALY-4 — #46 · ALY-5 — #47 (CI adımı Burak, #50 ve #60) · ALY-6 `(done)` — istem v1, #99; istem v2 (iki adım), #126; 60 notta O3 59/67 = %88,1 (54 not 7 Ara 53/61 + son 6 not 8 Ara 6/6), ders 60/60, #173 (`docs/analysis/aleyna-prompt-v2.md` bölüm 8 ve 9) · ALY-7 `(done)` — öneri önbelleği ve uzun notu kısaltma, #174 (`docs/analysis/aleyna-cache-truncate.md`) · Steward kontrolü 27 Kas — #15 · Steward kontrolü 4 Ara — #131 · Steward kontrolü 10 Ara (teslim günü) — #195 · P05 tasarım–kod karşılaştırması — #140 (F1 ve F2 için Arda #157'yi açtı)
 PR'da: —
 Beklediklerim: —
 Sıradaki adım: — (ALY-R1, ALY-R2 ve ALY-1…ALY-7 tamam; ALY-8 "vakit kalırsa" göreviydi, yapılmadı)
@@ -35,5 +35,8 @@ Cevaplanan: Dersi bulunamayan SEN0414 notu (`sen0414-002`) 54 notluk ölçümde 
 | 2026-12-08 | P07 | S3 | 4 | Added a suggestion cache and shortening of long notes to the tagger with eight new tests, tried four long notes with the real model in shortened and full form, kept the 6000 character limit and wrote the design note | https://github.com/aozcan4482/noteproof/pull/174 | evet (kayıt 202, #182) |
 | 2026-12-08 | P09 | S6 | 0.5 | Reviewed the six new COM5031 evaluation notes: checked the manifest rows and topic identifiers against the vocabulary, checked the notes for personal data and ran the tests | https://github.com/aozcan4482/noteproof/pull/177 | evet (kayıt 203, #182) |
 | 2026-12-08 | P09 | S6 | 0.5 | Reviewed the copy warning measurement on 60 notes: regenerated the 20 planted copies, reran the measurement and recomputed the scores, the 1539 note pairs and the threshold table in the report | https://github.com/aozcan4482/noteproof/pull/178 | evet (kayıt 204, #182) |
+| 2026-12-08 | P09 | S3 | 0.5 | On 8 Dec measured the tagger on the six new evaluation notes with the real model: 6 of 6 suggested topics correct, 59 of 67 over the 60 notes, 88.1 percent against the 80 percent target, and added the result as section 9 of the prompt v2 note | https://github.com/aozcan4482/noteproof/pull/173 | evet (kayıt 230, #196) |
+| 2026-12-10 | P09 | - | 1 | Checked the work log of three members for the delivery-day steward check: recomputed the hash chain of 229 entries, compared the entries since 5 Dec with the drafts and opened their evidence links | https://github.com/aozcan4482/noteproof/pull/195 | evet (kayıt 231, #196) |
+| 2026-12-10 | P09 | S3 | 0.5 | Closed the handover note with ALY-6 and ALY-7 done and the open points at delivery, compared the O3 value in the validation, evaluation and test reports and reported the outdated value in the evaluation report to the Quality Lead | https://github.com/aozcan4482/noteproof/pull/195 | evet (kayıt 232, #196) |
 
 ALY-R1 ve ALY-R2'nin Work + Correction çiftleri 28 Kasım'da 63–66 olarak girildi (#54).
