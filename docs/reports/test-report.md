@@ -51,7 +51,7 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | 1. Bütün testler CI'da geçer | Her push'ta GitHub Actions, timestamp testleri için regtest node'u | `ci.yml` her push ve PR'da Python + tarayıcı testlerini çalıştırıyor; regtest testi gerçek `bitcoind` ile, atlanırsa CI kırmızı | **Tamam** |
 | 2. Notlar shape'lere uyar | Kayıt servisinin testlerinde pySHACL | `register/test_register.py::test_registered_note_conforms_to_the_shapes`; her kayıtta SHACL denetimi, ihlalde 422 ve kayıt yok | **Tamam** |
 | 3. Zincire yalnızca 32 byte'lık kök gider | Test çalışmasındaki bütün OP_RETURN çıktılarını çözen test | `anchor/test_daily.py::test_only_32_byte_roots_reach_the_chain`, `anchor/test_opreturn.py`; signet'te gerçek işlem (#67): tek OP_RETURN, 32 byte | **Tamam** |
-| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Set 60/60 (#177). Kopya uyarısı 60 notla: 20/20 (hedef ≥ %90), 0/60 yanlış alarm, eşik 0,60 (#178, `docs/reports/copywarn.md`). Tagger: iki adımlı istem (#126) 54 notta O3 53/61 = %86,9 (hedef %80; #173, `docs/analysis/aleyna-prompt-v2.md` bölüm 8) | **Sayılar hedefi tutuyor**; #177, #178 ve #173 `main`'e girince Tamam. Son 6 not (COM5031) O3 ölçümünde yok |
+| 4. Tagger ve kopya uyarısı hedefleri tutar | 60 notluk değerlendirme seti, CI'da | Set 60/60 (#177). Kopya uyarısı 60 notla: 20/20 (hedef ≥ %90), 0/60 yanlış alarm, eşik 0,60 (#178, `docs/reports/copywarn.md`). Tagger: iki adımlı istem (#126) 60 notta O3 59/67 = %88,1 (hedef %80; 54 not 7 Ara + 6 not 8 Ara; #173, `docs/analysis/aleyna-prompt-v2.md` bölüm 8 ve 9) | **Tamam** |
 
 ## 5. Ek ölçümler
 
@@ -67,7 +67,7 @@ eşitlemeyi ve aramayı birlikte çalıştırır; yalnızca dil modeli (FakeLLM)
 | İş | Sahip | Neden |
 | --- | --- | --- |
 | #177 (60. not), #178 (O5 60 notla) ve #173 (O3 54 notla) merge'ü | burak (merge), aleyna (inceleme) | DoD 4 |
-| O3'ü son 6 notla birlikte 60 notta ölçmek (isteğe bağlı) | aleyna | O3 şu an 54 notta |
+| O3'ü son 6 notla birlikte 60 notta ölçmek (isteğe bağlı) | aleyna | Yapıldı: son 6 not ayrıca ölçüldü, 60 notta 59/67 (#173 bölüm 9) |
 | Pilotta önizleme süresini Groq ile ölçmek | aysu, aleyna | `performance.md` bölüm 4 |
 | S7'nin elle kabulü (sunucu kapalıyken proof sayfası) | aysu (AYS-1) | Sonuç `docs/pilot/validation.md`'de (#137) |
 | `xfail` işaretini kaldırmak (test artık geçiyor) | arda | Bölüm 1 |
