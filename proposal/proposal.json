@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-10T06:49:06.344Z",
+ "saved": "2026-12-10T08:07:01.179Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -3971,6 +3971,62 @@
     "ref": "",
     "prev": "a8110cae93986834782547110b6d0505a4a44356494fe23a7f71b64e049466b8",
     "hash": "cd8eabee32997120b15fdfe6012796ceb7b8c6387f77e0b79f21561de3f5c485"
+   },
+   {
+    "seq": 233,
+    "ts": "2026-12-10T08:05:37.321Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S3",
+    "hours": 1,
+    "description": "Reviewed pull requests 182, 174 and 173: recomputed the work-log chain, ran the full test suite with the tagger cache and checked the 54-note O3 numbers",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/174",
+    "kind": "work",
+    "ref": "",
+    "prev": "cd8eabee32997120b15fdfe6012796ceb7b8c6387f77e0b79f21561de3f5c485",
+    "hash": "442ced821a8255389c8c09fad782e64d929030565c0b0700872ba49f0af6ea0d"
+   },
+   {
+    "seq": 234,
+    "ts": "2026-12-10T08:06:16.074Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S5",
+    "hours": 1,
+    "description": "Corrected the pilot data source in the reviews of pull requests 137 and 138, re-reviewed them after the update and counted O4 as met in the evaluation report",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/138",
+    "kind": "work",
+    "ref": "",
+    "prev": "442ced821a8255389c8c09fad782e64d929030565c0b0700872ba49f0af6ea0d",
+    "hash": "05c39a359a18b99d344b87d5893fdf05e8bf0bf27cd7d9c47b389fd0182eae8c"
+   },
+   {
+    "seq": 235,
+    "ts": "2026-12-10T08:06:36.613Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.75,
+    "description": "Filled in the final O1, O2 and O6 values in the evaluation report after the second reviewer's comments, including why O1 missed its target",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/180",
+    "kind": "work",
+    "ref": "",
+    "prev": "05c39a359a18b99d344b87d5893fdf05e8bf0bf27cd7d9c47b389fd0182eae8c",
+    "hash": "20de1fbf888ab70966abd3772a2e2341b425d3e81a559fe1edfbc596187bb813"
+   },
+   {
+    "seq": 236,
+    "ts": "2026-12-10T08:06:59.141Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.75,
+    "description": "Updated O3 in the evaluation report to the 60-note total (59 of 67) and corrected the measure definition",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/197",
+    "kind": "work",
+    "ref": "",
+    "prev": "20de1fbf888ab70966abd3772a2e2341b425d3e81a559fe1edfbc596187bb813",
+    "hash": "020edef968af4334de218e3070a402cdae0f121ccd854f4e237310cd2687fb9b"
    }
   ],
   "repoCheck": {
