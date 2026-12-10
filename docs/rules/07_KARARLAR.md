@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 3.5 · 2026-12-05
+Kural seti sürüm 3.6 · 2026-12-09
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -117,3 +117,20 @@ Verildi (5 Aralık; Erdener ekibe duyurdu). Final teslim 11 Aralık Cuma'dan 9 A
 aşaması 6–8 Aralık, geri bildirim formu 8 Aralık 22:00'de kapanır, raporlar 9 Aralık 12:00'ye, proposal ve
 `v1.0.0` 9 Aralık 18:00'e kadar. 7 Aralık Pazartesi toplantısı yapılmaz; yerine herkes takvimdeki işinin
 durumunu grupta yazar. Ayrıntılı takvim `05` bölüm 2, Faz 4'tedir.
+
+## K-013 — Teslim saati ve kod dondurma
+
+Verildi (9 Aralık; Arda önerdi, ekip grupta kabul etti). Teslim 10 Aralık Perşembe 23:55'tir. Kod dondurma
+10 Aralık 12:00'dir: bundan sonra `main`'e yalnızca raporlar, proposal, work log ve teslim dosyası girer; acil
+hata düzeltmesi Arda'nın onayıyla. Son work log kayıtları 10 Aralık 18:00'e kadar `main`'e girer; proposal
+work log'u da içerdiği için Arda'nın final güncellemesi bundan sonra yapılır. `v1.0.0` kod dondurmadan sonra
+atılır. Takvim `05` bölüm 2, Faz 4'tedir.
+
+## K-014 — Teslim dosyasında ekip bilgileri
+
+Verildi (9 Aralık; Erdener önerdi, Arda bu kuralın PR'ında onaylar). Dersin teslim sayfası `submission/` klasörüne ekip üyelerinin adını,
+öğrenci numarasını ve okul e-postasını yazar. Bu bilgiler dersin istediği bilgilerdir ve proposal'da
+(`proposal/proposal.md`, "Team, roles and work distribution") zaten bulunur; teslim dosyası yeni bir kişisel
+veri eklemez. "Repoda kişisel veri yok" kuralı (`04` bölüm 11, DoD) kullanıcıların verisi içindir:
+gönüllülerin ve not yazarlarının adı, numarası, yanıtları, takma ad eşleşmesi repoya girmez. `submission/`
+dosyasına ekip üyeleri dışında kimsenin bilgisi yazılmaz.

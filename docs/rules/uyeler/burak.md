@@ -1,6 +1,6 @@
 # Üye dosyası — Burak Sami Şirin (`burak`)
 
-Kural seti sürüm 3.5 · 2026-12-05
+Kural seti sürüm 3.6 · 2026-12-09
 
 Bu dosyanın tek amacı: **Burak'ın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Burak ile çalışan araç bu dosyayı uygular.
@@ -100,7 +100,7 @@ ve tablodaki "Eski kayıt" numarasını gösteren bir **Correction** kaydı.
 | BRK-6 | K-008: proof sayfası için public signet API adayını doğrula (işlemin çıktıları ve blok zamanı tarayıcıdan okunabiliyor mu) ve Erdener'e bildir | `07_KARARLAR.md` K-008 kapatılır | BRK-5 | 25 Kas |
 | BRK-7 | Zamanlama: her gün 23:00'te `anchor.daily`, ardından `register.sync_proofs` (macOS/Linux: cron; Windows: Görev Zamanlayıcı). İşletim kılavuzu: node kapalıysa, bakiye bittiyse, işlem takıldıysa ne yapılır. Yedek: `docs/ops/demo-regtest.md` | Art arda 3 gün kendiliğinden timestamp; kılavuzdaki her durum bir kez denenmiş | BRK-5, ARD-6 | 30 Kas |
 | BRK-8 | Ölçümler: `python -m anchor.report` → O1 (24 saat içinde geçerli proof'u olan notların oranı) ve O6'nın zincir kısmı (çalışmadaki her OP_RETURN çözülür, 32 byte dışı sayılır) | JSON rapor; Emine'nin değerlendirme raporuna girer | BRK-7 | 4 Ara |
-| BRK-9 | Sürümler: `v0.3.0` (27 Kas), `v0.9.0` (4 Ara), `v1.0.0` (9 Ara; K-012); her biri için kısa sürüm notu | Etiketler GitHub'da; `v1.0.0` sürüm notunda teslim edilen story'ler ve bilinen eksikler | Faz kapıları | 9 Ara 18:00 |
+| BRK-9 | Sürümler: `v0.3.0` (27 Kas), `v0.9.0` (4 Ara), `v1.0.0` (10 Ara, kod dondurmadan sonra; K-013); her biri için kısa sürüm notu | Etiketler GitHub'da; `v1.0.0` sürüm notunda teslim edilen story'ler ve bilinen eksikler | Faz kapıları | 10 Ara |
 
 **Tasarım notları (aracın uyacağı):**
 
