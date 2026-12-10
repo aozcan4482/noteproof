@@ -135,6 +135,9 @@ ya da "On 5 Dec " var. 179, iki işin birleşimidir (4 Aralık'taki merge'ler ve
 | Tarih | Process | Story | Saat | Açıklama | Kanıt | Workbench'e girildi |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-09 | P10 | - | 2 | Reviewed and merged the removal pull request, the tagger cache, the survey design and three final reports after testing each against main | https://github.com/aozcan4482/noteproof/pull/157 | evet (212) |
+| 2026-12-10 | P09 | - | 1 | On 9 Dec reviewed the evaluation report against the anchor.report and register.report results, approved and merged it, and merged the tagger measurement note | https://github.com/aozcan4482/noteproof/pull/180 | evet (238) |
+| 2026-12-10 | P10 | - | 1 | On 9 Dec released v1.0.0 from main after CI passed, with a release note listing the delivered stories, the O1 to O6 results and the known gaps, and closed BRK-9 | https://github.com/aozcan4482/noteproof/releases/tag/v1.0.0 | evet (239) |
+| 2026-12-10 | P09 | - | 0.75 | On 9 and 10 Dec reviewed and approved the work-log pull requests 190, 194, 196 and 198, merged the steward check and the O3 update, and aligned O3 in the v1.0.0 release note | https://github.com/aozcan4482/noteproof/pull/197 | evet (240) |
 
 ## `anchor/` dosya rehberi
 

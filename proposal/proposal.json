@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-10T08:21:59.829Z",
+ "saved": "2026-12-10T08:52:04.033Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -4041,6 +4041,48 @@
     "ref": "",
     "prev": "020edef968af4334de218e3070a402cdae0f121ccd854f4e237310cd2687fb9b",
     "hash": "c4068c91362b83e4b88bca6646d5453aefb2e7a6a3c10d95215b0127eca18ace"
+   },
+   {
+    "seq": 238,
+    "ts": "2026-12-10T08:51:17.981Z",
+    "member": "Burak Sami Şirin",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "On 9 Dec reviewed the evaluation report against the anchor.report and register.report results, approved and merged it, and merged the tagger measurement note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/180",
+    "kind": "work",
+    "ref": "",
+    "prev": "c4068c91362b83e4b88bca6646d5453aefb2e7a6a3c10d95215b0127eca18ace",
+    "hash": "eee45e207e20a1611de8f8b687977ef26a3a93d8db4b49e5cf8c0bef995857bf"
+   },
+   {
+    "seq": 239,
+    "ts": "2026-12-10T08:51:36.845Z",
+    "member": "Burak Sami Şirin",
+    "process": "P10",
+    "story": "",
+    "hours": 1,
+    "description": "On 9 Dec released v1.0.0 from main after CI passed, with a release note listing the delivered stories, the O1 to O6 results and the known gaps, and closed BRK-9",
+    "evidence": "https://github.com/aozcan4482/noteproof/releases/tag/v1.0.0",
+    "kind": "work",
+    "ref": "",
+    "prev": "eee45e207e20a1611de8f8b687977ef26a3a93d8db4b49e5cf8c0bef995857bf",
+    "hash": "f90482addb468b551128cf72d7d4a96a6f1f7dee34bd307db15c5ad7e3f16209"
+   },
+   {
+    "seq": 240,
+    "ts": "2026-12-10T08:52:01.055Z",
+    "member": "Burak Sami Şirin",
+    "process": "P09",
+    "story": "",
+    "hours": 0.75,
+    "description": "On 9 and 10 Dec reviewed and approved the work-log pull requests 190, 194, 196 and 198, merged the steward check and the O3 update, and aligned O3 in the v1.0.0 release note",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/197",
+    "kind": "work",
+    "ref": "",
+    "prev": "f90482addb468b551128cf72d7d4a96a6f1f7dee34bd307db15c5ad7e3f16209",
+    "hash": "f95f4971680d269275b712d4cb13710e15f253cc48808ac74f366387d0262ba9"
    }
   ],
   "repoCheck": {
