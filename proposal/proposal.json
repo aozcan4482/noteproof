@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-10T08:07:01.179Z",
+ "saved": "2026-12-10T08:21:59.829Z",
  "proposal": {
   "course": "SEN0401",
   "stage": "proposal",
@@ -4027,6 +4027,20 @@
     "ref": "",
     "prev": "20de1fbf888ab70966abd3772a2e2341b425d3e81a559fe1edfbc596187bb813",
     "hash": "020edef968af4334de218e3070a402cdae0f121ccd854f4e237310cd2687fb9b"
+   },
+   {
+    "seq": 237,
+    "ts": "2026-12-10T08:21:56.127Z",
+    "member": "Emine Esra Çiçek",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "Reviewed the delivery-day steward check: recomputed the 229-entry chain, the hour shares and the entries without evidence",
+    "evidence": "https://github.com/aozcan4482/noteproof/pull/195",
+    "kind": "work",
+    "ref": "",
+    "prev": "020edef968af4334de218e3070a402cdae0f121ccd854f4e237310cd2687fb9b",
+    "hash": "c4068c91362b83e4b88bca6646d5453aefb2e7a6a3c10d95215b0127eca18ace"
    }
   ],
   "repoCheck": {
